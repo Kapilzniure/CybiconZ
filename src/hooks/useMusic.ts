@@ -23,8 +23,19 @@ function notify(playing: boolean) {
   listeners.forEach((fn) => fn(playing));
 }
 
+export function isGlobalMusicPlaying(): boolean {
+  return Boolean(audio && !audio.paused);
+}
+
+export function pauseGlobalMusic(): void {
+  if (audio && !audio.paused) {
+    audio.pause();
+    notify(false);
+  }
+}
+
 export function useMusic() {
-  const [playing, setPlaying] = useState(false);
+  const [playing, setPlaying] = useState(() => isGlobalMusicPlaying());
 
   useEffect(() => {
     listeners.add(setPlaying);
