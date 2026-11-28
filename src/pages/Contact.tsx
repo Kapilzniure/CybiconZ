@@ -1,101 +1,187 @@
 import SiteShell from "@/components/site/SiteShell";
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useSearchParams } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import SplitText from "@/components/ui/SplitText";
+import { Check, Mail, Clock } from "lucide-react";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 
 type Step = 1 | 2 | "sent";
 
 const SERVICES = [
-  { label: "A website", color: "#00C4FF" },
-  { label: "An online store", color: "#39FF14" },
-  { label: "A web application", color: "#4F46E5" },
-  { label: "Something else", color: "#F59E0B" },
+  { code: "01", label: "Website & Technical SEO", desc: "Custom high-converting site & Google visibility" },
+  { code: "02", label: "E-Commerce & Zero-Fee Storefront", desc: "WhatsApp / Stripe checkout & mobile CMS" },
+  { code: "03", label: "AI Automation & Smart Workflows", desc: "Lead capture, CRM sync & 24/7 automation" },
+  { code: "04", label: "AI Video, Reels & Paid Meta Ads", desc: "Commercial spots, social growth & local GBP" },
+  { code: "05", label: "Custom Web App / Brand UI/UX", desc: "Portals, dashboards & full brand systems" },
+  { code: "06", label: "Free 15-Min Website & Growth Audit", desc: "Actionable teardown video & 90-day roadmap" },
 ];
 
-const BUDGETS = ["$5–15k", "$15–50k", "$50k+", "Let's discuss"];
-
+const BUDGETS = ["Under $5k", "$5–15k", "$15–50k", "Monthly Retainer", "Let’s discuss"];
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 export default function Contact() {
   usePageMeta({
     title: "Contact — Start a Conversation",
     description:
-      "Tell us about your project. We'll tell you honestly if we're the right fit. Based in Tokyo, working with clients globally.",
+      "Tell us about your project. Taking on select new projects across web engineering, e-commerce, AI automation, and growth marketing.",
   });
 
-  const [step, setStep]       = useState<Step>(1);
+  const [searchParams] = useSearchParams();
+  const [step, setStep] = useState<Step>(1);
   const [service, setService] = useState("");
-  const [name, setName]       = useState("");
-  const [email, setEmail]     = useState("");
-  const [brief, setBrief]     = useState("");
-  const [budget, setBudget]   = useState("");
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [brief, setBrief] = useState("");
+  const [budget, setBudget] = useState("");
 
-  const advance = (to: Step) => setStep(to);
+  useEffect(() => {
+    const qService = searchParams.get("service");
+    const qBrief = searchParams.get("brief");
+    if (qService) {
+      setService(qService);
+      setStep(2);
+    }
+    if (qBrief) {
+      setBrief(qBrief);
+      if (!qService) setService("Custom Full-Stack Scope");
+      setStep(2);
+    }
+  }, [searchParams]);
 
   return (
     <SiteShell>
-      <section className="relative bg-[#050507] pt-32 pb-24 overflow-hidden min-h-screen flex items-center">
-        <div className="container relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.2fr] gap-20 lg:gap-32 items-start">
-            
-            {/* LEFT — High-end Typography */}
-            <div className="lg:sticky lg:top-32">
-              <motion.div
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.55, ease: EASE }}
-                className="flex items-center gap-3 mb-8"
-              >
-                 <span className="w-12 h-[1px] bg-white/40" />
-                 <span className="font-mono text-[11px] uppercase tracking-[0.4em] text-white/60">Direct Access</span>
-              </motion.div>
+      <section className="relative studio-stone pt-32 sm:pt-40 pb-24 overflow-hidden min-h-[88vh] flex items-center">
+        <div className="absolute inset-0 hairline-grid-light pointer-events-none opacity-80" />
 
-              <h1 className="font-display font-extrabold text-white leading-[0.9] mb-12" style={{ fontSize: "clamp(54px, 8vw, 110px)", letterSpacing: "-0.05em" }}>
-                Let's<br />
-                build the<br />
-                <span style={{ color: "rgba(255,255,255,0.65)" }}>future.</span>
+        <div className="container relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-[0.95fr_1.15fr] gap-14 lg:gap-20 items-start">
+            {/* LEFT */}
+            <div className="lg:sticky lg:top-28">
+              <p className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-[#5C5863] mb-6">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#14B8A6] animate-pulse-dot" />
+                Limited spots open for new builds
+              </p>
+
+              <h1
+                className="font-display font-extrabold text-[#111014] leading-[0.91] mb-6"
+                style={{ fontSize: "clamp(46px, 7vw, 88px)", letterSpacing: "-0.045em" }}
+              >
+                Let’s build
+                <span className="block text-[#111014]/45">your next chapter.</span>
               </h1>
 
-              <div className="space-y-12">
-                <div>
-                  <h3 className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/60 mb-4">Availability</h3>
-                  <div className="flex items-center gap-3">
-                    <div className="w-2 h-2 rounded-full bg-[#39FF14] animate-pulse" />
-                    <p className="text-white/80 font-medium">Currently accepting Q3 2026 projects</p>
-                  </div>
-                </div>
+              <p className="text-[16px] text-[#5C5863] leading-[1.7] max-w-md mb-8">
+                Tell our team what you’re launching or scaling. We reply within 24 hours with honest scope, timeline, and clear next steps.
+              </p>
 
-                <div>
-                  <h3 className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/60 mb-4">Direct Contact</h3>
-                  <a href="mailto:cybiconz@gmail.com" className="text-[20px] text-white hover:text-white/70 transition-colors underline decoration-white/20 underline-offset-8">
-                    cybiconz@gmail.com
-                  </a>
+              <div className="rounded-[12px] overflow-hidden border border-[#111014]/12 mb-6 max-w-md aspect-[16/7] relative bg-[#0C0B0E]">
+                <img
+                  src="/visuals/studio-workshop.jpg"
+                  alt="CybiconZ Tokyo Studio Desk"
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0C0B0E]/80 via-transparent to-transparent" />
+                <span className="absolute bottom-3 left-3.5 font-mono text-[10px] uppercase tracking-[0.2em] text-[#F5F2EC]/80">
+                  Tokyo Studio · Direct Desk
+                </span>
+              </div>
+
+              <div className="space-y-3 max-w-md">
+                <a
+                  href="mailto:cybiconz@gmail.com"
+                  className="flex items-center gap-4 p-4 rounded-[12px] bg-[#FBF9F5] border border-[#111014]/12 hover:border-[#FF4D3D] transition-all group"
+                >
+                  <span className="w-9 h-9 rounded-[8px] bg-[#111014] group-hover:bg-[#FF4D3D] flex items-center justify-center text-[#F5F2EC] shrink-0 transition-colors">
+                    <Mail className="w-4 h-4" />
+                  </span>
+                  <div>
+                    <p className="font-mono text-[10px] uppercase tracking-wider text-[#5C5863]">
+                      Direct Email
+                    </p>
+                    <p className="font-sans font-bold text-[#111014] group-hover:text-[#FF4D3D] transition-colors">
+                      cybiconz@gmail.com
+                    </p>
+                  </div>
+                </a>
+
+                <div className="flex items-center gap-4 p-4 rounded-[12px] bg-[#FBF9F5] border border-[#111014]/10">
+                  <span className="w-9 h-9 rounded-[8px] bg-[#ECE7DF] flex items-center justify-center text-[#111014] shrink-0">
+                    <Clock className="w-4 h-4" />
+                  </span>
+                  <div>
+                    <p className="font-mono text-[10px] uppercase tracking-wider text-[#5C5863]">
+                      Response Time
+                    </p>
+                    <p className="font-sans font-semibold text-[#111014] text-sm">
+                      Taking on select new projects · Replies under 24h
+                    </p>
+                  </div>
                 </div>
               </div>
             </div>
 
-            {/* RIGHT — Refined Form */}
+            {/* RIGHT — Clean Editorial 2-Step Brief */}
             <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8, delay: 0.2, ease: EASE }}
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.1, ease: EASE }}
             >
-              <div className="bg-white/[0.02] border border-white/[0.08] rounded-[24px] p-8 sm:p-12 shadow-2xl backdrop-blur-sm">
+              <div className="editorial-card rounded-[16px] p-7 sm:p-10">
+                {step !== "sent" && (
+                  <div className="flex items-center justify-between mb-8 pb-5 border-b border-[#111014]/10">
+                    <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#FF4D3D] font-semibold">
+                      Step 0{step} / 02
+                    </span>
+                    <div className="flex items-center gap-2">
+                      <span className="w-8 h-[3px] bg-[#111014]" />
+                      <span
+                        className={`w-8 h-[3px] transition-colors ${
+                          step === 2 ? "bg-[#FF4D3D]" : "bg-[#111014]/15"
+                        }`}
+                      />
+                    </div>
+                  </div>
+                )}
+
                 <AnimatePresence mode="wait">
                   {step === 1 && (
-                    <motion.div key="s1" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }}>
-                      <h2 className="font-display font-bold text-white text-[28px] mb-10">What are we building?</h2>
+                    <motion.div
+                      key="s1"
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -10 }}
+                    >
+                      <h2 className="font-display font-bold text-[#111014] text-[26px] sm:text-[30px] mb-2">
+                        What are we building?
+                      </h2>
+                      <p className="text-[#5C5863] text-sm mb-7">
+                        Pick the closest discipline — we regularly combine multiple systems.
+                      </p>
+
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         {SERVICES.map((svc) => (
                           <button
                             key={svc.label}
-                            onClick={() => { setService(svc.label); advance(2); }}
-                            className="text-left p-6 rounded-xl border border-white/10 hover:border-white/30 hover:bg-white/5 transition-all group"
+                            type="button"
+                            onClick={() => {
+                              setService(svc.label);
+                              setStep(2);
+                            }}
+                            className="text-left p-5 rounded-[12px] bg-[#F5F2EC] border border-[#111014]/10 hover:bg-white hover:border-[#FF4D3D] transition-all group cursor-pointer"
                           >
-                            <span className="block font-display font-bold text-lg text-white/60 group-hover:text-white mb-2">{svc.label}</span>
-                            <span className="text-[12px] text-white/60 group-hover:text-white/70 font-mono uppercase tracking-widest">Select →</span>
+                            <span className="font-mono text-[10.5px] font-bold text-[#FF4D3D] block mb-2.5">
+                              {svc.code}
+                            </span>
+                            <span className="block font-display font-bold text-[17px] text-[#111014] group-hover:text-[#FF4D3D] transition-colors">
+                              {svc.label}
+                            </span>
+                            <span className="block text-[12.5px] text-[#5C5863] mt-1.5 leading-relaxed">
+                              {svc.desc}
+                            </span>
+                            <span className="inline-block mt-4 text-[11px] text-[#111014] group-hover:text-[#FF4D3D] font-mono font-semibold uppercase tracking-wider">
+                              Select →
+                            </span>
                           </button>
                         ))}
                       </div>
@@ -103,53 +189,79 @@ export default function Contact() {
                   )}
 
                   {step === 2 && (
-                    <motion.div key="s2" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }}>
-                      <button onClick={() => advance(1)} className="font-mono text-[10px] text-white/60 uppercase tracking-widest mb-8 hover:text-white transition-colors">← Back</button>
-                      <h2 className="font-display font-bold text-white text-[28px] mb-10">Project Details</h2>
-                      
-                      <div className="space-y-8">
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
-                          <div className="space-y-3">
-                            <label className="block font-mono text-[9px] uppercase tracking-widest text-white/65">Your Name</label>
+                    <motion.div
+                      key="s2"
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -10 }}
+                    >
+                      <button
+                        type="button"
+                        onClick={() => setStep(1)}
+                        className="font-mono text-[11px] text-[#5C5863] uppercase tracking-widest mb-5 hover:text-[#FF4D3D] transition-colors cursor-pointer"
+                      >
+                        ← Change Focus ({service})
+                      </button>
+                      <h2 className="font-display font-bold text-[#111014] text-[26px] sm:text-[30px] mb-7">
+                        Project details
+                      </h2>
+
+                      <div className="space-y-6">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                          <div>
+                            <label className="block font-mono text-[10px] uppercase tracking-widest text-[#5C5863] mb-2">
+                              Your Name
+                            </label>
                             <input
                               type="text"
                               value={name}
                               onChange={(e) => setName(e.target.value)}
-                              className="w-full bg-transparent border-b border-white/20 py-3 text-white focus:outline-none focus:border-white transition-colors text-lg"
-                              placeholder="e.g. John Doe"
+                              className="w-full bg-[#F5F2EC] border border-[#111014]/15 rounded-[10px] px-4 py-3 text-[#111014] focus:outline-none focus:border-[#FF4D3D] focus:bg-white transition-colors text-[15px]"
+                              placeholder="Alex Morgan"
                             />
                           </div>
-                          <div className="space-y-3">
-                            <label className="block font-mono text-[9px] uppercase tracking-widest text-white/65">Email Address</label>
+                          <div>
+                            <label className="block font-mono text-[10px] uppercase tracking-widest text-[#5C5863] mb-2">
+                              Email Address
+                            </label>
                             <input
                               type="email"
                               value={email}
                               onChange={(e) => setEmail(e.target.value)}
-                              className="w-full bg-transparent border-b border-white/20 py-3 text-white focus:outline-none focus:border-white transition-colors text-lg"
-                              placeholder="john@example.com"
+                              className="w-full bg-[#F5F2EC] border border-[#111014]/15 rounded-[10px] px-4 py-3 text-[#111014] focus:outline-none focus:border-[#FF4D3D] focus:bg-white transition-colors text-[15px]"
+                              placeholder="alex@company.com"
                             />
                           </div>
                         </div>
 
-                        <div className="space-y-3">
-                          <label className="block font-mono text-[9px] uppercase tracking-widest text-white/65">The Brief</label>
+                        <div>
+                          <label className="block font-mono text-[10px] uppercase tracking-widest text-[#5C5863] mb-2">
+                            Project Brief
+                          </label>
                           <textarea
-                            rows={3}
+                            rows={4}
                             value={brief}
                             onChange={(e) => setBrief(e.target.value)}
-                            className="w-full bg-transparent border-b border-white/20 py-3 text-white focus:outline-none focus:border-white transition-colors text-lg resize-none placeholder:text-white/10"
-                            placeholder="Objectives, goals, or just a quick hello..."
+                            className="w-full bg-[#F5F2EC] border border-[#111014]/15 rounded-[10px] px-4 py-3 text-[#111014] focus:outline-none focus:border-[#FF4D3D] focus:bg-white transition-colors text-[15px] resize-none"
+                            placeholder="Share your goals, timeline, current URL, or what you want to launch..."
                           />
                         </div>
 
-                        <div className="space-y-5">
-                          <label className="block font-mono text-[9px] uppercase tracking-widest text-white/65">Budget Range</label>
+                        <div>
+                          <label className="block font-mono text-[10px] uppercase tracking-widest text-[#5C5863] mb-3">
+                            Estimated Budget
+                          </label>
                           <div className="flex flex-wrap gap-2">
                             {BUDGETS.map((b) => (
                               <button
                                 key={b}
+                                type="button"
                                 onClick={() => setBudget(b)}
-                                className={`px-5 py-2.5 rounded-full text-[11px] font-mono uppercase tracking-widest transition-all ${budget === b ? "bg-white text-black" : "bg-white/5 text-white/65 border border-white/10 hover:border-white/20"}`}
+                                className={`px-4 py-2 rounded-[8px] text-[11px] font-mono uppercase tracking-wider transition-all cursor-pointer font-medium ${
+                                  budget === b
+                                    ? "bg-[#111014] text-[#F5F2EC]"
+                                    : "bg-[#F5F2EC] text-[#5C5863] border border-[#111014]/12 hover:border-[#111014] hover:text-[#111014]"
+                                }`}
                               >
                                 {b}
                               </button>
@@ -157,20 +269,24 @@ export default function Contact() {
                           </div>
                         </div>
 
-                        <div className="pt-4">
+                        <div className="pt-2">
                           <MagneticButton
                             href="#"
                             onClick={(e) => {
                               e.preventDefault();
-                              const subject = encodeURIComponent(`Inquiry — ${service}`);
-                              const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nService: ${service}${budget ? `\nBudget: ${budget}` : ""}\n\nBrief:\n${brief}`);
+                              const subject = encodeURIComponent(`Project Inquiry — ${service}`);
+                              const body = encodeURIComponent(
+                                `Name: ${name}\nEmail: ${email}\nFocus: ${service}${
+                                  budget ? `\nBudget: ${budget}` : ""
+                                }\n\nBrief:\n${brief}`
+                              );
                               window.location.href = `mailto:cybiconz@gmail.com?subject=${subject}&body=${body}`;
-                              advance("sent");
+                              setStep("sent");
                             }}
                             variant="primary"
                             className="w-full"
                           >
-                            Send Transmission
+                            Send Project Inquiry →
                           </MagneticButton>
                         </div>
                       </div>
@@ -178,12 +294,28 @@ export default function Contact() {
                   )}
 
                   {step === "sent" && (
-                    <motion.div key="sent" initial={{ opacity: 0, scale: 0.98 }} animate={{ opacity: 1, scale: 1 }} className="text-center py-20">
-                      <div className="w-20 h-20 rounded-full border border-white/20 flex items-center justify-center mx-auto mb-10 text-3xl">✓</div>
-                      <h2 className="font-display font-bold text-white text-3xl mb-4">Transmission Sent</h2>
-                      <p className="text-white/60 leading-relaxed max-w-sm mx-auto">
-                        Your message has been pre-filled. Once you hit send in your email client, we'll review it and get back to you within 24 hours.
+                    <motion.div
+                      key="sent"
+                      initial={{ opacity: 0, scale: 0.98 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      className="text-center py-12"
+                    >
+                      <div className="w-14 h-14 rounded-[12px] bg-[#111014] flex items-center justify-center mx-auto mb-6 text-[#FF4D3D]">
+                        <Check className="w-7 h-7" />
+                      </div>
+                      <h2 className="font-display font-bold text-[#111014] text-3xl mb-3">
+                        Inquiry Ready
+                      </h2>
+                      <p className="text-[#5C5863] leading-relaxed max-w-sm mx-auto text-[15px]">
+                        Your project brief has been pre-filled in your email client. Hit send and we’ll reply within 24 hours.
                       </p>
+                      <button
+                        type="button"
+                        onClick={() => setStep(1)}
+                        className="mt-7 font-mono text-xs uppercase tracking-wider text-[#FF4D3D] hover:text-[#111014] font-semibold cursor-pointer"
+                      >
+                        Start another inquiry
+                      </button>
                     </motion.div>
                   )}
                 </AnimatePresence>

@@ -1,81 +1,89 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import SplineClosingCTA from "./SplineClosingCTA";
+import { ArrowUpRight, Mail } from "lucide-react";
+import SplineClosingCTA from "@/components/sections/SplineClosingCTA";
 
 export default function ClosingCTA() {
   return (
     <section
       data-section="cta-section"
-      className="relative pt-8 pb-[140px] sm:pt-12 sm:pb-[200px] overflow-hidden"
-      style={{ background: "#050507" }}
+      className="relative studio-obsidian overflow-hidden border-t border-white/[0.08]"
     >
-      <div className="container relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+      {/* Subtle Golden-Hour Horizon Rim */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -bottom-32 left-[22%] w-[640px] h-[360px] rounded-full"
+        style={{
+          background:
+            "radial-gradient(ellipse at center, rgba(255,77,61,0.24) 0%, rgba(255,138,61,0.09) 48%, transparent 72%)",
+          filter: "blur(64px)",
+        }}
+      />
 
-          {/* Left — content */}
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-          >
-            {/* Eyebrow */}
-            <div className="flex items-center gap-4 mb-10">
-              <span className="w-8 h-[1px] bg-white/30 block" />
-              <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-white/70">
-                Ready to begin?
-              </span>
+      <div className="container relative z-10">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-60px" }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          className="grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] items-center gap-8 py-20 sm:py-24"
+        >
+          {/* LEFT: Crisp Architectural Finale with Official CybiconZ Emblem */}
+          <div>
+            <div className="inline-flex items-center gap-3 mb-6">
+              <div className="w-11 h-11 rounded-[10px] overflow-hidden bg-[#0A0C11] border border-white/15 shadow-lg shrink-0">
+                <img
+                  src="/cybiconz-logo.png"
+                  alt="CybiconZ Emblem"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div>
+                <p className="font-mono text-[10.5px] uppercase tracking-[0.22em] text-[#FF4D3D] font-semibold">
+                  The future is built on what we build
+                </p>
+                <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#F5F2EC]/50 mt-0.5">
+                  Limited spots open for new builds
+                </p>
+              </div>
             </div>
 
-            {/* Headline */}
             <h2
-              className="headline text-white mb-10"
-              style={{ fontSize: "clamp(48px, 7vw, 110px)" }}
+              className="headline text-[#F5F2EC]"
+              style={{ fontSize: "clamp(40px, 6vw, 80px)" }}
             >
-              Let's build<br />
-              something<br />
-              <span style={{ color: "rgba(255,255,255,0.25)" }}>extraordinary.</span>
+              Let’s build something
+              <span className="block text-[#F5F2EC]/40">impossible to ignore.</span>
             </h2>
 
-            {/* Description */}
-            <p
-              className="max-w-md leading-relaxed mb-14"
-              style={{
-                fontSize: "clamp(16px, 1.8vw, 18px)",
-                color: "rgba(255,255,255,0.75)",
-              }}
-            >
-              We're currently accepting new projects for Q3 2026. 
-              Drop us a line and we'll get back to you within 24 hours.
+            <p className="mt-6 text-[16px] sm:text-[17px] text-[#F5F2EC]/68 leading-[1.68] max-w-lg">
+              Not sure where to start? Request a free 15-minute website &amp; growth audit — our team sends honest recommendations and an exact roadmap within 24 hours.
             </p>
 
-            {/* Actions */}
-            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-8">
+            <div className="mt-10 flex flex-wrap items-center gap-4">
               <Link
-                to="/contact"
-                className="inline-flex items-center gap-2 px-10 py-5 bg-white text-black font-bold rounded-full transition-transform hover:scale-105 active:scale-95 shadow-xl"
-                style={{ fontSize: "14px", letterSpacing: "0.02em", textTransform: "uppercase" }}
+                to="/contact?service=Free%2015-Min%20Website%20%26%20Growth%20Audit"
+                className="inline-flex items-center gap-2 px-8 py-4 rounded-[10px] bg-[#FF4D3D] hover:bg-[#E63B2E] text-white font-semibold text-sm transition-all"
               >
-                Start the brief →
+                Claim Free 15-Min Audit
+                <ArrowUpRight className="w-4 h-4" />
               </Link>
+
               <a
                 href="mailto:cybiconz@gmail.com"
-                className="group flex flex-col"
+                className="inline-flex items-center gap-2.5 px-6 py-4 rounded-[10px] bg-white/[0.05] hover:bg-white/[0.11] border border-white/14 text-[#F5F2EC] font-medium text-sm transition-all"
               >
-                <span className="font-mono text-[9px] text-white/65 tracking-widest uppercase mb-1">Direct Email</span>
-                <span className="font-mono text-[14px] text-white/75 group-hover:text-white transition-colors underline decoration-white/20 underline-offset-4">
-                  cybiconz@gmail.com
-                </span>
+                <Mail className="w-4 h-4 text-[#FF4D3D]" />
+                cybiconz@gmail.com
               </a>
             </div>
-          </motion.div>
-
-          {/* Robot */}
-          <div className="w-full h-[450px] lg:h-[600px] relative">
-            <SplineClosingCTA />
           </div>
 
-        </div>
+          {/* RIGHT: Seamless Full-Bleed 3D Spline Closing Robot */}
+          <div className="relative h-[340px] sm:h-[400px] lg:h-[460px] w-full">
+            <SplineClosingCTA />
+          </div>
+        </motion.div>
       </div>
     </section>
   );

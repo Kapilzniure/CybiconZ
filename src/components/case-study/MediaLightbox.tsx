@@ -24,7 +24,6 @@ import {
   type PosterTrackId,
 } from "@/lib/posterSoundtracks";
 
-/** Call synchronously inside a click handler when opening a silent poster/carousel. */
 export function startPosterMusicOnGesture(trackId?: PosterTrackId): boolean {
   if (!trackId) return false;
   if (isGlobalMusicPlaying()) {
@@ -64,7 +63,6 @@ export function MediaLightbox({
   const [duration, setDuration] = useState(0);
   const [slideIndex, setSlideIndex] = useState(0);
 
-  // Reset per-item playback / slide state when active item changes
   useEffect(() => {
     setSlideIndex(0);
     setCurrentTime(0);
@@ -73,7 +71,6 @@ export function MediaLightbox({
     setIsMuted(false);
   }, [item?.id]);
 
-  // Manage per-poster music lifecycle (only for silent posters/carousels with soundtrackId; reels keep native audio)
   useEffect(() => {
     if (!item) {
       posterSoundtrackEngine.stop();
@@ -82,14 +79,12 @@ export function MediaLightbox({
     }
 
     if (item.format === "reel" || !item.soundtrackId) {
-      // Reels already have native audio — stop poster soundtrack and pause global site music
       posterSoundtrackEngine.stop(true);
       if (item.format === "reel") pauseGlobalMusic();
       setPosterMusicPlaying(false);
       return;
     }
 
-    // Poster or Carousel with its own assigned track
     if (posterMusicMuted) {
       posterSoundtrackEngine.stop(true);
       setPosterMusicPlaying(false);
@@ -103,14 +98,12 @@ export function MediaLightbox({
     setPosterMusicPlaying(ok);
   }, [item, posterMusicMuted]);
 
-  // Stop soundtrack on unmount
   useEffect(() => {
     return () => {
       posterSoundtrackEngine.stop(true);
     };
   }, []);
 
-  // Lock body & Lenis scroll while modal is open
   useEffect(() => {
     if (!item) return;
     const prevOverflow = document.body.style.overflow;
@@ -122,7 +115,6 @@ export function MediaLightbox({
     };
   }, [item]);
 
-  // Auto-play video when opened (fallback to muted if browser blocks unmuted autoplay)
   useEffect(() => {
     if (!item || item.format !== "reel") return;
     const v = videoRef.current;
@@ -187,7 +179,6 @@ export function MediaLightbox({
     onNavigate((activeIndex + 1) % items.length);
   }, [activeIndex, items.length, onNavigate]);
 
-  // Keyboard shortcuts
   useEffect(() => {
     if (!item) return;
     const onKeyDown = (e: KeyboardEvent) => {
@@ -251,48 +242,45 @@ export function MediaLightbox({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.22 }}
+          transition={{ duration: 0.2 }}
           className="fixed inset-0 z-[90] flex items-center justify-center p-3 sm:p-6 md:p-8"
           style={{
-            background: "rgba(4, 4, 8, 0.92)",
-            backdropFilter: "blur(18px)",
-            cursor: "auto",
+            background: "rgba(15, 23, 42, 0.72)",
+            backdropFilter: "blur(16px)",
           }}
           onClick={onClose}
           role="dialog"
           aria-modal="true"
           aria-label={item.title}
         >
-          {/* Main Dialog Shell */}
+          {/* Dialog Shell: Crisp White Editorial Rail + High-Contrast Cinema Stage */}
           <motion.div
             initial={{ opacity: 0, y: 18, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.98 }}
-            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-6xl max-h-[92vh] rounded-[20px] overflow-y-auto lg:overflow-hidden grid grid-cols-1 lg:grid-cols-[1.35fr_0.85fr] border border-white/[0.1] shadow-[0_32px_120px_rgba(0,0,0,0.85)]"
-            style={{ background: "#0A0A12" }}
+            className="relative w-full max-w-6xl max-h-[92vh] rounded-[20px] overflow-y-auto lg:overflow-hidden grid grid-cols-1 lg:grid-cols-[1.35fr_0.85fr] border border-slate-200/90 shadow-[0_32px_100px_rgba(15,23,42,0.35)] bg-white"
           >
             {/* Close Button */}
             <button
               type="button"
               onClick={onClose}
               aria-label="Close media viewer"
-              className="absolute top-4 right-4 z-30 w-10 h-10 rounded-[10px] flex items-center justify-center bg-[#0F0F1C]/90 border border-white/15 text-white/80 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+              className="absolute top-4 right-4 z-30 w-10 h-10 rounded-[10px] flex items-center justify-center bg-white/95 border border-slate-200 text-slate-700 hover:text-slate-950 hover:bg-slate-100 shadow-sm transition-colors cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
 
-            {/* LEFT: Media Stage */}
-            <div className="relative bg-[#050508] flex flex-col items-center justify-center min-h-[340px] lg:max-h-[92vh] p-4 sm:p-6 select-none overflow-hidden">
-              {/* Item Prev / Next arrows on stage edges */}
+            {/* LEFT: Cinema Media Stage */}
+            <div className="relative bg-slate-950 flex flex-col items-center justify-center min-h-[340px] lg:max-h-[92vh] p-4 sm:p-6 select-none overflow-hidden">
               {items.length > 1 && (
                 <>
                   <button
                     type="button"
                     onClick={handlePrevItem}
                     aria-label="Previous piece"
-                    className="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-[10px] bg-black/60 border border-white/15 text-white/80 hover:text-white hover:bg-black/85 flex items-center justify-center transition-colors cursor-pointer"
+                    className="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-[10px] bg-white/15 hover:bg-white/25 border border-white/20 text-white flex items-center justify-center backdrop-blur-md transition-colors cursor-pointer"
                   >
                     <ChevronLeft className="w-5 h-5" />
                   </button>
@@ -300,14 +288,14 @@ export function MediaLightbox({
                     type="button"
                     onClick={handleNextItem}
                     aria-label="Next piece"
-                    className="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-[10px] bg-black/60 border border-white/15 text-white/80 hover:text-white hover:bg-black/85 flex items-center justify-center transition-colors cursor-pointer"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-[10px] bg-white/15 hover:bg-white/25 border border-white/20 text-white flex items-center justify-center backdrop-blur-md transition-colors cursor-pointer"
                   >
                     <ChevronRight className="w-5 h-5" />
                   </button>
                 </>
               )}
 
-              {/* REEL / VIDEO VIEW (plays its own native audio untouched) */}
+              {/* REEL */}
               {item.format === "reel" && (
                 <div className="relative w-full h-full flex flex-col items-center justify-center">
                   <video
@@ -320,23 +308,21 @@ export function MediaLightbox({
                     onClick={togglePlay}
                     onTimeUpdate={(e) => setCurrentTime(e.currentTarget.currentTime)}
                     onLoadedMetadata={(e) => setDuration(e.currentTarget.duration)}
-                    className="max-h-[48vh] lg:max-h-[76vh] max-w-full rounded-xl object-contain shadow-2xl cursor-pointer bg-black"
+                    className="max-h-[48vh] lg:max-h-[75vh] max-w-full rounded-xl object-contain shadow-2xl cursor-pointer bg-black"
                   />
 
-                  {/* Custom Video Control Bar */}
-                  <div className="w-full max-w-md mt-4 px-3.5 py-2.5 rounded-xl bg-[#0F0F1C]/95 border border-white/10 flex items-center gap-3">
+                  <div className="w-full max-w-md mt-4 px-3.5 py-2.5 rounded-xl bg-slate-900/95 border border-white/15 flex items-center gap-3">
                     <button
                       type="button"
                       onClick={togglePlay}
                       aria-label={isPlaying ? "Pause video" : "Play video"}
-                      className="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors shrink-0 cursor-pointer"
+                      className="w-8 h-8 rounded-lg bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors shrink-0 cursor-pointer"
                     >
                       {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5 ml-0.5" />}
                     </button>
 
-                    {/* Scrubber */}
                     <div className="flex-1 flex items-center gap-2.5">
-                      <span className="font-mono text-[10px] text-white/60 w-8 text-right tabular-nums">
+                      <span className="font-mono text-[10px] text-white/75 w-8 text-right tabular-nums">
                         {formatTime(currentTime)}
                       </span>
                       <input
@@ -351,12 +337,12 @@ export function MediaLightbox({
                           setCurrentTime(t);
                         }}
                         aria-label="Seek video timeline"
-                        className="w-full h-1.5 accent-[#4F46E5] cursor-pointer"
+                        className="w-full h-1.5 accent-indigo-500 cursor-pointer"
                         style={{
-                          background: `linear-gradient(to right, #4F46E5 ${progress}%, rgba(255,255,255,0.16) ${progress}%)`,
+                          background: `linear-gradient(to right, #6366F1 ${progress}%, rgba(255,255,255,0.2) ${progress}%)`,
                         }}
                       />
-                      <span className="font-mono text-[10px] text-white/45 w-8 tabular-nums">
+                      <span className="font-mono text-[10px] text-white/55 w-8 tabular-nums">
                         {formatTime(duration)}
                       </span>
                     </div>
@@ -365,7 +351,7 @@ export function MediaLightbox({
                       type="button"
                       onClick={toggleMute}
                       aria-label={isMuted ? "Unmute video" : "Mute video"}
-                      className="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors shrink-0 cursor-pointer"
+                      className="w-8 h-8 rounded-lg bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors shrink-0 cursor-pointer"
                     >
                       {isMuted ? <VolumeX className="w-3.5 h-3.5 text-amber-400" /> : <Volume2 className="w-3.5 h-3.5" />}
                     </button>
@@ -374,7 +360,7 @@ export function MediaLightbox({
                       type="button"
                       onClick={() => videoRef.current?.requestFullscreen?.()}
                       aria-label="Fullscreen video"
-                      className="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-white/80 hover:text-white flex items-center justify-center transition-colors shrink-0 cursor-pointer"
+                      className="w-8 h-8 rounded-lg bg-white/15 hover:bg-white/25 text-white/85 hover:text-white flex items-center justify-center transition-colors shrink-0 cursor-pointer"
                     >
                       <Maximize2 className="w-3.5 h-3.5" />
                     </button>
@@ -382,27 +368,26 @@ export function MediaLightbox({
                 </div>
               )}
 
-              {/* STATIC POSTER VIEW */}
+              {/* POSTER */}
               {item.format === "poster" && (
                 <div className="w-full flex flex-col items-center justify-center">
                   <img
                     src={item.src}
                     alt={item.title}
-                    className="max-h-[48vh] lg:max-h-[74vh] max-w-full rounded-xl object-contain shadow-2xl"
+                    className="max-h-[48vh] lg:max-h-[73vh] max-w-full rounded-xl object-contain shadow-2xl"
                   />
 
-                  {/* Instagram-Style Now Playing Song Pill */}
                   {trackMeta && (
                     <button
                       type="button"
                       onClick={togglePosterMusic}
                       aria-label={posterMusicPlaying ? "Mute song" : "Play song"}
-                      className="mt-4 inline-flex items-center gap-3 pl-2 pr-4 py-1.5 rounded-full bg-[#0F0F1C]/95 border border-white/15 hover:border-white/30 text-white/90 hover:text-white transition-all shadow-lg cursor-pointer max-w-full"
+                      className="mt-4 inline-flex items-center gap-3 pl-2 pr-4 py-1.5 rounded-full bg-white/12 hover:bg-white/20 border border-white/20 text-white backdrop-blur-md transition-all shadow-lg cursor-pointer max-w-full"
                     >
                       <img
                         src={trackMeta.artwork}
                         alt={trackMeta.title}
-                        className={`w-7 h-7 rounded-full object-cover shrink-0 border border-white/20 ${
+                        className={`w-7 h-7 rounded-full object-cover shrink-0 border border-white/30 ${
                           posterMusicPlaying ? "animate-[spin_10s_linear_infinite]" : "opacity-60"
                         }`}
                       />
@@ -412,32 +397,32 @@ export function MediaLightbox({
                             <motion.span
                               animate={{ height: ["35%", "100%", "45%"] }}
                               transition={{ duration: 0.65, repeat: Infinity, ease: "easeInOut" }}
-                              className="w-[2px] rounded-full bg-[#818CF8]"
+                              className="w-[2px] rounded-full bg-cyan-300"
                             />
                             <motion.span
                               animate={{ height: ["100%", "30%", "85%"] }}
                               transition={{ duration: 0.5, repeat: Infinity, ease: "easeInOut" }}
-                              className="w-[2px] rounded-full bg-[#818CF8]"
+                              className="w-[2px] rounded-full bg-cyan-300"
                             />
                             <motion.span
                               animate={{ height: ["50%", "95%", "30%"] }}
                               transition={{ duration: 0.6, repeat: Infinity, ease: "easeInOut" }}
-                              className="w-[2px] rounded-full bg-[#818CF8]"
+                              className="w-[2px] rounded-full bg-cyan-300"
                             />
                           </span>
                           <span className="font-sans text-[12px] font-semibold truncate">
                             {trackMeta.title}{" "}
-                            <span className="font-normal text-white/55">· {trackMeta.artist}</span>
+                            <span className="font-normal text-white/70">· {trackMeta.artist}</span>
                           </span>
-                          <Volume2 className="w-3.5 h-3.5 text-[#818CF8] shrink-0" />
+                          <Volume2 className="w-3.5 h-3.5 text-cyan-300 shrink-0" />
                         </>
                       ) : (
                         <>
-                          <Music2 className="w-3.5 h-3.5 text-white/55 shrink-0" />
-                          <span className="font-sans text-[12px] text-white/65 truncate">
+                          <Music2 className="w-3.5 h-3.5 text-white/70 shrink-0" />
+                          <span className="font-sans text-[12px] text-white/80 truncate">
                             {trackMeta.title} · Paused
                           </span>
-                          <VolumeX className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                          <VolumeX className="w-3.5 h-3.5 text-amber-300 shrink-0" />
                         </>
                       )}
                     </button>
@@ -445,7 +430,7 @@ export function MediaLightbox({
                 </div>
               )}
 
-              {/* MULTI-SLIDE INTERACTIVE CAROUSEL VIEW */}
+              {/* CAROUSEL */}
               {item.format === "carousel" && item.slides && item.slides.length > 0 && (
                 <div className="w-full h-full flex flex-col items-center justify-center">
                   <div className="relative flex items-center justify-center">
@@ -457,30 +442,25 @@ export function MediaLightbox({
                     />
                   </div>
 
-                  {/* Slide controls & counter */}
                   <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5">
                     <button
                       type="button"
                       onClick={() =>
-                        setSlideIndex((s) =>
-                          s > 0 ? s - 1 : item.slides!.length - 1
-                        )
+                        setSlideIndex((s) => (s > 0 ? s - 1 : item.slides!.length - 1))
                       }
-                      className="px-3 py-1.5 rounded-[10px] bg-white/[0.06] border border-white/10 text-white/85 hover:bg-white/15 font-mono text-[11px] uppercase tracking-wider transition-colors cursor-pointer"
+                      className="px-3 py-1.5 rounded-[10px] bg-white/12 border border-white/20 text-white hover:bg-white/20 font-mono text-[11px] uppercase tracking-wider transition-colors cursor-pointer"
                     >
                       ← Slide
                     </button>
-                    <span className="font-mono text-[11px] text-white/75 tracking-wider px-2 tabular-nums">
+                    <span className="font-mono text-[11px] text-white/80 tracking-wider px-2 tabular-nums">
                       {String(slideIndex + 1).padStart(2, "0")} /{" "}
                       {String(item.slides.length).padStart(2, "0")} ·{" "}
-                      <span className="text-white">{item.slides[slideIndex].label}</span>
+                      <span className="text-white font-semibold">{item.slides[slideIndex].label}</span>
                     </span>
                     <button
                       type="button"
-                      onClick={() =>
-                        setSlideIndex((s) => (s + 1) % item.slides!.length)
-                      }
-                      className="px-3 py-1.5 rounded-[10px] bg-white/[0.06] border border-white/10 text-white/85 hover:bg-white/15 font-mono text-[11px] uppercase tracking-wider transition-colors cursor-pointer"
+                      onClick={() => setSlideIndex((s) => (s + 1) % item.slides!.length)}
+                      className="px-3 py-1.5 rounded-[10px] bg-white/12 border border-white/20 text-white hover:bg-white/20 font-mono text-[11px] uppercase tracking-wider transition-colors cursor-pointer"
                     >
                       Slide →
                     </button>
@@ -489,7 +469,7 @@ export function MediaLightbox({
                         type="button"
                         onClick={togglePosterMusic}
                         aria-label={posterMusicPlaying ? "Mute song" : "Play song"}
-                        className="inline-flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-full bg-[#0F0F1C] border border-white/15 hover:border-white/30 font-sans text-[11px] font-medium text-white/90 cursor-pointer"
+                        className="inline-flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-full bg-white/12 hover:bg-white/20 border border-white/20 font-sans text-[11px] font-medium text-white cursor-pointer"
                       >
                         <img
                           src={trackMeta.artwork}
@@ -501,21 +481,20 @@ export function MediaLightbox({
                         {posterMusicPlaying ? (
                           <>
                             <span className="truncate max-w-[160px]">
-                              {trackMeta.title} · <span className="text-white/55">{trackMeta.artist}</span>
+                              {trackMeta.title} · <span className="text-white/70">{trackMeta.artist}</span>
                             </span>
-                            <Volume2 className="w-3.5 h-3.5 text-[#818CF8] shrink-0" />
+                            <Volume2 className="w-3.5 h-3.5 text-cyan-300 shrink-0" />
                           </>
                         ) : (
                           <>
-                            <span className="text-white/65">Paused</span>
-                            <VolumeX className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                            <span className="text-white/75">Paused</span>
+                            <VolumeX className="w-3.5 h-3.5 text-amber-300 shrink-0" />
                           </>
                         )}
                       </button>
                     )}
                   </div>
 
-                  {/* Mini Thumbnail Strip */}
                   <div className="mt-3 flex items-center gap-1.5 max-w-full overflow-x-auto pb-1 px-2 no-scrollbar">
                     {item.slides.map((slide, idx) => (
                       <button
@@ -525,8 +504,8 @@ export function MediaLightbox({
                         aria-label={`View slide ${idx + 1}: ${slide.label}`}
                         className={`shrink-0 w-10 h-12 rounded-md overflow-hidden border transition-all cursor-pointer ${
                           idx === slideIndex
-                            ? "border-[#4F46E5] ring-1 ring-[#4F46E5] opacity-100"
-                            : "border-white/10 opacity-45 hover:opacity-85"
+                            ? "border-cyan-400 ring-1 ring-cyan-400 opacity-100"
+                            : "border-white/20 opacity-50 hover:opacity-90"
                         }`}
                       >
                         <img
@@ -542,12 +521,14 @@ export function MediaLightbox({
               )}
             </div>
 
-            {/* RIGHT: Editorial Metadata Rail */}
-            <div className="flex flex-col justify-between p-6 sm:p-8 border-t lg:border-t-0 lg:border-l border-white/[0.07] lg:overflow-y-auto lg:max-h-[92vh]">
+            {/* RIGHT: Clean Light Editorial Metadata Rail */}
+            <div className="flex flex-col justify-between p-6 sm:p-8 bg-white border-t lg:border-t-0 lg:border-l border-slate-200/80 lg:overflow-y-auto lg:max-h-[92vh]">
               <div>
-                {/* Top Eyebrow Badges */}
                 <div className="flex flex-wrap items-center gap-2 pr-10">
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-mono text-[10px] uppercase tracking-wider bg-[#4F46E5]/15 border border-[#4F46E5]/30 text-[#818CF8]">
+                  <span
+                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-mono text-[10px] uppercase tracking-wider text-white font-semibold"
+                    style={{ background: "linear-gradient(135deg, #4F46E5, #06B6D4)" }}
+                  >
                     {item.format === "reel" ? (
                       <Film className="w-3 h-3" />
                     ) : item.format === "carousel" ? (
@@ -561,66 +542,60 @@ export function MediaLightbox({
                       ? `Carousel · ${item.slides?.length ?? 0} Slides`
                       : "Static Graphic"}
                   </span>
-                  <span className="px-3 py-1 rounded-full font-mono text-[10px] uppercase tracking-wider bg-white/[0.04] border border-white/[0.08] text-white/65">
+                  <span className="px-3 py-1 rounded-full font-mono text-[10px] uppercase tracking-wider bg-slate-100 border border-slate-200 text-slate-600 font-medium">
                     {item.phase}
                   </span>
                 </div>
 
-                {/* Pillar label */}
                 {pillarMeta && (
-                  <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/45 mt-5">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-indigo-600 font-semibold mt-5">
                     {pillarMeta.label}
                   </p>
                 )}
 
-                {/* Title */}
-                <h3 className="font-display font-bold text-white text-[22px] sm:text-[26px] leading-tight mt-2">
+                <h3 className="font-display font-bold text-slate-900 text-[22px] sm:text-[26px] leading-tight mt-2">
                   {item.title}
                 </h3>
 
-                {/* Narrative / Creative Rationale */}
-                <p className="font-sans text-[14px] text-white/70 leading-relaxed mt-4">
+                <p className="font-sans text-[14px] text-slate-600 leading-relaxed mt-4">
                   {item.subtitle}
                 </p>
 
-                {/* Active slide caption when viewing carousel */}
                 {item.format === "carousel" && item.slides?.[slideIndex]?.caption && (
-                  <div className="mt-5 p-4 rounded-xl bg-white/[0.03] border border-white/[0.08]">
-                    <p className="font-mono text-[10px] uppercase tracking-widest text-[#818CF8] mb-1">
+                  <div className="mt-5 p-4 rounded-xl bg-indigo-50/70 border border-indigo-100">
+                    <p className="font-mono text-[10px] uppercase tracking-widest text-indigo-700 font-semibold mb-1">
                       Slide {slideIndex + 1} · {item.slides[slideIndex].label}
                     </p>
-                    <p className="text-[13px] text-white/80 leading-relaxed">
+                    <p className="text-[13px] text-slate-700 leading-relaxed">
                       {item.slides[slideIndex].caption}
                     </p>
                   </div>
                 )}
 
-                {/* Specs Grid */}
-                <div className="mt-6 pt-5 border-t border-white/[0.07] grid grid-cols-2 gap-4">
+                <div className="mt-6 pt-5 border-t border-slate-100 grid grid-cols-2 gap-4">
                   <div>
-                    <p className="font-mono text-[10px] uppercase tracking-wider text-white/40">
+                    <p className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
                       Aspect Ratio
                     </p>
-                    <p className="font-sans font-semibold text-[13px] text-white mt-1">
+                    <p className="font-sans font-semibold text-[13px] text-slate-900 mt-1">
                       {item.aspect.replace("/", ":")}
                     </p>
                   </div>
                   <div>
-                    <p className="font-mono text-[10px] uppercase tracking-wider text-white/40">
+                    <p className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
                       {trackMeta ? "Soundtrack" : "Audio"}
                     </p>
-                    <p className="font-sans font-semibold text-[13px] text-white mt-1">
+                    <p className="font-sans font-semibold text-[13px] text-slate-900 mt-1">
                       {trackMeta ? `${trackMeta.title} — ${trackMeta.artist}` : "Original Video Audio"}
                     </p>
                   </div>
                 </div>
 
-                {/* Tags */}
                 <div className="mt-5 flex flex-wrap gap-1.5">
                   {item.tags.map((t) => (
                     <span
                       key={t}
-                      className="font-mono text-[10px] px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.08] text-white/65"
+                      className="font-mono text-[10px] px-2.5 py-1 rounded-full bg-slate-100 border border-slate-200/80 text-slate-600"
                     >
                       {t}
                     </span>
@@ -628,8 +603,7 @@ export function MediaLightbox({
                 </div>
               </div>
 
-              {/* Footer Counter + Keyboard Hint */}
-              <div className="mt-6 pt-4 border-t border-white/[0.07] flex items-center justify-between text-white/45 font-mono text-[10px] uppercase tracking-wider">
+              <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-slate-400 font-mono text-[10px] uppercase tracking-wider">
                 <span>
                   Asset {String(activeIndex + 1).padStart(2, "0")} /{" "}
                   {String(items.length).padStart(2, "0")}

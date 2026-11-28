@@ -1,83 +1,119 @@
 import SiteShell from "@/components/site/SiteShell";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
+import { CheckCircle2 } from "lucide-react";
 import SplitText from "@/components/ui/SplitText";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { usePageMeta } from "@/hooks/usePageMeta";
 
-const fadeUp = (delay = 0) => ({
-  initial: { opacity: 0, y: 24 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, margin: "-60px" },
-  transition: { duration: 0.65, delay, ease: [0.22, 1, 0.36, 1] as const },
-});
-
 const culture = [
-  { t: "Direct Impact", d: "Small team, real ownership of every project you touch." },
-  { t: "Real Projects", d: "No fake portfolio work. Real clients, real outcomes." },
-  { t: "Remote Flexible", d: "Async by default. Meetings only when they earn it." },
-  { t: "Grow Fast", d: "Generalists welcome. Pick what you want to learn next." },
+  { t: "Direct Impact", d: "Small team, real ownership of every product and campaign you ship.", grad: "linear-gradient(135deg, #4F46E5, #06B6D4)" },
+  { t: "Real Projects", d: "No fake agency concepts. Live clients, measurable results.", grad: "linear-gradient(135deg, #7C3AED, #EC4899)" },
+  { t: "Remote Flexible", d: "Async by default. Meetings only when they earn it.", grad: "linear-gradient(135deg, #059669, #06B6D4)" },
+  { t: "Grow Fast", d: "Generalists welcome. Learn across web, AI, and creative.", grad: "linear-gradient(135deg, #F97316, #EC4899)" },
 ];
 
 const positions = [
-  { role: "Frontend Developer", type: "Full-time", loc: "Remote", desc: "Build production React apps for our clients. Ship features end-to-end with the design and backend teams.", reqs: ["3+ years React + TypeScript", "Comfortable with Tailwind, design systems", "Experience shipping production work"] },
-  { role: "UI Designer", type: "Contract", loc: "Remote", desc: "Design interfaces and systems for client websites and applications. Collaborate closely with developers.", reqs: ["Strong Figma proficiency", "Portfolio of shipped product work", "Comfortable in dev handoff"] },
-  { role: "Digital Marketing Lead", type: "Full-time", loc: "Remote", desc: "Drive marketing engagements for selected clients. Strategy, execution, and reporting.", reqs: ["Hands-on social + content experience", "Analytics literacy", "Client communication skills"] },
+  {
+    role: "Frontend & AI Engineer",
+    type: "Full-time",
+    loc: "Remote",
+    desc: "Build fast React + TypeScript sites, interactive UX, and AI-powered automation tools for global clients.",
+    reqs: [
+      "Strong React, TypeScript & Tailwind CSS craft",
+      "Eye for modern visual polish and performance",
+      "Experience shipping production web applications",
+    ],
+  },
+  {
+    role: "Brand & UI/UX Designer",
+    type: "Contract",
+    loc: "Remote",
+    desc: "Craft vibrant interfaces, visual identities, and social content systems alongside our engineering team.",
+    reqs: [
+      "Strong Figma & design-system proficiency",
+      "Portfolio of shipped brand and digital product work",
+      "Comfortable collaborating closely with developers",
+    ],
+  },
+  {
+    role: "AI Video & Growth Strategist",
+    type: "Full-time",
+    loc: "Remote",
+    desc: "Lead full-funnel social media engines, generative AI video production, and paid local Meta campaigns.",
+    reqs: [
+      "Hands-on Reels, short-form video & creative direction experience",
+      "Data-driven Meta Ads & analytics literacy",
+      "Clear client communication skills",
+    ],
+  },
 ];
 
 export default function Careers() {
   usePageMeta({
-    title: "Careers — Join a Focused Team",
-    description: "Small team. Real projects. Direct impact. We're looking for developers, designers, and marketing leads who want to ship work that matters.",
+    title: "Careers — Join CybiconZ",
+    description:
+      "Small team. Real projects. Direct impact. We’re looking for engineers, designers, and AI growth strategists who ship work that matters.",
   });
+
   return (
     <SiteShell>
       {/* HERO */}
-      <section className="relative bg-[#060608] pt-32 pb-20 overflow-hidden">
-        <div className="absolute inset-0 grid-overlay pointer-events-none" />
-        <div className="absolute -top-32 right-1/3 w-[600px] h-[600px] rounded-full pointer-events-none" style={{ background: "rgba(79,70,229,0.12)", filter: "blur(120px)" }} />
-        
-        <div className="container relative">
-          <motion.span className="inline-block label-eyebrow text-violet px-3 py-1 rounded-full bg-violet/10 border border-violet/20" {...fadeUp(0)}>Join us</motion.span>
-          <h1 className="section-headline-reveal font-display font-extrabold text-ink mt-5 leading-[0.95] max-w-4xl" style={{ fontSize: "clamp(48px, 8vw, 96px)", letterSpacing: "-0.04em" }}>
-            <SplitText as="span" className="block">Build the Future</SplitText>
-            <SplitText as="span" className="block text-gradient" delay={0.2}>of Digital.</SplitText>
-          </h1>
-          <motion.p 
-            className="text-ink-muted text-lg mt-6 max-w-xl"
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
+      <section className="relative aurora-hero pt-32 sm:pt-40 pb-20 overflow-hidden">
+        <div className="absolute inset-0 grid-overlay pointer-events-none opacity-80" />
+        <div className="container relative z-10">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-indigo-200 font-mono text-[10.5px] uppercase tracking-[0.18em] text-indigo-600 font-semibold shadow-sm mb-5">
+            Join CybiconZ
+          </div>
+          <h1
+            className="font-display font-extrabold text-slate-900 leading-[0.94] max-w-4xl"
+            style={{ fontSize: "clamp(42px, 7vw, 84px)", letterSpacing: "-0.045em" }}
           >
-            We hire carefully and treat people like adults. Small team, big ownership, real client work.
-          </motion.p>
+            <SplitText as="span" className="block">
+              Build the Future
+            </SplitText>
+            <SplitText as="span" className="block" innerClassName="text-gradient" delay={0.18}>
+              of Digital Systems.
+            </SplitText>
+          </h1>
+          <p className="text-slate-600 text-[17px] mt-6 max-w-xl leading-[1.75]">
+            We hire carefully and treat people like owners. Lean studio, zero corporate theater, real client outcomes.
+          </p>
         </div>
       </section>
 
       {/* CULTURE */}
-      <section className="relative py-16 sm:py-24 lg:py-[100px] overflow-hidden" style={{ background: "#0A0A12", borderTop: "1px solid rgba(255,255,255,0.06)" }}>
-        {/* Cyan atmospheric glow */}
-        <div 
-          aria-hidden 
-          className="absolute w-[600px] h-[600px] rounded-full pointer-events-none opacity-[0.06]"
-          style={{ background: "radial-gradient(#06B6D4, transparent 70%)", top: "-100px", left: "-100px", filter: "blur(100px)" }}
-        />
-
-        <div className="container relative z-10">
-          <motion.span className="label-eyebrow text-violet" {...fadeUp(0)}>Culture</motion.span>
-          <h2 className="section-headline-reveal font-display font-extrabold text-ink mt-3 mb-10 md:mb-12" style={{ fontSize: "clamp(30px, 5vw, 56px)", letterSpacing: "-0.03em" }}>How we work.</h2>
+      <section className="py-20 bg-white border-t border-slate-200/70">
+        <div className="container">
+          <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-indigo-600 font-semibold">
+            Culture
+          </span>
+          <h2
+            className="font-display font-extrabold text-slate-900 mt-3 mb-10"
+            style={{ fontSize: "clamp(30px, 4.5vw, 52px)", letterSpacing: "-0.035em" }}
+          >
+            How we work.
+          </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {culture.map((c, i) => (
-              <motion.div key={c.t}
-                initial={{ opacity: 0, y: 24 }}
+              <motion.div
+                key={c.t}
+                initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.65, delay: 0.1 + i * 0.08, ease: [0.22, 1, 0.36, 1] }}
-                className="rounded-2xl p-6 transition-all duration-250 ease-in-out hover:-translate-y-[6px]"
-                style={{ background: "#0F0F1C", border: "1px solid rgba(255,255,255,0.07)", borderTop: "3px solid #4F46E5" }}>
-                <h3 className="font-display font-bold text-lg" style={{ color: "#F0EEFF" }}>{c.t}</h3>
-                <p className="text-[14px] sm:text-sm mt-2 leading-relaxed" style={{ color: "rgba(255,255,255,0.7)" }}>{c.d}</p>
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{ duration: 0.5, delay: i * 0.07 }}
+                className="relative rounded-[18px] p-6 bg-slate-50/80 border border-slate-200/90 hover:bg-white hover:shadow-md hover:-translate-y-1 transition-all overflow-hidden"
+              >
+                <div
+                  className="absolute top-0 left-0 right-0 h-[3px]"
+                  style={{ background: c.grad }}
+                />
+                <h3 className="font-display font-bold text-lg text-slate-900 mt-1">
+                  {c.t}
+                </h3>
+                <p className="text-[14px] mt-2 leading-relaxed text-slate-600">
+                  {c.d}
+                </p>
               </motion.div>
             ))}
           </div>
@@ -85,67 +121,74 @@ export default function Careers() {
       </section>
 
       {/* OPEN POSITIONS */}
-      <section className="relative py-16 sm:py-24 lg:py-[100px] overflow-hidden">
-        <div className="container relative z-10 max-w-3xl">
-          <motion.span className="label-eyebrow text-violet" {...fadeUp(0)}>Open positions</motion.span>
-          <h2 className="section-headline-reveal font-display font-extrabold text-ink mt-3 mb-10" style={{ fontSize: "clamp(36px, 5vw, 56px)", letterSpacing: "-0.03em" }}>Roles we're hiring for.</h2>
+      <section className="py-20 aurora-soft border-t border-slate-200/70">
+        <div className="container max-w-3xl">
+          <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-indigo-600 font-semibold">
+            Open Roles
+          </span>
+          <h2
+            className="font-display font-extrabold text-slate-900 mt-3 mb-10"
+            style={{ fontSize: "clamp(32px, 4.5vw, 52px)", letterSpacing: "-0.035em" }}
+          >
+            Roles we’re hiring for.
+          </h2>
+
           <Accordion type="single" collapsible className="space-y-3">
             {positions.map((p, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: i * 0.1 }}
-                className="relative"
+              <AccordionItem
+                key={p.role}
+                value={`p-${i}`}
+                className="bg-white border border-slate-200/90 rounded-[16px] px-6 shadow-sm"
               >
-                {/* Subtle alternating glows for positions */}
-                <div 
-                  aria-hidden 
-                  className="absolute w-[300px] h-[300px] rounded-full pointer-events-none opacity-[0.03]"
-                  style={{ 
-                    background: `radial-gradient(${i % 2 === 0 ? '#4F46E5' : '#06B6D4'}, transparent 70%)`,
-                    top: '50%',
-                    left: i % 2 === 0 ? '-150px' : 'auto',
-                    right: i % 2 !== 0 ? '-150px' : 'auto',
-                    transform: 'translateY(-50%)',
-                    filter: 'blur(60px)'
-                  }}
-                />
-                
-                <AccordionItem value={`p-${i}`} className="bg-white/[0.03] border border-white/[0.06] rounded-2xl px-6 relative z-10">
-                  <AccordionTrigger className="hover:no-underline">
-                    <div className="flex flex-wrap items-center gap-3 text-left">
-                      <span className="font-display font-bold text-ink text-lg">{p.role}</span>
-                      <span className="text-[11px] font-mono uppercase tracking-wider px-2.5 py-1 rounded-full bg-violet/15 text-violet">{p.type}</span>
-                      <span className="text-[11px] font-mono uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/[0.06] text-ink-muted">{p.loc}</span>
-                    </div>
-                  </AccordionTrigger>
-                  <AccordionContent>
-                    <div className="pb-4">
-                      <p className="text-ink-muted leading-relaxed">{p.desc}</p>
-                      <h4 className="label-eyebrow text-ink mt-5 mb-2">Requirements</h4>
-                      <ul className="space-y-1.5 mb-8">
-                        {p.reqs.map(r => <li key={r} className="text-sm text-ink-muted flex gap-2"><span className="text-violet">●</span>{r}</li>)}
-                      </ul>
-                      <MagneticButton href="/contact" variant="primary">Apply →</MagneticButton>
-                    </div>
-                  </AccordionContent>
-                </AccordionItem>
-              </motion.div>
+                <AccordionTrigger className="hover:no-underline py-5">
+                  <div className="flex flex-wrap items-center gap-2.5 text-left">
+                    <span className="font-display font-bold text-slate-900 text-lg">
+                      {p.role}
+                    </span>
+                    <span className="text-[10.5px] font-mono uppercase tracking-wider px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100 font-semibold">
+                      {p.type}
+                    </span>
+                    <span className="text-[10.5px] font-mono uppercase tracking-wider px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">
+                      {p.loc}
+                    </span>
+                  </div>
+                </AccordionTrigger>
+                <AccordionContent>
+                  <div className="pb-5">
+                    <p className="text-slate-600 leading-relaxed text-[14.5px]">{p.desc}</p>
+                    <h4 className="font-mono text-[10px] uppercase tracking-widest text-slate-500 font-semibold mt-5 mb-2.5">
+                      What we look for
+                    </h4>
+                    <ul className="space-y-2 mb-7">
+                      {p.reqs.map((r) => (
+                        <li key={r} className="text-sm text-slate-700 flex items-start gap-2.5">
+                          <CheckCircle2 className="w-4 h-4 text-indigo-600 shrink-0 mt-0.5" />
+                          <span>{r}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    <MagneticButton href="/contact" variant="primary">
+                      Apply for this role →
+                    </MagneticButton>
+                  </div>
+                </AccordionContent>
+              </AccordionItem>
             ))}
           </Accordion>
 
-          <motion.div 
-            {...fadeUp(0.4)}
-            className="bg-white/[0.03] border border-white/[0.06] rounded-2xl p-8 mt-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4"
-          >
+          <div className="bg-white border border-slate-200/90 rounded-[20px] p-7 sm:p-8 mt-8 flex flex-col md:flex-row md:items-center md:justify-between gap-5 shadow-sm">
             <div>
-              <h3 className="font-display font-bold text-ink text-lg">Don't see your role?</h3>
-              <p className="text-ink-muted text-sm mt-1">Tell us what you'd build here. We'll listen.</p>
+              <h3 className="font-display font-bold text-slate-900 text-xl">
+                Don’t see your exact role?
+              </h3>
+              <p className="text-slate-600 text-sm mt-1">
+                Tell us what you love building. We’re always glad to meet sharp builders.
+              </p>
             </div>
-            <MagneticButton href="/contact" variant="primary">Say hello →</MagneticButton>
-          </motion.div>
+            <MagneticButton href="/contact" variant="primary">
+              Say hello →
+            </MagneticButton>
+          </div>
         </div>
       </section>
     </SiteShell>

@@ -3,8 +3,7 @@ import { useScrollTheme } from "@/hooks/useScrollTheme";
 export function ThemeOverlay() {
   const { index, glow } = useScrollTheme();
   const odd = index % 2 === 1;
-  // Odd sections: bottom-left. Even sections: top-right.
-  const position = odd ? "20% 80%" : "80% 20%";
+  const position = odd ? "18% 82%" : "82% 18%";
 
   return (
     <div
@@ -14,7 +13,6 @@ export function ThemeOverlay() {
         inset: 0,
         pointerEvents: "none",
         zIndex: 0,
-        mixBlendMode: "screen",
         background: `radial-gradient(900px 700px at ${position}, ${glow}, transparent 70%)`,
         transition: "background 800ms ease",
       }}

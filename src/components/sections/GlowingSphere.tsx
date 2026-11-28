@@ -84,11 +84,11 @@ const fragmentShader = `
     float mx = vUv.x + mouseInfluence.x;
     float my = vUv.y + mouseInfluence.y;
 
-    vec3 pink    = vec3(0.95, 0.38, 0.65);
-    vec3 orange  = vec3(0.95, 0.62, 0.22);
-    vec3 purple  = vec3(0.45, 0.20, 0.85);
-    vec3 blue    = vec3(0.22, 0.42, 0.95);
-    vec3 hotpink = vec3(0.90, 0.15, 0.55);
+    vec3 pink    = vec3(0.95, 0.30, 0.24);
+    vec3 orange  = vec3(0.96, 0.54, 0.22);
+    vec3 purple  = vec3(0.18, 0.15, 0.24);
+    vec3 blue    = vec3(0.08, 0.65, 0.62);
+    vec3 hotpink = vec3(0.92, 0.72, 0.38);
 
     vec3 col = mix(pink,    orange,  n1);
     col       = mix(col,    purple,  n2 * 0.7);

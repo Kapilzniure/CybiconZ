@@ -1,6 +1,5 @@
-import { useState, useEffect, useRef, Suspense, lazy } from 'react'
+import { useState, useEffect, useRef, Suspense, lazy, Component, type ReactNode } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Component, type ReactNode } from 'react'
 import { useLoadingManager } from '@/contexts/LoadingContext'
 
 const SplineComponent = lazy(() =>
@@ -31,6 +30,8 @@ interface SplineLoaderProps {
   onLoad?: () => void
   placeholder?: ReactNode
   critical?: boolean
+  interactive?: boolean
+  blendScreen?: boolean
 }
 
 export function SplineLoader({
@@ -38,36 +39,36 @@ export function SplineLoader({
   width = '100%',
   height = '100%',
   className = '',
-  placeholderColor = '#0A0A12',
-  rootMargin = '300px',
+  placeholderColor = 'transparent',
+  rootMargin = '320px',
   onLoad,
   placeholder,
   critical = false,
+  interactive = true,
+  blendScreen = false,
 }: SplineLoaderProps) {
   const [shouldLoad, setShouldLoad] = useState(critical)
   const [isLoaded, setIsLoaded] = useState(false)
-  const [isVisible, setIsVisible] = useState(false)
+  const [isVisible, setIsVisible] = useState(critical)
   const containerRef = useRef<HTMLDivElement>(null)
 
-  let loadingManager: any = null;
+  let loadingManager: ReturnType<typeof useLoadingManager> | null = null
   try {
-    loadingManager = useLoadingManager();
-  } catch (e) {
-    // Ignore if not in context
+    loadingManager = useLoadingManager()
+  } catch {
+    // Ignore outside LoadingProvider
   }
 
   useEffect(() => {
-    if (critical && loadingManager) {
-      loadingManager.registerAsset();
-    }
-  }, [critical, loadingManager]);
+    if (critical && loadingManager) loadingManager.registerAsset()
+  }, [critical, loadingManager])
 
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => {
-        setIsVisible(entry.isIntersecting);
+        setIsVisible(entry.isIntersecting)
         if (entry.isIntersecting && !critical && !shouldLoad) {
-          setShouldLoad(true);
+          setShouldLoad(true)
         }
       },
       { rootMargin }
@@ -78,9 +79,7 @@ export function SplineLoader({
 
   function handleLoad() {
     setIsLoaded(true)
-    if (critical && loadingManager) {
-      loadingManager.markAssetLoaded();
-    }
+    if (critical && loadingManager) loadingManager.markAssetLoaded()
     onLoad?.()
   }
 
@@ -88,14 +87,20 @@ export function SplineLoader({
     <div
       ref={containerRef}
       className={className}
-      style={{ width, height, position: 'relative', overflow: 'hidden' }}
+      style={{
+        width,
+        height,
+        position: 'relative',
+        overflow: 'hidden',
+        mixBlendMode: blendScreen ? 'screen' : 'normal',
+      }}
     >
       <AnimatePresence>
         {!isLoaded && (
           <motion.div
             key="skeleton"
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.8 }}
+            transition={{ duration: 0.6 }}
             style={{
               position: 'absolute',
               inset: 0,
@@ -114,14 +119,14 @@ export function SplineLoader({
       {shouldLoad && (
         <motion.div
           animate={{ opacity: isLoaded ? 1 : 0 }}
-          transition={{ duration: 0.8, ease: 'easeOut' }}
-          style={{ 
-            position: 'absolute', 
-            inset: 0, 
-            width: '100%', 
-            height: '100%', 
-            pointerEvents: 'none',
-            display: isVisible ? 'block' : 'none' 
+          transition={{ duration: 0.75, ease: 'easeOut' }}
+          style={{
+            position: 'absolute',
+            inset: 0,
+            width: '100%',
+            height: '100%',
+            pointerEvents: interactive ? 'auto' : 'none',
+            visibility: isVisible || critical ? 'visible' : 'hidden',
           }}
         >
           <SplineErrorBoundary>
@@ -141,28 +146,31 @@ export function SplineLoader({
 
 function RobotSkeleton() {
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12 }}>
-      <div style={{
-          width: 60, height: 60, borderRadius: '50%',
-          border: '2px solid rgba(0,196,255,0.2)',
-          borderTopColor: '#00C4FF',
-          animation: 'spin 1s linear infinite'
-      }} />
-      <style>{`@keyframes spin { 100% { transform: rotate(360deg); } }`}</style>
+    <div className="flex flex-col items-center gap-3">
+      <div
+        className="w-10 h-10 rounded-full animate-spin"
+        style={{
+          border: '1.5px solid rgba(245,242,236,0.14)',
+          borderTopColor: '#FF4D3D',
+        }}
+      />
+      <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#F5F2EC]/45">
+        Loading 3D Scene
+      </span>
     </div>
   )
 }
 
-// Pure CSS hero placeholder (won't lag)
 export function HeroPlaceholder() {
   return (
-    <div style={{ position: 'absolute', inset: 0, background: '#050507', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-      <div style={{
-          width: 40, height: 40, borderRadius: '50%',
-          border: '2px solid rgba(0,196,255,0.2)',
-          borderTopColor: '#39FF14',
-          animation: 'spin 1s linear infinite'
-      }} />
+    <div className="absolute inset-0 flex items-center justify-center bg-transparent">
+      <div
+        className="w-11 h-11 rounded-full animate-spin"
+        style={{
+          border: '1.5px solid rgba(245,242,236,0.14)',
+          borderTopColor: '#FF4D3D',
+        }}
+      />
     </div>
   )
 }

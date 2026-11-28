@@ -1,17 +1,16 @@
 import { ReactNode } from "react";
-import { useLocation } from "react-router-dom";
-// import AnnouncementBar from "./AnnouncementBar";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
 import PageWrapper from "./PageWrapper";
+import { AgencyConcierge } from "@/components/ui/AgencyConcierge";
 
 export default function SiteShell({ children }: { children: ReactNode }) {
-  const location = useLocation();
   return (
     <div>
       <Navbar />
       <PageWrapper>{children}</PageWrapper>
       <Footer />
+      <AgencyConcierge />
     </div>
   );
 }

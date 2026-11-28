@@ -1,437 +1,118 @@
-import { useState, useEffect, useRef, lazy, Suspense } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useState } from "react";
+import { motion } from "framer-motion";
+import GlowingSphere from "@/components/sections/GlowingSphere";
+import SplineWhyUs from "@/components/sections/SplineWhyUs";
 
-const GlowingSphere = lazy(() => import("./GlowingSphere"));
-
-const ITEMS = [
+const PRINCIPLES = [
   {
     number: "01",
-    fear: "I can't reach anyone after I sign.",
-    answer: "We work with 2–3 clients at a time. The person who responds is the person building your product.",
-    color: "#00C4FF",
-    rgb: "0,196,255",
-    accent: [0, 0.769, 1.0] as [number, number, number],
+    label: "Senior Team Direct",
+    title: "You speak directly to the builders.",
+    answer:
+      "We intentionally partner with a focused roster of clients at once. Zero middlemen — our engineers, designers, and growth strategists work directly with your business.",
+    orbAccent: [0.98, 0.30, 0.24] as [number, number, number],
   },
   {
     number: "02",
-    fear: "I don't know if I can afford this.",
-    answer: "We give you the price before you commit. No packages, no hidden costs.",
-    color: "#39FF14",
-    rgb: "57,255,20",
-    accent: [0.224, 1.0, 0.078] as [number, number, number],
+    label: "Radical Clarity",
+    title: "Fixed upfront scope. Zero mystery retainers.",
+    answer:
+      "Honest pricing, clear sprint timelines, and exact deliverables agreed before day one. No bloated agency markups or hidden monthly fees.",
+    orbAccent: [0.96, 0.56, 0.22] as [number, number, number],
   },
   {
     number: "03",
-    fear: "I won't understand what was built.",
-    answer: "Every project ends with a walkthrough and full docs. You own it completely.",
-    color: "#F59E0B",
-    rgb: "245,158,11",
-    accent: [0.961, 0.620, 0.043] as [number, number, number],
+    label: "Full Autonomy",
+    title: "100% code, domain & creative ownership.",
+    answer:
+      "Every launch concludes with source repositories, creative masters, documentation, and walkthrough videos — zero lock-in, ever.",
+    orbAccent: [0.08, 0.72, 0.65] as [number, number, number],
   },
-] as const;
-
-type Idx = 0 | 1 | 2;
-
-const ORB_SIZE = 200;
-
-// Orb center as fraction of container (0–1)
-const ORB_CENTERS: [number, number][] = [
-  [0.32, 0.48],  // phase 0 — upper-left
-  [0.70, 0.76],  // phase 1 — lower-right
-  [0.32, 0.76],  // phase 2 — lower-left
 ];
-
-// Item card anchors (fraction of container) — placed at the corners
-// We'll render them as position:absolute using these fractions
-const ITEM_ANCHORS = [
-  { cx: 0.32, cy: 0.48, side: "left"  as const },
-  { cx: 0.70, cy: 0.76, side: "right" as const },
-  { cx: 0.32, cy: 0.76, side: "left"  as const },
-];
-
-// ─── Desktop ───────────────────────────────────────────────────────────────────
-
-function Desktop() {
-  const [phase, setPhase]   = useState<Idx>(0);
-  const [paused, setPaused] = useState(false);
-  const wrapRef = useRef<HTMLDivElement>(null);
-  const [dim, setDim] = useState({ w: 1200, h: 820 });
-
-  // Measure container
-  useEffect(() => {
-    const update = () => {
-      if (wrapRef.current) {
-        setDim({ w: wrapRef.current.offsetWidth, h: wrapRef.current.offsetHeight });
-      }
-    };
-    update();
-    window.addEventListener("resize", update);
-    return () => window.removeEventListener("resize", update);
-  }, []);
-
-  // Auto-cycle
-  useEffect(() => {
-    if (paused) return;
-    const id = setInterval(() => setPhase(p => ((p + 1) % 3) as Idx), 3800);
-    return () => clearInterval(id);
-  }, [paused]);
-
-  const item = ITEMS[phase];
-  const { w, h } = dim;
-
-  // Orb top-left pixel positions
-  const orbX = ORB_CENTERS[phase][0] * w - ORB_SIZE / 2;
-  const orbY = ORB_CENTERS[phase][1] * h - ORB_SIZE / 2;
-
-  // SVG waypoint centers for path lines
-  const pts = ORB_CENTERS.map(([cx, cy]) => ({ x: cx * w, y: cy * h }));
-
-  return (
-    <div
-      ref={wrapRef}
-      style={{
-        position:   "relative",
-        width:      "100%",
-        height:     "100vh",
-        overflow:   "hidden",
-        minHeight:  720,
-      }}
-    >
-      {/* Headline */}
-      <div style={{
-        position:      "absolute",
-        top:           0,
-        left:          0,
-        right:         0,
-        textAlign:     "center",
-        paddingTop:    72,
-        zIndex:        10,
-        pointerEvents: "none",
-      }}>
-        <div style={{ display: "inline-flex", alignItems: "center", gap: 10, marginBottom: 14 }}>
-          <div style={{ width: 16, height: 1, background: "rgba(255,255,255,0.2)" }} />
-          <span style={{
-            fontFamily:    "'DM Mono', monospace",
-            fontSize:      10,
-            letterSpacing: "0.2em",
-            textTransform: "uppercase",
-            color:         "rgba(255,255,255,0.65)",
-          }}>
-            Why Us
-          </span>
-        </div>
-        <h2 style={{
-          fontFamily:    "'Bricolage Grotesque', system-ui, sans-serif",
-          fontWeight:    800,
-          fontStyle:     "italic",
-          fontSize:      "clamp(40px, 5vw, 72px)",
-          letterSpacing: "-0.04em",
-          lineHeight:    0.85,
-          color:         "#ffffff",
-          margin:        0,
-        }}>
-          Built for<br />
-          <span style={{ color: "rgba(255,255,255,0.65)" }}>
-            certainty.
-          </span>
-        </h2>
-      </div>
-
-      {/* Faint triangular path */}
-      <svg
-        aria-hidden
-        style={{ position: "absolute", inset: 0, width: "100%", height: "100%", pointerEvents: "none", zIndex: 1 }}
-      >
-        <polygon
-          points={pts.map(p => `${p.x},${p.y}`).join(" ")}
-          fill="none"
-          stroke="rgba(255,255,255,0.05)"
-          strokeWidth="1"
-          strokeDasharray="5 16"
-        />
-        {/* Tiny corner markers */}
-        {pts.map((p, i) => (
-          <circle key={i} cx={p.x} cy={p.y} r="3" fill="rgba(255,255,255,0.06)" />
-        ))}
-      </svg>
-
-      {/* Moving orb */}
-      <motion.div
-        animate={{ x: orbX, y: orbY }}
-        transition={{ duration: 1.6, ease: [0.25, 0.46, 0.45, 0.94] }}
-        style={{
-          position:      "absolute",
-          left:          0,
-          top:           0,
-          width:         ORB_SIZE,
-          height:        ORB_SIZE,
-          zIndex:        2,
-          pointerEvents: "none",
-        }}
-      >
-        {/* Ambient glow */}
-        <motion.div
-          animate={{
-            background: `radial-gradient(circle at 50% 50%, rgba(${item.rgb}, 0.22) 0%, transparent 65%)`,
-          }}
-          transition={{ duration: 1.0, ease: "easeInOut" }}
-          style={{ position: "absolute", inset: "-70%", borderRadius: "50%", pointerEvents: "none" }}
-        />
-        <Suspense fallback={null}>
-          <GlowingSphere accentColor={item.accent} />
-        </Suspense>
-      </motion.div>
-
-      {/* Item cards */}
-      {ITEMS.map((it, i) => {
-        const idx      = i as Idx;
-        const isActive = phase === idx;
-        const anchor   = ITEM_ANCHORS[i];
-        const cx       = anchor.cx * w;
-        const cy       = anchor.cy * h;
-        const CARD_W   = 240;
-        const isRight  = anchor.side === "right";
-
-        // Position card so it doesn't sit on top of orb:
-        // - left side items: card right edge ends just before orb left
-        // - right side items: card left edge starts just after orb right
-        const OFFSET = ORB_SIZE / 2 + 28; // half orb + gap
-
-        const cardStyle: React.CSSProperties = isRight
-          ? { left: cx + OFFSET, top: cy - 64 }
-          : { left: cx - OFFSET - CARD_W, top: cy - 64 };
-
-        return (
-          <motion.div
-            key={i}
-            onMouseEnter={() => { setPaused(true); setPhase(idx); }}
-            onMouseLeave={() => setPaused(false)}
-            animate={{ opacity: isActive ? 1 : 0.22 }}
-            transition={{ duration: 0.45 }}
-            style={{
-              position:  "absolute",
-              width:     CARD_W,
-              zIndex:    5,
-              cursor:    "default",
-              textAlign: isRight ? "left" : "right",
-              ...cardStyle,
-            }}
-          >
-            <span style={{
-              fontFamily:    "'DM Mono', monospace",
-              fontSize:      10,
-              letterSpacing: "0.15em",
-              color:         isActive ? it.color : "rgba(255,255,255,0.45)",
-              display:       "block",
-              marginBottom:  10,
-              transition:    "color 0.4s",
-            }}>
-              {it.number}
-            </span>
-            <p style={{
-              fontFamily: "'Bricolage Grotesque', sans-serif",
-              fontWeight: 700,
-              fontSize:   "clamp(15px, 1.3vw, 19px)",
-              color:      isActive ? "#ffffff" : "rgba(255,255,255,0.7)",
-              lineHeight: 1.25,
-              margin:     "0 0 12px",
-              transition: "color 0.4s",
-            }}>
-              {it.fear}
-            </p>
-            <AnimatePresence>
-              {isActive && (
-                <motion.p
-                  initial={{ opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: 4 }}
-                  transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                  style={{
-                    fontFamily: "'Plus Jakarta Sans', sans-serif",
-                    fontSize:   13,
-                    lineHeight: 1.72,
-                    color:      "rgba(255,255,255,0.75)",
-                    margin:     0,
-                  }}
-                >
-                  {it.answer}
-                </motion.p>
-              )}
-            </AnimatePresence>
-          </motion.div>
-        );
-      })}
-
-      {/* Phase dots + CTA — bottom center */}
-      <div style={{
-        position:       "absolute",
-        bottom:         48,
-        left:           "50%",
-        transform:      "translateX(-50%)",
-        display:        "flex",
-        flexDirection:  "column",
-        alignItems:     "center",
-        gap:            20,
-        zIndex:         10,
-      }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-          {ITEMS.map((it, i) => (
-            <motion.button
-              key={i}
-              onClick={() => {
-                setPhase(i as Idx);
-                setPaused(true);
-                setTimeout(() => setPaused(false), 6000);
-              }}
-              animate={{
-                width:      phase === i ? 26 : 8,
-                background: phase === i ? it.color : "rgba(255,255,255,0.18)",
-              }}
-              transition={{ duration: 0.35 }}
-              style={{ height: 8, borderRadius: 4, border: "none", cursor: "pointer", padding: 0, flexShrink: 0 }}
-            />
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-// ─── Mobile ────────────────────────────────────────────────────────────────────
-
-function Mobile() {
-  const [active, setActive] = useState<Idx | null>(null);
-  const accentColor = active !== null ? ITEMS[active].accent : null;
-
-  return (
-    <div style={{ display: "flex", flexDirection: "column", width: "100%", padding: "88px 24px 80px" }}>
-
-      {/* Headline */}
-      <div style={{ marginBottom: 36 }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 14 }}>
-          <div style={{ width: 14, height: 1, background: "rgba(255,255,255,0.2)" }} />
-          <span style={{ fontFamily: "'DM Mono', monospace", fontSize: 10, letterSpacing: "0.2em", textTransform: "uppercase", color: "rgba(255,255,255,0.65)" }}>
-            Why Us
-          </span>
-        </div>
-        <h2 style={{
-          fontFamily:    "'Bricolage Grotesque', system-ui, sans-serif",
-          fontWeight:    800,
-          fontStyle:     "italic",
-          fontSize:      "clamp(32px, 9vw, 48px)",
-          letterSpacing: "-0.04em",
-          lineHeight:    0.85,
-          color:         "#ffffff",
-          margin:        0,
-        }}>
-          Built for<br />
-          <span style={{ color: "rgba(255,255,255,0.65)" }}>
-            certainty.
-          </span>
-        </h2>
-      </div>
-
-      {/* Orb */}
-      <div style={{ width: "min(240px, 68vw)", height: "min(240px, 68vw)", alignSelf: "center", marginBottom: 36, position: "relative" }}>
-        <motion.div
-          animate={{
-            background: active !== null
-              ? `radial-gradient(circle at 50% 50%, rgba(${ITEMS[active].rgb}, 0.2) 0%, transparent 70%)`
-              : "radial-gradient(circle at 50% 50%, rgba(100,60,200,0.1) 0%, transparent 70%)",
-          }}
-          transition={{ duration: 0.9 }}
-          style={{ position: "absolute", inset: "-35%", borderRadius: "50%", pointerEvents: "none" }}
-        />
-        <Suspense fallback={null}>
-          <GlowingSphere accentColor={accentColor} />
-        </Suspense>
-      </div>
-
-      {/* Accordion */}
-      <div>
-        {ITEMS.map((item, i) => {
-          const idx      = i as Idx;
-          const isActive = active === idx;
-
-          return (
-            <div
-              key={i}
-              onClick={() => setActive(isActive ? null : idx)}
-              style={{ borderTop: "1px solid rgba(255,255,255,0.07)", padding: "18px 0", cursor: "pointer" }}
-            >
-              <div style={{ display: "flex", alignItems: "flex-start", gap: 14 }}>
-                <span style={{
-                  fontFamily: "'DM Mono', monospace", fontSize: 10,
-                  color: isActive ? item.color : "rgba(255,255,255,0.5)",
-                  flexShrink: 0, marginTop: 2, transition: "color 0.3s",
-                }}>
-                  {item.number}
-                </span>
-                <div style={{ flex: 1 }}>
-                  <p style={{
-                    fontFamily: "'Bricolage Grotesque', sans-serif",
-                    fontWeight: 700, fontSize: 16,
-                    color: isActive ? "#ffffff" : "rgba(255,255,255,0.7)",
-                    lineHeight: 1.3, margin: 0, transition: "color 0.3s",
-                  }}>
-                    {item.fear}
-                  </p>
-                  <AnimatePresence>
-                    {isActive && (
-                      <motion.p
-                        initial={{ opacity: 0, height: 0, marginTop: 0 }}
-                        animate={{ opacity: 1, height: "auto", marginTop: 10 }}
-                        exit={{ opacity: 0, height: 0, marginTop: 0 }}
-                        transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                        style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: 14, color: "rgba(255,255,255,0.75)", lineHeight: 1.7, margin: 0, overflow: "hidden" }}
-                      >
-                        {item.answer}
-                      </motion.p>
-                    )}
-                  </AnimatePresence>
-                </div>
-                <motion.span
-                  animate={{ color: isActive ? item.color : "rgba(255,255,255,0.15)", rotate: isActive ? 90 : 0 }}
-                  transition={{ duration: 0.25 }}
-                  style={{ fontFamily: "'DM Mono', monospace", fontSize: 14, flexShrink: 0, marginTop: 2 }}
-                >
-                  →
-                </motion.span>
-              </div>
-            </div>
-          );
-        })}
-        <div style={{ borderTop: "1px solid rgba(255,255,255,0.07)" }} />
-      </div>
-
-    </div>
-  );
-}
-
-// ─── Root ──────────────────────────────────────────────────────────────────────
 
 export default function WhyUs() {
-  const [isMobile, setIsMobile] = useState(
-    () => typeof window !== "undefined" && window.innerWidth < 768
-  );
-
-  useEffect(() => {
-    const h = () => setIsMobile(window.innerWidth < 768);
-    window.addEventListener("resize", h);
-    return () => window.removeEventListener("resize", h);
-  }, []);
+  const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
+  const activeAccent = hoveredIdx !== null ? PRINCIPLES[hoveredIdx].orbAccent : null;
 
   return (
     <section
       data-section="why-us-section"
-      style={{
-        position:   "relative",
-        overflow:   "hidden",
-        background: "#050507",
-        borderTop:  "1px solid rgba(255,255,255,0.06)",
-      }}
+      className="relative studio-stone-alt py-24 sm:py-32 border-t border-[#111014]/10 overflow-hidden"
     >
-      {isMobile ? <Mobile /> : <Desktop />}
+      <div className="container relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-[0.95fr_1.05fr] gap-12 lg:gap-16 items-center">
+          {/* LEFT: Seamless Obsidian 3D Stage (SplineWhyUs + Subtle Golden-Hour GlowingSphere) */}
+          <div className="relative rounded-[16px] overflow-hidden studio-obsidian border border-[#111014]/12 min-h-[420px] sm:min-h-[500px] flex flex-col justify-between shadow-[0_24px_60px_rgba(17,16,20,0.14)]">
+            <div className="absolute inset-0 opacity-65 pointer-events-none">
+              <GlowingSphere accentColor={activeAccent} />
+            </div>
+
+            <div className="relative z-10 flex-1 min-h-[340px]">
+              <SplineWhyUs />
+            </div>
+
+            <div className="relative z-20 px-5 py-4 bg-black/45 backdrop-blur-md border-t border-white/10 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em]">
+              <span className="text-[#F5F2EC]/65">Hover principles to tune core</span>
+              <span className="text-[#FF4D3D]">3D Unit · 03</span>
+            </div>
+          </div>
+
+          {/* RIGHT: Swiss Editorial Ledger (Zero Generic Icon Cards) */}
+          <div>
+            <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#FF4D3D] font-medium mb-4">
+              03 / Studio Standard
+            </p>
+            <h2
+              className="headline text-[#111014] mb-10"
+              style={{ fontSize: "clamp(34px, 4.8vw, 58px)" }}
+            >
+              Built like a craft lab,
+              <span className="block text-[#111014]/45">never a factory.</span>
+            </h2>
+
+            <div className="divide-y divide-[#111014]/12 border-t border-b border-[#111014]/12">
+              {PRINCIPLES.map((item, idx) => {
+                const isHovered = hoveredIdx === idx;
+                return (
+                  <motion.div
+                    key={item.number}
+                    initial={{ opacity: 0, y: 14 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, margin: "-40px" }}
+                    transition={{ duration: 0.45, delay: idx * 0.07 }}
+                    onMouseEnter={() => setHoveredIdx(idx)}
+                    onMouseLeave={() => setHoveredIdx(null)}
+                    className={`py-6 transition-all duration-200 cursor-default ${
+                      isHovered ? "pl-3" : ""
+                    }`}
+                  >
+                    <div className="flex items-baseline gap-5">
+                      <span
+                        className={`font-mono text-xs tracking-[0.16em] shrink-0 transition-colors ${
+                          isHovered ? "text-[#FF4D3D] font-bold" : "text-[#5C5863]"
+                        }`}
+                      >
+                        {item.number}
+                      </span>
+                      <div>
+                        <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#5C5863] block mb-1">
+                          {item.label}
+                        </span>
+                        <h3 className="font-display font-extrabold text-[#111014] text-[20px] sm:text-[22px] leading-snug">
+                          {item.title}
+                        </h3>
+                        <p className="text-[14.5px] text-[#5C5863] leading-[1.68] mt-2">
+                          {item.answer}
+                        </p>
+                      </div>
+                    </div>
+                  </motion.div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
   );
 }

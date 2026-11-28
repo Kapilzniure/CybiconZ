@@ -1,108 +1,90 @@
-import { useMagneticButton } from '@/hooks/useMagneticButton'
-import { Link } from 'react-router-dom'
-import { motion } from 'framer-motion'
-import React from 'react'
+import { useMagneticButton } from "@/hooks/useMagneticButton";
+import { Link } from "react-router-dom";
+import { motion } from "framer-motion";
+import React from "react";
 
 interface MagneticButtonProps {
-  href: string
-  children: React.ReactNode
-  variant?: 'primary' | 'secondary' | 'ghost'
-  className?: string
-  external?: boolean
-  strength?: number
+  href: string;
+  children: React.ReactNode;
+  variant?: "primary" | "secondary" | "ghost" | "glass";
+  className?: string;
+  external?: boolean;
+  strength?: number;
+  onClick?: React.MouseEventHandler<HTMLAnchorElement>;
 }
 
 const ArrowIcon = () => (
-  <svg
-    width="16"
-    height="16"
-    viewBox="0 0 16 16"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-    className="ml-1"
-  >
+  <svg width="15" height="15" viewBox="0 0 16 16" fill="none" className="ml-1">
     <motion.path
       d="M2 8H11M11 8L8 5M11 8L8 11"
       stroke="currentColor"
-      strokeWidth="2"
+      strokeWidth="1.8"
       strokeLinecap="round"
       strokeLinejoin="round"
       initial={{ pathLength: 0, opacity: 0 }}
       variants={{
         initial: { pathLength: 0, opacity: 0 },
-        hover: { pathLength: 1, opacity: 1 }
+        hover: { pathLength: 1, opacity: 1 },
       }}
-      transition={{ duration: 0.4, ease: 'easeInOut' }}
+      transition={{ duration: 0.3, ease: "easeInOut" }}
     />
   </svg>
-)
+);
 
-const MotionLink = motion.create(Link)
+const MotionLink = motion.create(Link);
 
 export function MagneticButton({
   href,
   children,
-  variant = 'primary',
-  className = '',
+  variant = "primary",
+  className = "",
   external = false,
-  strength = 0.35,
+  strength = 0.22,
+  onClick,
 }: MagneticButtonProps) {
-  const { ref, x, y, rotateX, rotateY, innerX, innerY } = useMagneticButton(strength)
-
-  const containerStyles: React.CSSProperties = {
-    display: 'inline-block',
-    perspective: '1000px',
-  }
-
-  const baseStyles: React.CSSProperties = {
-    display: 'inline-flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    position: 'relative',
-    willChange: 'transform',
-    textDecoration: 'none',
-    cursor: 'pointer',
-    transformStyle: 'preserve-3d',
-    overflow: 'hidden',
-  }
+  const { ref, x, y, rotateX, rotateY, innerX, innerY } = useMagneticButton(strength);
 
   const variantConfigs = {
     primary: {
-      className: `text-[#050507] font-bold text-sm px-8 py-4 rounded-xl transition-all duration-300 btn-primary-magnetic ${className}`,
+      className: `text-white font-semibold text-sm px-7 py-3.5 rounded-[10px] transition-all duration-300 hover:bg-[#E63B2E] ${className}`,
       style: {
-        background: '#FFFFFF',
-        boxShadow: '0 0 40px rgba(255,255,255,0.05)',
+        background: "#FF4D3D",
+        boxShadow: "0 10px 28px rgba(255, 77, 61, 0.24)",
       },
-      hoverTap: { boxShadow: '0 0 30px rgba(255,255,255,0.15)' },
     },
     secondary: {
-      className: `text-white/80 font-semibold text-sm px-8 py-4 rounded-xl transition-all duration-300 btn-secondary-magnetic ${className}`,
-      style: {
-        background: 'rgba(255,255,255,0.03)',
-        border: '1px solid rgba(255,255,255,0.08)',
-      },
-      hoverTap: {},
+      className: `text-[#111014] font-semibold text-sm px-7 py-3.5 rounded-[10px] bg-transparent border border-[#111014]/25 hover:border-[#111014] hover:bg-[#111014] hover:text-[#F5F2EC] transition-all duration-300 ${className}`,
+      style: {},
+    },
+    glass: {
+      className: `text-[#F5F2EC] font-medium text-sm px-7 py-3.5 rounded-[10px] bg-white/[0.06] backdrop-blur-md border border-white/18 hover:bg-white/[0.12] hover:border-white/35 transition-all duration-300 ${className}`,
+      style: {},
     },
     ghost: {
-      className: `text-white/80 hover:text-white font-bold text-sm px-0 py-2 transition-all duration-300 btn-ghost-magnetic ${className}`,
-      style: {
-        background: 'transparent',
-      },
-      hoverTap: {},
+      className: `text-[#111014] hover:text-[#FF4D3D] font-semibold text-sm px-0 py-2 transition-colors duration-200 ${className}`,
+      style: { background: "transparent" },
     },
-  }
+  };
 
-  const config = variantConfigs[variant]
+  const config = variantConfigs[variant];
 
   const content = (
     <motion.span
       ref={ref as React.Ref<HTMLSpanElement>}
       initial="initial"
       whileHover="hover"
-      whileTap={{ scale: 0.96, ...(variant === 'primary' ? config.hoverTap : {}) }}
+      whileTap={{ scale: 0.98 }}
       transition={{ duration: 0.15 }}
       style={{
-        ...baseStyles,
+        display: "inline-flex",
+        alignItems: "center",
+        justifyContent: "center",
+        position: "relative",
+        willChange: "transform",
+        textDecoration: "none",
+        cursor: "pointer",
+        transformStyle: "preserve-3d",
+        overflow: "hidden",
         ...config.style,
         x,
         y,
@@ -112,80 +94,46 @@ export function MagneticButton({
       className={config.className}
     >
       <motion.span
-        className="magnetic-inner flex items-center gap-1 pointer-events-none"
+        className="flex items-center gap-1.5 pointer-events-none"
         style={{ x: innerX, y: innerY }}
       >
         <span className="relative">
           {children}
-          {variant === 'ghost' && (
+          {variant === "ghost" && (
             <motion.span
-              className="absolute -bottom-1 left-0 w-full h-[1px] bg-current origin-left"
-              variants={{
-                initial: { scaleX: 0 },
-                hover: { scaleX: 1 },
-              }}
-              transition={{ duration: 0.3, ease: 'easeOut' }}
+              className="absolute -bottom-1 left-0 w-full h-[1.5px] bg-current origin-left"
+              variants={{ initial: { scaleX: 0 }, hover: { scaleX: 1 } }}
+              transition={{ duration: 0.25, ease: "easeOut" }}
             />
           )}
         </span>
-
-        {variant === 'ghost' && <ArrowIcon />}
+        {variant === "ghost" && <ArrowIcon />}
       </motion.span>
-
-      <style dangerouslySetInnerHTML={{ __html: `
-        .btn-primary-magnetic {
-          overflow: hidden;
-          position: relative;
-          transition: background 0.3s ease, box-shadow 0.35s ease, transform 0.3s ease;
-        }
-        .btn-primary-magnetic:hover {
-          background: #FFFFFF !important;
-          box-shadow: 0 0 60px rgba(255,255,255,0.12) !important;
-          transform: scale(1.02);
-        }
-
-        .btn-secondary-magnetic {
-          transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, color 0.25s ease;
-        }
-        .btn-secondary-magnetic:hover {
-          border-color: rgba(255,255,255,0.2) !important;
-          background: rgba(255,255,255,0.06) !important;
-          color: white !important;
-        }
-
-        .btn-ghost-magnetic {
-          position: relative;
-          display: inline-flex;
-          align-items: center;
-          transition: letter-spacing 0.3s ease, color 0.25s ease;
-        }
-        .btn-ghost-magnetic:hover {
-          letter-spacing: 0.02em;
-        }
-        .btn-ghost-magnetic svg {
-          position: relative;
-          z-index: 1;
-        }
-      ` }} />
     </motion.span>
-  )
+  );
 
   const wrapperProps = {
-    style: containerStyles,
-    'data-magnetic': 'true',
-  }
+    style: { display: "inline-block", perspective: "1000px" } as React.CSSProperties,
+    "data-magnetic": "true",
+    onClick,
+  };
 
-  if (external) {
+  if (external || href.startsWith("#")) {
     return (
-      <a href={href} target="_blank" rel="noopener noreferrer" {...wrapperProps}>
+      <a
+        href={href}
+        target={external ? "_blank" : undefined}
+        rel={external ? "noopener noreferrer" : undefined}
+        {...wrapperProps}
+      >
         {content}
       </a>
-    )
+    );
   }
 
   return (
     <MotionLink to={href} {...wrapperProps}>
       {content}
     </MotionLink>
-  )
+  );
 }

@@ -1,512 +1,225 @@
-import { useRef, useState, useEffect } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { useEffect, useState } from "react";
+import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import HeroParticles from "./HeroParticles";
-import SplineHero from "./SplineHero";
-import { useHeroIntro } from "@/hooks/useHeroIntro";
-import { useReducedMotion } from "@/hooks/useReducedMotion";
-import { MusicToggle } from "@/components/ui/MusicToggle";
+import { ArrowUpRight, Play } from "lucide-react";
+import { MagneticButton } from "@/components/ui/MagneticButton";
+import SplineHero from "@/components/sections/SplineHero";
+import HeroParticles from "@/components/sections/HeroParticles";
+import { useScrollVelocity } from "@/hooks/useScrollVelocity";
 
-const ACCENT = "rgba(255, 255, 255, 0.65)";
+function useTokyoClock() {
+  const [time, setTime] = useState("");
+  useEffect(() => {
+    const format = () =>
+      new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Asia/Tokyo",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: false,
+      }).format(new Date());
+    setTime(format());
+    const id = setInterval(() => setTime(format()), 1000);
+    return () => clearInterval(id);
+  }, []);
+  return time;
+}
 
-// ─── Mobile Hero ───────────────────────────────────────────────────────────────
-function MobileHero({
-  canvasWrapperRef,
-}: {
-  canvasWrapperRef: React.RefObject<HTMLDivElement>;
-}) {
-  const { scrollY } = useScroll();
+const TICKER = [
+  "THE FUTURE IS BUILT ON WHAT WE BUILD",
+  "WEB ENGINEERING & TECHNICAL SEO",
+  "ZERO-FEE E-COMMERCE",
+  "AI AUTOMATION WORKFLOWS",
+  "AI COMMERCIAL FILM & REELS",
+  "PAID META ADS & LOCAL GROWTH",
+];
 
-  const logoY = useTransform(scrollY, [100, 400], [120, -180]);
-  const logoOpacity = useTransform(scrollY, [100, 280, 380, 500], [0, 1, 1, 0]);
-  const logoScale = useTransform(scrollY, [300, 500], [1, 0.75]);
-  const headlineY = useTransform(scrollY, [300, 500], [80, 0]);
-  const headlineOpacity = useTransform(scrollY, [300, 500], [0, 1]);
-  const ctaY = useTransform(scrollY, [500, 650], [30, 0]);
-  const ctaOpacity = useTransform(scrollY, [500, 650], [0, 1]);
-  const robotScale = useTransform(scrollY, [0, 800], [0.9, 1.0]);
-  const scrollIndicatorOpacity = useTransform(scrollY, [0, 150], [1, 0]);
+/**
+ * Architectural Full-Bleed Obsidian Hero:
+ * No boxed container trapping the 3D robot — the Spline 3D robot lives seamlessly
+ * in the full-bleed studio stage alongside subtle golden-hour horizon light and Swiss editorial typography.
+ */
+export default function Hero() {
+  const velocity = useScrollVelocity();
+  const skew = Math.min(6, velocity * 0.35);
+  const tokyoTime = useTokyoClock();
 
   return (
-    <div style={{ height: "300vh", position: "relative" }}>
+    <section
+      data-section="hero-section"
+      className="relative min-h-[100svh] studio-obsidian pt-20 flex flex-col justify-between overflow-hidden"
+    >
+      {/* Subtle Architectural Grid & Golden-Hour Horizon Rim */}
+      <div className="absolute inset-0 hairline-grid-dark pointer-events-none opacity-65" />
       <div
+        aria-hidden
+        className="pointer-events-none absolute -bottom-40 right-[-8%] w-[780px] h-[520px] rounded-full"
         style={{
-          position: "sticky",
-          top: 0,
-          height: "100vh",
-          overflow: "hidden",
-          backgroundColor: "#020408",
+          background:
+            "radial-gradient(ellipse at center, rgba(255,77,61,0.22) 0%, rgba(255,138,61,0.10) 42%, transparent 72%)",
+          filter: "blur(68px)",
         }}
-      >
-        {/* Robot */}
-        <motion.div
-          ref={canvasWrapperRef}
-          style={{
-            position: "absolute",
-            inset: 0,
-            zIndex: 0,
-            scale: robotScale,
-            y: "2%",
-            pointerEvents: "none",
-          }}
-        >
-          <SplineHero />
-        </motion.div>
+      />
 
-        {/* Particles */}
-        <div style={{ position: "absolute", inset: 0, zIndex: 1, pointerEvents: "none" }}>
-          <HeroParticles />
-        </div>
+      {/* Atmospheric Golden-Hour Motes */}
+      <HeroParticles />
 
-        {/* Vignette */}
+      {/* FULL-BLEED 3D SPLINE ROBOT LAYER (Seamless Right-Half Stage on Desktop, Clean Focal Above Fold on Mobile) */}
+      <div className="relative lg:absolute lg:inset-y-0 lg:right-0 lg:w-[54%] h-[340px] sm:h-[420px] lg:h-full z-[3] order-2 lg:order-none">
+        <SplineHero />
+        {/* Soft left fade so headline stays 100% crisp over the 3D canvas */}
         <div
+          aria-hidden
+          className="hidden lg:block pointer-events-none absolute inset-y-0 left-0 w-36"
           style={{
-            position: "absolute",
-            inset: 0,
-            zIndex: 2,
-            pointerEvents: "none",
-            background:
-              "radial-gradient(ellipse 85% 70% at 50% 50%, rgba(2,4,8,0.15) 0%, rgba(2,4,8,0.5) 65%, rgba(2,4,8,0.92) 100%)",
+            background: "linear-gradient(to right, #0C0B0E 0%, transparent 100%)",
           }}
         />
-
-        {/* Music toggle */}
-        <div style={{ position: "absolute", top: 20, right: 20, zIndex: 100 }}>
-          <MusicToggle />
-        </div>
-
-        {/* CybiconZ wordmark */}
-        <motion.div
-          style={{
-            position: "absolute",
-            bottom: "38%",
-            left: "50%",
-            x: "-50%",
-            zIndex: 10,
-            y: logoY,
-            opacity: logoOpacity,
-            scale: logoScale,
-            pointerEvents: "none",
-            whiteSpace: "nowrap",
-          }}
-        >
-          <span
-            style={{
-              fontFamily: "'Bricolage Grotesque', sans-serif",
-              fontWeight: 800,
-              fontSize: "clamp(48px, 13vw, 76px)",
-              color: "#FFFFFF",
-              letterSpacing: "-0.04em",
-              lineHeight: 1,
-              display: "block",
-              textShadow: "0 2px 40px rgba(2,4,8,0.8)",
-            }}
-          >
-            CybiconZ
-          </span>
-        </motion.div>
-
-        {/* Headline */}
-        <motion.div
-          style={{
-            position: "absolute",
-            bottom: "clamp(90px, 16vh, 150px)",
-            left: "50%",
-            x: "-50%",
-            zIndex: 10,
-            y: headlineY,
-            opacity: headlineOpacity,
-            textAlign: "center",
-            width: "100%",
-            padding: "0 24px",
-            pointerEvents: "none",
-          }}
-        >
-          {(
-            [
-              { text: "The future", accent: false },
-              { text: "runs on", accent: true },
-              { text: "what we build.", accent: false },
-            ] as const
-          ).map(({ text, accent }) => (
-            <div
-              key={text}
-              style={{
-                fontFamily: "'Bricolage Grotesque', system-ui, sans-serif",
-                fontWeight: 800,
-                fontStyle: "italic",
-                fontSize: "clamp(36px, 9vw, 56px)",
-                lineHeight: 0.85,
-                letterSpacing: "-0.04em",
-                color: accent ? ACCENT : "#FFFFFF",
-                textShadow: accent
-                  ? "0 0 40px rgba(255,255,255,0.08), 0 2px 20px rgba(2,4,8,0.9)"
-                  : "0 2px 30px rgba(2,4,8,0.8)",
-              }}
-            >
-              {text}
-            </div>
-          ))}
-        </motion.div>
-
-        {/* CTAs */}
-        <motion.div
-          style={{
-            position: "absolute",
-            bottom: "clamp(24px, 5vh, 48px)",
-            left: "50%",
-            x: "-50%",
-            zIndex: 30,
-            y: ctaY,
-            opacity: ctaOpacity,
-            width: "calc(100% - 48px)",
-            maxWidth: 360,
-            display: "flex",
-            gap: 12,
-          }}
-        >
-          <Link
-            to="/contact"
-            style={{
-              flex: 1,
-              display: "block",
-              textAlign: "center",
-              padding: "14px 0",
-              borderRadius: "12px",
-              background: "#FFFFFF",
-              color: "#060608",
-              fontFamily: "'Plus Jakarta Sans', sans-serif",
-              fontWeight: 700,
-              fontSize: 14,
-              letterSpacing: "0.01em",
-              textDecoration: "none",
-            }}
-          >
-            Start a Project →
-          </Link>
-          <Link
-            to="/work"
-            style={{
-              flex: 1,
-              display: "block",
-              textAlign: "center",
-              padding: "14px 0",
-              borderRadius: "12px",
-              background: "transparent",
-              color: "rgba(255,255,255,0.9)",
-              fontFamily: "'Plus Jakarta Sans', sans-serif",
-              fontWeight: 600,
-              fontSize: 14,
-              letterSpacing: "0.01em",
-              textDecoration: "none",
-              border: "1px solid rgba(255,255,255,0.35)",
-            }}
-          >
-            See Our Work ↗
-          </Link>
-        </motion.div>
-
-        {/* Scroll indicator */}
-        <motion.div
-          style={{
-            position: "absolute",
-            bottom: "18px",
-            left: "50%",
-            x: "-50%",
-            zIndex: 10,
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-            gap: "5px",
-            pointerEvents: "none",
-            opacity: scrollIndicatorOpacity,
-          }}
-        >
-          <span
-            style={{
-              fontFamily: "'DM Mono', monospace",
-              fontSize: "9px",
-              textTransform: "uppercase",
-              letterSpacing: "0.2em",
-              color: "rgba(255,255,255,0.5)",
-            }}
-          >
-            scroll
-          </span>
-          <div
-            style={{
-              width: "1px",
-              height: "24px",
-              background: "linear-gradient(to bottom, rgba(255,255,255,0.3), transparent)",
-              animation: "hScrollLine 2s ease-in-out infinite",
-            }}
-          />
-        </motion.div>
       </div>
-    </div>
-  );
-}
 
-// ─── Desktop Hero ──────────────────────────────────────────────────────────────
-function DesktopHero({
-  canvasWrapperRef,
-}: {
-  canvasWrapperRef: React.RefObject<HTMLDivElement>;
-}) {
-  const { scrollY } = useScroll();
+      {/* FOREGROUND EDITORIAL TYPOGRAPHY LAYER */}
+      <div className="container relative z-10 flex-1 flex flex-col justify-center py-8 sm:py-12 lg:py-16 pointer-events-none">
+        <div className="max-w-[660px] pointer-events-auto">
+          {/* Swiss Studio Telemetry Row with Official CybiconZ Crest */}
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            className="flex flex-wrap items-center gap-x-4 gap-y-2 mb-6 font-mono text-[11px] uppercase tracking-[0.2em] text-[#F5F2EC]/60"
+          >
+            <span className="inline-flex items-center gap-2 text-[#F5F2EC]/90">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#14B8A6] animate-pulse-dot" />
+              Taking on select new projects
+            </span>
+            <span className="hidden sm:inline text-white/20">/</span>
+            <span className="tabular-nums">TYO {tokyoTime || "18:00:00"} JST</span>
+          </motion.div>
 
-  const logoY = useTransform(scrollY, [100, 400], [120, -180]);
-  const logoOpacity = useTransform(scrollY, [100, 280, 380, 500], [0, 1, 1, 0]);
-  const logoScale = useTransform(scrollY, [300, 500], [1, 0.7]);
-  const headlineY = useTransform(scrollY, [300, 500], [80, 0]);
-  const headlineOpacity = useTransform(scrollY, [300, 500], [0, 1]);
-  const subtitleY = useTransform(scrollY, [500, 650], [30, 0]);
-  const subtitleOpacity = useTransform(scrollY, [500, 650], [0, 1]);
-  const robotScale = useTransform(scrollY, [0, 800], [1.05, 1.15]);
+          {/* Iconic Signature Brand Mantra */}
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.04, ease: [0.22, 1, 0.36, 1] }}
+            className="inline-flex items-center gap-3 px-3 py-1.5 rounded-[10px] bg-white/[0.04] border border-white/10 mb-6"
+          >
+            <img
+              src="/cybiconz-logo.png"
+              alt="CybiconZ Emblem"
+              className="w-6 h-6 rounded-[5px] object-cover object-top"
+            />
+            <span className="font-mono text-[10.5px] uppercase tracking-[0.18em] text-[#F5F2EC]/85">
+              The future is built on what we build.
+            </span>
+          </motion.div>
 
-  return (
-    <div style={{ height: "300vh", position: "relative" }}>
-      <div
-        style={{
-          position: "sticky",
-          top: 0,
-          height: "100vh",
-          overflow: "hidden",
-          backgroundColor: "#020408",
-        }}
-      >
-        {/* Robot */}
-        <motion.div
-          ref={canvasWrapperRef}
-          style={{
-            position: "absolute",
-            inset: 0,
-            width: "100%",
-            height: "100%",
-            zIndex: 0,
-            scale: robotScale,
-            y: "-2%",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            pointerEvents: "none",
-          }}
-        >
-          <SplineHero />
-        </motion.div>
-
-        <HeroParticles />
-
-        {/* "CybiconZ" word mark */}
-        <motion.div
-          style={{
-            position: "absolute",
-            bottom: "35%",
-            left: "50%",
-            x: "-50%",
-            zIndex: 10,
-            y: logoY,
-            opacity: logoOpacity,
-            scale: logoScale,
-            pointerEvents: "none",
-            whiteSpace: "nowrap",
-          }}
-        >
-          <span
+          {/* Oversized Architectural Display Headline */}
+          <motion.h1
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+            className="font-display font-extrabold text-[#F5F2EC] leading-[0.89]"
             style={{
-              fontFamily: "'Bricolage Grotesque', sans-serif",
-              fontWeight: 800,
-              fontSize: "clamp(48px, 9vw, 144px)",
-              color: "#FFFFFF",
-              letterSpacing: "-0.04em",
-              lineHeight: 1,
-              display: "block",
+              fontSize: "clamp(46px, 7vw, 100px)",
+              letterSpacing: "-0.048em",
             }}
           >
-            CybiconZ
-          </span>
-        </motion.div>
+            The future is
+            <span className="block">built on</span>
+            <span className="block text-[#FF4D3D]">what we build.</span>
+          </motion.h1>
 
-        {/* Full headline */}
-        <motion.div
-          style={{
-            position: "absolute",
-            bottom: "clamp(80px, 12vh, 140px)",
-            left: "50%",
-            x: "-50%",
-            zIndex: 10,
-            y: headlineY,
-            opacity: headlineOpacity,
-            textAlign: "center",
-            width: "100%",
-            maxWidth: "860px",
-            padding: "0 clamp(24px, 5vw, 60px)",
-            pointerEvents: "none",
-          }}
-        >
-          <div style={{ marginBottom: "16px" }}>
-            {(
-              [
-                { text: "The future", accent: false },
-                { text: "runs on", accent: true },
-                { text: "what we build.", accent: false },
-              ] as const
-            ).map(({ text, accent }) => (
-              <div
-                key={text}
-                style={{
-                  fontFamily: "'Bricolage Grotesque', system-ui, sans-serif",
-                  fontWeight: 800,
-                  fontStyle: "italic",
-                  fontSize: "clamp(32px, 5vw, 80px)",
-                  lineHeight: 0.85,
-                  letterSpacing: "-0.04em",
-                  color: accent ? ACCENT : "#FFFFFF",
-                  textShadow: accent ? "0 0 30px rgba(255,255,255,0.08)" : "none",
-                }}
-              >
-                {text}
+          <motion.p
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-7 text-[16px] sm:text-[18px] text-[#F5F2EC]/72 leading-[1.65] max-w-lg"
+          >
+            We are CybiconZ — a full-stack digital agency combining custom web engineering, zero-fee e-commerce, AI automation, and paid growth campaigns into one cohesive revenue engine.
+          </motion.p>
+
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-9 flex flex-wrap items-center gap-4"
+          >
+            <MagneticButton href="/contact?service=Free%2015-Min%20Website%20%26%20Growth%20Audit" variant="primary">
+              Book Free 15-Min Audit →
+            </MagneticButton>
+            <MagneticButton href="/work" variant="glass">
+              <Play className="w-3.5 h-3.5 fill-current mr-1.5 text-[#FF4D3D]" />
+              See Client Results
+            </MagneticButton>
+          </motion.div>
+        </div>
+      </div>
+
+      {/* BOTTOM ASYMMETRIC INDEX BAR (Flagship Proof Ledger + Velocity Ticker) */}
+      <div className="relative z-10 border-t border-white/[0.09] bg-[#0C0B0E]/80 backdrop-blur-md">
+        <div className="container grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-white/[0.08]">
+          <Link
+            to="/work/johnnies-liquor"
+            className="group py-4 md:pr-6 flex items-center justify-between gap-4 hover:bg-white/[0.02] transition-colors"
+          >
+            <div className="flex items-center gap-3.5 min-w-0">
+              <img
+                src="/johnnies-contents/thumbs/world-cup-2026-usa-vs-turkiye.jpg"
+                alt="Johnnie’s Liquor Store"
+                className="w-11 h-11 rounded-[6px] object-cover border border-white/10 shrink-0 group-hover:scale-105 transition-transform"
+              />
+              <div className="min-w-0">
+                <span className="font-mono text-[9.5px] uppercase tracking-[0.18em] text-[#FF4D3D] block">
+                  Case 01 · Austin, TX
+                </span>
+                <span className="font-display font-bold text-sm text-[#F5F2EC] truncate block">
+                  Johnnie’s Liquor — 33.5k+ Views
+                </span>
               </div>
-            ))}
-          </div>
-        </motion.div>
+            </div>
+            <ArrowUpRight className="w-4 h-4 text-[#F5F2EC]/45 group-hover:text-[#FF4D3D] transition-colors shrink-0" />
+          </Link>
 
-        {/* CTAs */}
-        <motion.div
-          style={{
-            position: "absolute",
-            bottom: "clamp(28px, 5vh, 60px)",
-            left: "50%",
-            x: "-50%",
-            zIndex: 30,
-            opacity: subtitleOpacity,
-            y: subtitleY,
-            textAlign: "center",
-            width: "100%",
-            maxWidth: "520px",
-            padding: "0 24px",
-          }}
-        >
-          <div style={{ display: "flex", gap: "12px", justifyContent: "center", flexWrap: "wrap" }}>
-            <Link
-              to="/contact"
-              style={{
-                padding: "11px 28px",
-                borderRadius: "12px",
-                background: "#FFFFFF",
-                color: "#060608",
-                fontFamily: "'Plus Jakarta Sans', sans-serif",
-                fontWeight: 700,
-                fontSize: "13px",
-                letterSpacing: "0.04em",
-                textTransform: "uppercase",
-                textDecoration: "none",
-                transition: "all 0.2s ease",
-              }}
-              className="hero-cta-primary"
-            >
-              Start a Project →
-            </Link>
-            <Link
-              to="/work"
-              style={{
-                padding: "11px 28px",
-                borderRadius: "12px",
-                background: "transparent",
-                color: "rgba(255,255,255,0.85)",
-                fontFamily: "'Plus Jakarta Sans', sans-serif",
-                fontWeight: 600,
-                fontSize: "13px",
-                letterSpacing: "0.04em",
-                textTransform: "uppercase",
-                textDecoration: "none",
-                border: "1px solid rgba(255,255,255,0.25)",
-                transition: "all 0.2s ease",
-              }}
-              className="hero-cta-btn"
-            >
-              See Our Work ↗
-            </Link>
-          </div>
-        </motion.div>
-
-        {/* Music toggle */}
-        <div style={{ position: "absolute", top: 20, left: 24, zIndex: 100 }}>
-          <MusicToggle />
-        </div>
-
-        {/* Scroll indicator */}
-        <motion.div
-          style={{
-            position: "absolute",
-            bottom: "28px",
-            left: "50%",
-            x: "-50%",
-            zIndex: 10,
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-            gap: "6px",
-            pointerEvents: "none",
-            opacity: useTransform(scrollY, [0, 200], [1, 0]),
-          }}
-        >
-          <span
-            style={{
-              fontFamily: "'DM Mono', monospace",
-              fontSize: "9px",
-              textTransform: "uppercase",
-              letterSpacing: "0.2em",
-              color: "rgba(255,255,255,0.6)",
-            }}
+          <Link
+            to="/work/little-nepal"
+            className="group py-4 md:px-6 flex items-center justify-between gap-4 hover:bg-white/[0.02] transition-colors"
           >
-            scroll
-          </span>
-          <div
-            style={{
-              width: "1px",
-              height: "28px",
-              background: "linear-gradient(to bottom, rgba(167,139,250,0.6), transparent)",
-              animation: "hScrollLine 2s ease-in-out infinite",
-            }}
-          />
-        </motion.div>
+            <div className="flex items-center gap-3.5 min-w-0">
+              <img
+                src="/little-nepal.png"
+                alt="Little Nepal"
+                className="w-11 h-11 rounded-[6px] object-cover border border-white/10 shrink-0 group-hover:scale-105 transition-transform"
+              />
+              <div className="min-w-0">
+                <span className="font-mono text-[9.5px] uppercase tracking-[0.18em] text-[#14B8A6] block">
+                  Case 02 · Coventry, UK
+                </span>
+                <span className="font-display font-bold text-sm text-[#F5F2EC] truncate block">
+                  Little Nepal — 0% SaaS Fees
+                </span>
+              </div>
+            </div>
+            <ArrowUpRight className="w-4 h-4 text-[#F5F2EC]/45 group-hover:text-[#FF4D3D] transition-colors shrink-0" />
+          </Link>
+
+          {/* Velocity-Reactive Marquee Cell */}
+          <div className="py-4 md:pl-6 flex items-center overflow-hidden">
+            <div
+              className="flex whitespace-nowrap animate-marquee will-change-transform"
+              style={{ transform: `skewX(${-skew}deg)`, transition: "transform 0.15s ease-out" }}
+            >
+              {[...TICKER, ...TICKER].map((item, idx) => (
+                <span
+                  key={`${item}-${idx}`}
+                  className="inline-flex items-center gap-4 mx-4 font-mono text-[10.5px] uppercase tracking-[0.2em] text-[#F5F2EC]/55"
+                >
+                  <span className="w-1 h-1 rounded-full bg-[#FF4D3D]" />
+                  {item}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
       </div>
-
-      <style>{`
-        @keyframes hScrollLine {
-          0%, 100% { opacity: 0.35; transform: scaleY(1); }
-          50% { opacity: 1; transform: scaleY(1.2); }
-        }
-        .hero-cta-primary:hover { opacity: 0.88; }
-        .hero-cta-btn:hover {
-          border-color: rgba(255,255,255,0.6) !important;
-          color: #FFFFFF !important;
-        }
-      `}</style>
-    </div>
+    </section>
   );
-}
-
-// ─── Root export ───────────────────────────────────────────────────────────────
-export default function Hero() {
-  const prefersReduced = useReducedMotion();
-  const canvasWrapperRef = useRef<HTMLDivElement>(null);
-  const [isMobile, setIsMobile] = useState(
-    () => typeof window !== "undefined" && window.innerWidth < 768
-  );
-
-  useEffect(() => {
-    const handler = () => setIsMobile(window.innerWidth < 768);
-    window.addEventListener("resize", handler);
-    return () => window.removeEventListener("resize", handler);
-  }, []);
-
-  useHeroIntro({ canvasWrapperRef, prefersReduced });
-
-  if (isMobile) {
-    return <MobileHero canvasWrapperRef={canvasWrapperRef} />;
-  }
-
-  return <DesktopHero canvasWrapperRef={canvasWrapperRef} />;
 }

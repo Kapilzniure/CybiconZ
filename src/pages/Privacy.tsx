@@ -32,35 +32,28 @@ export default function Privacy() {
 
   return (
     <SiteShell>
-      <section className="relative pt-32 pb-24 overflow-hidden" style={{ background: "#060608" }}>
-        <div
-          className="absolute -top-32 right-0 w-[500px] h-[500px] rounded-full pointer-events-none"
-          style={{ background: "rgba(79,70,229,0.08)", filter: "blur(120px)" }}
-        />
+      <section className="relative aurora-hero pt-32 sm:pt-40 pb-24 overflow-hidden">
         <div className="container relative max-w-2xl">
-          <span className="label-eyebrow text-violet">Legal</span>
+          <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-indigo-600 font-semibold">
+            Legal
+          </span>
           <h1
-            className="font-display font-extrabold text-white mt-4 leading-[0.95]"
-            style={{ fontSize: "clamp(40px, 6vw, 64px)", letterSpacing: "-0.04em" }}
+            className="font-display font-extrabold text-slate-900 mt-3 leading-[0.95]"
+            style={{ fontSize: "clamp(38px, 6vw, 60px)", letterSpacing: "-0.04em" }}
           >
             Privacy Policy
           </h1>
-          <p className="mt-4 text-[14px] font-mono" style={{ color: "rgba(255,255,255,0.35)" }}>
-            Last updated: May 2026
+          <p className="mt-3 text-[13px] font-mono text-slate-500">
+            Simple, honest, and transparent.
           </p>
 
-          <div className="mt-14 flex flex-col gap-10">
+          <div className="mt-10 rounded-[20px] p-7 sm:p-10 bg-white border border-slate-200/90 shadow-sm flex flex-col gap-9">
             {sections.map((s) => (
               <div key={s.title}>
-                <h2
-                  className="font-display font-bold text-white mb-3"
-                  style={{ fontSize: 20 }}
-                >
+                <h2 className="font-display font-bold text-slate-900 text-[20px] mb-2.5">
                   {s.title}
                 </h2>
-                <p style={{ fontSize: 15, color: "rgba(255,255,255,0.58)", lineHeight: 1.8 }}>
-                  {s.body}
-                </p>
+                <p className="text-[15px] text-slate-600 leading-[1.8]">{s.body}</p>
               </div>
             ))}
           </div>

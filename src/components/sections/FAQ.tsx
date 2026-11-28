@@ -1,320 +1,94 @@
-import { useState, useRef, useEffect } from "react";
+import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Link } from "react-router-dom";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-gsap.registerPlugin(ScrollTrigger);
+import { Plus, Minus } from "lucide-react";
 
 const faqs = [
   {
     q: "Do you work with clients who already have a website?",
-    a: "Yes. Most of our clients come to us with an existing site that isn't working — whether it's outdated, slow, or just not converting. We audit what's there, tell you honestly what's worth keeping, and rebuild from there. No pressure to start from scratch if you don't need to.",
+    a: "Yes. We audit what’s working, preserve your SEO equity, and rebuild the design, speed, and conversion architecture from there.",
   },
   {
     q: "What do you need from me to get started?",
-    a: "Just a clear idea of what you're trying to achieve — not a technical brief. Tell us what your business does, who your customers are, and what problem you're trying to solve. We handle the rest. We'll ask the right questions during discovery.",
+    a: "Just your business goals — no technical brief required. We handle strategy, architecture, visual craft, and engineering.",
   },
   {
     q: "How do you price your work?",
-    a: "Every project is scoped individually because every project is different. After your initial brief, we'll tell you honestly whether it's a $2,000 job or a $15,000 job — and why. We don't have packages because packages exist for agencies, not for clients.",
+    a: "Fixed upfront pricing and timeline scoped to your exact goals — zero mystery retainers or hidden cuts.",
   },
   {
-    q: "Do you offer support after launch?",
-    a: "Yes. Every project includes a handoff period where we make sure you understand what was built and how to manage it. For ongoing support, maintenance, or future work, we offer flexible arrangements — no lock-in contracts.",
+    q: "Can you combine web development with AI automation and marketing?",
+    a: "Yes — like our full-funnel build for Johnnie’s Liquor Store in Austin (33,500+ views, 67+ pieces & full SEO overhaul).",
   },
   {
-    q: "How long does a project take?",
-    a: "A focused website: 3–5 weeks. An e-commerce system: 6–10 weeks. A web application: 8–14 weeks. These are real timelines, not sales timelines. If something will take longer, we tell you before we start.",
+    q: "How long does a typical project take?",
+    a: "Websites + SEO: 2–4 weeks. E-commerce or AI workflows: 3–6 weeks. AI video & growth retainers run in monthly sprints.",
   },
   {
-    q: "What makes CybiconZ different from other agencies?",
-    a: "You work directly with the person making decisions — not an account manager who relays messages. Every project gets documented and handed over properly. And if something isn't right for your goals, we'll tell you before you pay for it.",
+    q: "Do I own everything after launch?",
+    a: "100% ownership of source code, domains, accounts, and creative masters — with walkthrough videos and zero lock-in.",
   },
 ];
 
-const indexVariants = {
-  hidden: { opacity: 0, x: -8 },
-  visible: (isOpen: boolean) => ({
-    opacity: 1, 
-    x: 0,
-    fontWeight: isOpen ? 700 : 400,
-    transition: { duration: 0.25 }
-  })
-};
-
-const answerVariants = {
-  hidden: { opacity: 0, scaleY: 0, originY: 0, y: -10 },
-  visible: { 
-    opacity: 1, 
-    scaleY: 1, 
-    y: 0,
-    transition: { duration: 0.4, ease: [0.22, 1, 0.36, 1] }
-  }
-};
-
 export default function FAQ({ heading = "Questions We Get Asked" }: { heading?: string }) {
-  const [open, setOpen] = useState<number | null>(null);
-  const [hovered, setHovered] = useState<number | null>(null);
-
-  const sectionRef = useRef<HTMLElement>(null);
-  const eyebrowLineRef = useRef<HTMLDivElement>(null);
-  const eyebrowLabelRef = useRef<HTMLSpanElement>(null);
-  const itemRefs = useRef<(HTMLDivElement | null)[]>([]);
-  const closingRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      // Eyebrow: line draws then label fades in
-      gsap.set(eyebrowLineRef.current, { width: 0 });
-      gsap.set(eyebrowLabelRef.current, { opacity: 0 });
-
-      ScrollTrigger.create({
-        trigger: sectionRef.current,
-        start: "top 75%",
-        once: true,
-        onEnter: () => {
-          gsap
-            .timeline()
-            .to(eyebrowLineRef.current, { width: 16, duration: 0.4, ease: "power2.out" })
-            .to(eyebrowLabelRef.current, { opacity: 1, duration: 0.3, ease: "power1.out" }, "-=0.1");
-        },
-      });
-
-      // FAQ items: staggered slide-in from x: -16
-      const items = itemRefs.current.filter((el): el is HTMLDivElement => el !== null);
-      gsap.set(items, { opacity: 0, x: -16 });
-
-      ScrollTrigger.create({
-        trigger: sectionRef.current,
-        start: "top 75%",
-        once: true,
-        onEnter: () => {
-          gsap.to(items, {
-            opacity: 1,
-            x: 0,
-            duration: 0.5,
-            stagger: 0.06,
-            ease: "power2.out",
-          });
-        },
-      });
-
-      // Closing row: fade in with delay after last item
-      gsap.set(closingRef.current, { opacity: 0 });
-
-      ScrollTrigger.create({
-        trigger: closingRef.current,
-        start: "top 90%",
-        once: true,
-        onEnter: () => {
-          gsap.to(closingRef.current, {
-            opacity: 1,
-            duration: 0.3,
-            delay: 0.3,
-            ease: "power1.out",
-          });
-        },
-      });
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, []);
+  const [open, setOpen] = useState<number | null>(0);
 
   return (
-   <section
-     ref={sectionRef}
-     className="bg-[#050507]"
-     style={{ borderTop: "1px solid rgba(255,255,255,0.06)", padding: "80px 0" }}
-   >
-     <div className="container">
-       <div style={{ maxWidth: 960, margin: "0 auto" }}>
-
-         {/* Eyebrow label */}
-         <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-           <div
-             ref={eyebrowLineRef}
-             style={{ height: 1, background: "rgba(255,255,255,0.3)", flexShrink: 0 }}
-           />
-           <span
-             ref={eyebrowLabelRef}
-             className="font-mono text-[10px] uppercase tracking-[0.3em] text-white/70"
-           >
-             FAQ
-           </span>
-         </div>
-
-         {/* Heading */}
-         <h2
-           className="section-headline-reveal headline text-white"
-           style={{ fontSize: "clamp(36px, 5vw, 64px)", marginTop: 24 }}
-         >
-           {heading}
-         </h2>
-
-         <p className="text-white/65" style={{ fontSize: 16, marginTop: 12 }}>
-           Straight answers. No runaround.
-         </p>
-
-          <p
-            style={{
-              fontFamily: "'DM Mono', monospace",
-              fontSize: 10,
-              color: "rgba(255,255,255,0.62)",
-              marginTop: 6,
-              letterSpacing: "0.04em",
-            }}
-          >
-            6 questions — most asked by clients before they sign
+    <section className="py-24 sm:py-28 studio-stone-alt border-t border-[#111014]/10">
+      <div className="container max-w-3xl">
+        <div className="mb-12">
+          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#FF4D3D] font-medium mb-4">
+            Straight Answers
           </p>
-
-          {/* Accordion */}
-          <div style={{ marginTop: 48 }}>
-            {faqs.map((faq, i) => {
-              const isOpen = open === i;
-              const isHovered = hovered === i;
-
-              return (
-                <div
-                  key={i}
-                  ref={(el) => { itemRefs.current[i] = el; }}
-                  className="relative transition-all duration-300 animate-gpu"
-                  style={{
-                    borderBottom: i < faqs.length - 1 ? "1px solid rgba(255,255,255,0.06)" : "none",
-                    background: isOpen
-                      ? "rgba(167,139,250,0.04)"
-                      : isHovered
-                      ? "rgba(167,139,250,0.03)"
-                      : "transparent",
-                    boxShadow: isOpen ? "inset 2px 0 8px rgba(167,139,250,0.15)" : "none",
-                    transform: "translateZ(0)"
-                  }}
-                  onMouseEnter={() => setHovered(i)}
-                  onMouseLeave={() => setHovered(null)}
-                >
-                  {/* Open-state left border */}
-                  <div
-                    style={{
-                      position: "absolute",
-                      left: 0,
-                      top: 0,
-                      bottom: 0,
-                      width: 2,
-                      background: "#A78BFA",
-                      opacity: isOpen ? 0.8 : 0,
-                      transition: "opacity 0.25s ease",
-                      pointerEvents: "none",
-                    }}
-                  />
-
-                  {/* Hover-state left border (scaleY) */}
-                  <motion.div
-                    animate={{ scaleY: isHovered && !isOpen ? 1 : 0 }}
-                    transition={{ duration: 0.25, ease: "easeOut" }}
-                    className="absolute -left-[1px] top-0 bottom-0 w-[1px] bg-[#A78BFA]/50 origin-top pointer-events-none"
-                  />
-
-                  {/* Question row */}
-                  <button
-                    type="button"
-                    onClick={() => setOpen(isOpen ? null : i)}
-                    aria-expanded={isOpen}
-                    className="w-full flex justify-between items-center py-6 cursor-pointer bg-none border-none outline-none text-left"
-                  >
-                    <div className="flex items-center gap-4 flex-1">
-                      {/* Index number */}
-                      <motion.span
-                        initial="hidden"
-                        animate="visible"
-                        variants={indexVariants}
-                        custom={isOpen}
-                        className="font-mono text-[11px] w-8 shrink-0 transition-colors duration-250 block"
-                        style={{ color: isOpen || isHovered ? "#A78BFA" : "rgba(255,255,255,0.55)" }}
-                      >
-                        {String(i + 1).padStart(2, "0")}
-                      </motion.span>
-
-                      {/* Question text */}
-                      <span
-                        className="font-sans font-semibold text-[17px] transition-colors duration-250"
-                        style={{ color: isOpen || isHovered ? "#A78BFA" : "white" }}
-                      >
-                        {faq.q}
-                      </span>
-                    </div>
-
-                    {/* Chevron ↔ minus morph */}
-                    <div className="shrink-0 ml-6 w-5 h-5 relative">
-                      <AnimatePresence mode="wait">
-                        {isOpen ? (
-                          <motion.div
-                            key="minus"
-                            initial={{ opacity: 0, scale: 0.6 }}
-                            animate={{ opacity: 1, scale: 1 }}
-                            exit={{ opacity: 0, scale: 0.6 }}
-                            transition={{ duration: 0.18, ease: "easeInOut" }}
-                            className="absolute inset-0 flex items-center justify-center"
-                          >
-                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                              <path d="M4 10H16" stroke="#A78BFA" strokeWidth="1.5" strokeLinecap="round" />
-                            </svg>
-                          </motion.div>
-                        ) : (
-                          <motion.div
-                            key="chevron"
-                            initial={{ opacity: 0, scale: 0.6 }}
-                            animate={{ opacity: 1, scale: 1 }}
-                            exit={{ opacity: 0, scale: 0.6 }}
-                            transition={{ duration: 0.18, ease: "easeInOut" }}
-                            className="absolute inset-0 flex items-center justify-center"
-                          >
-                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                              <path d="M5 7.5L10 12.5L15 7.5" stroke="rgba(255,255,255,0.4)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                            </svg>
-                          </motion.div>
-                        )}
-                      </AnimatePresence>
-                    </div>
-                  </button>
-
-                  {/* Answer panel: scaleY + opacity reveal */}
-                  <AnimatePresence initial={false}>
-                    {isOpen && (
-                      <motion.div
-                        key="answer"
-                        initial="hidden"
-                        animate="visible"
-                        exit="hidden"
-                        variants={answerVariants}
-                        className="overflow-hidden will-change-transform"
-                      >
-                        <p className="font-sans text-[15px] text-white/55 leading-relaxed pb-6 pl-12 max-w-[720px]">
-                          {faq.a}
-                        </p>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
-              );
-            })}
-          </div>
-
-          {/* Closing line */}
-          <div
-            ref={closingRef}
-            className="mt-10 flex items-center gap-2.5"
+          <h2
+            className="headline text-[#111014]"
+            style={{ fontSize: "clamp(32px, 4.8vw, 52px)" }}
           >
-            <span className="font-sans text-[14px] text-white/70">
-              Still have a question?
-            </span>
-            <Link
-              to="/contact"
-              className="font-sans text-[14px] font-bold text-[#A78BFA] hover:underline"
-            >
-              Ask us directly →
-            </Link>
-          </div>
+            {heading}
+          </h2>
+        </div>
 
+        <div className="divide-y divide-[#111014]/12 border-t border-b border-[#111014]/12">
+          {faqs.map((item, idx) => {
+            const isOpen = open === idx;
+            return (
+              <div key={item.q}>
+                <button
+                  type="button"
+                  onClick={() => setOpen(isOpen ? null : idx)}
+                  aria-expanded={isOpen}
+                  className="w-full text-left py-6 flex items-center justify-between gap-4 cursor-pointer group"
+                >
+                  <div className="flex items-baseline gap-5">
+                    <span className="font-mono text-[11px] font-bold text-[#FF4D3D] shrink-0">
+                      0{idx + 1}
+                    </span>
+                    <span className="font-display font-bold text-[#111014] group-hover:text-[#FF4D3D] transition-colors text-[17px] sm:text-[18px]">
+                      {item.q}
+                    </span>
+                  </div>
+                  <span className="w-8 h-8 rounded-full border border-[#111014]/15 flex items-center justify-center shrink-0 text-[#111014]">
+                    {isOpen ? <Minus className="w-3.5 h-3.5" /> : <Plus className="w-3.5 h-3.5" />}
+                  </span>
+                </button>
+
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                      className="overflow-hidden"
+                    >
+                      <p className="pb-6 pl-9 text-[15px] text-[#5C5863] leading-[1.72] max-w-2xl">
+                        {item.a}
+                      </p>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>

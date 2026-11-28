@@ -9,45 +9,36 @@
 @import "@fontsource/plus-jakarta-sans/700.css";
 @import "@fontsource/dm-mono/400.css";
 
-/* Font Display Overrides for Performance */
-@font-face {
-  font-family: 'Bricolage Grotesque';
-  font-display: swap;
-  src: local('Bricolage Grotesque');
-}
-@font-face {
-  font-family: 'Plus Jakarta Sans';
-  font-display: swap;
-  src: local('Plus Jakarta Sans');
-}
-@font-face {
-  font-family: 'DM Mono';
-  font-display: swap;
-  src: local('DM Mono');
-}
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   :root {
-    /* Brand surfaces - High Contrast B&W */
-    --bg-base: 240 10% 2%;
-    --bg-card: 240 10% 4%;
-    --bg-raised: 240 10% 6%;
-    --bg-hover: 240 10% 10%;
+    /* Mature Editorial Architecture: Warm Alabaster Stone + Deep Obsidian + Disciplined Sunset Ember */
+    --bg-base: 38 25% 95%;           /* #F5F2EC warm architectural stone */
+    --bg-card: 40 33% 98%;           /* #FBF9F5 gallery archival paper */
+    --bg-raised: 36 22% 91%;         /* #ECE7DF tactile linen stone */
+    --bg-hover: 34 20% 87%;
 
-    --bg-light: 240 10% 8%;
-    --bg-light-card: 240 10% 10%;
+    --bg-light: 38 25% 95%;
+    --bg-light-card: 40 33% 98%;
 
-    --text-white: 0 0% 100%;
-    --text-muted: 0 0% 50%;
-    --text-dark: 0 0% 0%;
+    /* Ink & Obsidian */
+    --ink-obsidian: #0C0B0E;
+    --ink-charcoal: #151419;
+    --ink-primary: #111014;
+    --ink-muted: #5C5863;
 
-    --accent-from: 243 75% 59%;
-    --accent-mid: 243 75% 59%;
-    --accent-to: 243 75% 59%;
+    /* Refined Golden-Hour Sunset Inspiration (Disciplined 10% Accent) */
+    --sunset-ember: #FF4D3D;
+    --sunset-amber: #FF8A3D;
+    --sunset-dusk: #1E1826;
+    --coastal-teal: #14B8A6;
+
+    --text-white: 255 11% 7%;
+    --text-muted: 262 6% 37%;
+    --text-dark: 255 11% 7%;
 
     /* shadcn semantic tokens */
     --background: var(--bg-base);
@@ -56,57 +47,66 @@
     --card-foreground: var(--text-white);
     --popover: var(--bg-card);
     --popover-foreground: var(--text-white);
-    --primary: var(--text-white);
-    --primary-foreground: 0 0% 0%;
-    --secondary: var(--bg-raised);
-    --secondary-foreground: var(--text-white);
-    --muted: var(--bg-raised);
-    --muted-foreground: var(--text-muted);
-    --accent: var(--bg-hover);
-    --accent-foreground: var(--text-white);
-    --destructive: 0 100% 50%;
+    --primary: 5 100% 62%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 36 22% 91%;
+    --secondary-foreground: 255 11% 7%;
+    --muted: 36 18% 90%;
+    --muted-foreground: 262 6% 37%;
+    --accent: 36 22% 91%;
+    --accent-foreground: 255 11% 7%;
+    --destructive: 0 78% 54%;
     --destructive-foreground: 0 0% 100%;
-    --border: 0 0% 100%;
-    --input: 0 0% 100%;
-    --ring: var(--text-white);
+    --border: 34 15% 84%;
+    --input: 34 15% 82%;
+    --ring: 5 100% 62%;
     --radius: 0.75rem;
   }
 }
 
 @layer base {
-  * { @apply border-border/[0.09]; cursor: none; }
-  html { scroll-behavior: auto; }
+  * {
+    border-color: rgba(17, 16, 20, 0.1);
+  }
+  html {
+    scroll-behavior: auto;
+    background: #0C0B0E;
+    color: #111014;
+  }
   body {
-    background: hsl(var(--bg-base));
-    color: hsl(var(--text-white));
-    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    background: #F5F2EC;
+    color: #111014;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
   }
-  /* Lenis smooth scroll support */
-  html.lenis { height: auto; }
-  .lenis.lenis-smooth { scroll-behavior: auto !important; }
-  /* Restore functional cursors */
-  input, textarea, [contenteditable] { cursor: text !important; }
-  select { cursor: pointer !important; }
-  /* Touch devices */
-  @media (pointer: coarse) {
-    * { cursor: auto !important; }
+  html.lenis {
+    height: auto;
   }
-  ::selection { background: hsl(var(--accent-mid) / 0.35); color: white; }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  ::selection {
+    background: #FF4D3D;
+    color: #FFFFFF;
+  }
 }
 
 @layer utilities {
-  .font-display { font-family: 'Bricolage Grotesque', 'Georgia', system-ui, sans-serif; letter-spacing: -0.03em; }
-  .font-mono { font-family: 'DM Mono', ui-monospace, monospace; }
+  .font-display {
+    font-family: "Bricolage Grotesque", system-ui, sans-serif;
+    letter-spacing: -0.035em;
+  }
+  .font-mono {
+    font-family: "DM Mono", ui-monospace, monospace;
+  }
 
-  /* GPU Performance Utilities */
   .animate-gpu {
     transform: translateZ(0);
     backface-visibility: hidden;
     will-change: transform;
   }
 
-  /* Scrollbar Utilities */
   .no-scrollbar {
     -ms-overflow-style: none;
     scrollbar-width: none;
@@ -115,63 +115,100 @@
     display: none;
   }
 
-  .text-brand-blue { color: var(--brand-blue); }
-  .text-brand-green { color: var(--brand-green); }
-  .shadow-blue { box-shadow: 0 0 30px rgba(0,196,255,0.35); }
-  .shadow-green { box-shadow: 0 0 30px rgba(57,255,20,0.25); }
-  .border-blue { border-color: rgba(0,196,255,0.25); }
-  .glow-text-blue { text-shadow: 0 0 20px rgba(0,196,255,0.5); }
-  .glow-text-green { text-shadow: 0 0 20px rgba(57,255,20,0.5); }
-
-  .text-gradient {
-    background: linear-gradient(135deg, hsl(var(--accent-from)), hsl(var(--accent-mid)), hsl(var(--accent-to)));
+  /* Disciplined Editorial Sunset Ember Accent (Never Rainbow/Childish) */
+  .text-gradient,
+  .text-gradient-warm,
+  .text-sunset {
+    background: linear-gradient(115deg, #FF4D3D 0%, #FF7A38 55%, #F59E0B 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
-  .bg-accent-gradient {
-    background: linear-gradient(135deg, hsl(var(--accent-from)), hsl(var(--accent-mid)), hsl(var(--accent-to)));
+
+  .bg-accent-gradient,
+  .bg-sunset-ember {
+    background: linear-gradient(135deg, #FF4D3D 0%, #E63B2E 100%);
+  }
+
+  /* Architectural Obsidian Stage — seamless canvas for 3D Spline Robots + subtle golden-hour horizon */
+  .studio-obsidian {
+    background:
+      radial-gradient(62% 48% at 82% 88%, rgba(255, 77, 61, 0.17) 0%, transparent 62%),
+      radial-gradient(48% 42% at 18% 12%, rgba(255, 138, 61, 0.08) 0%, transparent 60%),
+      radial-gradient(40% 40% at 88% 18%, rgba(20, 184, 166, 0.07) 0%, transparent 58%),
+      #0C0B0E;
+    color: #F5F2EC;
+  }
+
+  /* Tactile Warm Alabaster Editorial Canvas (Paper Planes Studio / Obys light mode) */
+  .studio-stone,
+  .aurora-hero,
+  .aurora-soft,
+  .aurora-warm {
+    background:
+      radial-gradient(50% 45% at 88% 8%, rgba(255, 122, 56, 0.08) 0%, transparent 65%),
+      radial-gradient(42% 42% at 10% 92%, rgba(20, 184, 166, 0.05) 0%, transparent 65%),
+      #F5F2EC;
+    color: #111014;
+  }
+
+  .studio-stone-alt {
+    background: #ECE7DF;
+    color: #111014;
   }
 
   .label-eyebrow {
-    font-family: 'DM Mono', monospace;
+    font-family: "DM Mono", monospace;
     font-size: 11px;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
-    font-weight: 600;
+    font-weight: 500;
   }
 
-  .grid-overlay {
+  /* Subtle Architectural Blueprint Hairlines */
+  .hairline-grid-light {
     background-image:
-      linear-gradient(rgba(255,255,255,0.018) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255,255,255,0.018) 1px, transparent 1px);
-    background-size: 60px 60px;
+      linear-gradient(rgba(17, 16, 20, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(17, 16, 20, 0.045) 1px, transparent 1px);
+    background-size: 72px 72px;
   }
 
-  .surface-light {
-    background: #0A0A12;
-    color: #F0EEFF;
-    border-top: 1px solid rgba(255,255,255,0.06);
+  .hairline-grid-dark {
+    background-image:
+      linear-gradient(rgba(245, 242, 236, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(245, 242, 236, 0.045) 1px, transparent 1px);
+    background-size: 72px 72px;
   }
 
-  .dark-texture {
-    position: relative;
-  }
-  .dark-texture::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
-    background-repeat: repeat;
-    background-size: 256px 256px;
-    pointer-events: none;
-    z-index: 0;
+  /* Tactile Archival Gallery Surface (Paper Planes × Eiko Ojala physical light depth) */
+  .editorial-card {
+    background: #FBF9F5;
+    border: 1px solid rgba(17, 16, 20, 0.1);
+    box-shadow:
+      0 20px 44px rgba(17, 16, 20, 0.055),
+      0 2px 6px rgba(17, 16, 20, 0.03),
+      inset 0 1px 0 rgba(255, 255, 255, 0.9);
   }
 
-  .scrollbar-none::-webkit-scrollbar { display: none; }
+  .console-panel {
+    background: #141318;
+    border: 1px solid rgba(245, 242, 236, 0.1);
+    box-shadow:
+      0 24px 60px rgba(0, 0, 0, 0.45),
+      inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
 
-  .divide-y > * + * {
-    border-top: 1px solid rgba(255,255,255,0.06);
+  /* Subtle Film Grain Texture for Non-AI Analog Craft */
+  .film-grain {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0);
+    background-size: 24px 24px;
+  }
+
+  .headline {
+    font-family: "Bricolage Grotesque", system-ui, sans-serif;
+    font-weight: 800;
+    letter-spacing: -0.042em;
+    line-height: 0.92;
   }
 }
 
@@ -179,295 +216,16 @@
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
 }
-@keyframes marquee-reverse {
-  from { transform: translateX(-50%); }
-  to { transform: translateX(0); }
-}
 @keyframes pulse-dot {
-  0%,100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.5; transform: scale(1.3); }
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.22); }
 }
-.animate-marquee { animation: marquee 35s linear infinite; }
-.animate-marquee-fast { animation: marquee 22s linear infinite; }
-.animate-marquee-slow { animation: marquee-reverse 28s linear infinite; }
-.animate-pulse-dot { animation: pulse-dot 2s ease-in-out infinite; }
-
-@keyframes preloaderBar {
-  from { width: 0% }
-  to { width: 100% }
+@keyframes ember-ring {
+  0% { transform: scale(0.95); opacity: 0.7; }
+  75% { transform: scale(1.42); opacity: 0; }
+  100% { transform: scale(1.42); opacity: 0; }
 }
 
-@keyframes borderRotate {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
-}
-
-.btn-animated-border {
-  position: relative;
-  z-index: 0;
-}
-.btn-animated-border::before {
-  content: '';
-  position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  background: linear-gradient(
-    135deg,
-    #00C4FF, #39FF14, #0066FF, #00C4FF
-  );
-  background-size: 300% 300%;
-  animation: borderRotate 4s ease infinite;
-  z-index: -1;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-.btn-animated-border:hover::before {
-  opacity: 1;
-}
-
-@keyframes float3d {
-  0%, 100% { transform: translateY(0px) perspective(400px) rotateX(60deg); }
-  50%       { transform: translateY(-20px) perspective(400px) rotateX(60deg); }
-}
-@keyframes spin3d {
-  from { transform: perspective(400px) rotateX(60deg) rotateZ(0deg); }
-  to   { transform: perspective(400px) rotateX(60deg) rotateZ(360deg); }
-}
-@keyframes rotateCube {
-  from { transform: perspective(400px) rotateX(45deg) rotateY(0deg); }
-  to   { transform: perspective(400px) rotateX(45deg) rotateY(360deg); }
-}
-
-
-/* --- Cinematic Animation System --- */
-
-
-
-/* SCROLL REVEAL SYSTEM */
-.reveal-hidden {
-  opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 0.75s cubic-bezier(0.22,1,0.36,1), transform 0.75s cubic-bezier(0.22,1,0.36,1);
-}
-.reveal-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-/*
-// JavaScript IntersectionObserver snippet for React (add to a useEffect hook in your main App component or a dedicated scroll reveal component)
-import { useEffect } from 'react';
-
-const useScrollReveal = (selector = '.reveal-hidden', threshold = 0.1) => {
-  useEffect(() => {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('reveal-visible');
-          entry.target.classList.remove('reveal-hidden');
-          observer.unobserve(entry.target); // Stop observing once revealed
-        }
-      });
-    }, { threshold });
-
-    const elements = document.querySelectorAll(selector);
-    elements.forEach((el) => observer.observe(el));
-
-    return () => {
-      elements.forEach((el) => observer.unobserve(el));
-    };
-  }, [selector, threshold]);
-};
-
-// Usage Example (in App.tsx or similar top-level component):
-// function App() {
-//   useScrollReveal(); // This will automatically target all .reveal-hidden elements
-//   // ... rest of your component
-// }
-*/
-
-/* CINEMATIC TYPOGRAPHY UTILITIES */
-.text-cinematic-xl {
-  font-size: clamp(56px, 9vw, 128px);
-  font-family: 'Bricolage Grotesque', sans-serif;
-  font-weight: 800;
-  letter-spacing: -0.045em;
-  line-height: 0.9;
-}
-.text-cinematic-lg {
-  font-size: clamp(40px, 6vw, 88px);
-  font-family: 'Bricolage Grotesque', sans-serif;
-  font-weight: 800;
-  letter-spacing: -0.04em;
-  line-height: 0.92;
-}
-.text-cinematic-md {
-  font-size: clamp(28px, 4vw, 56px);
-  font-family: 'Bricolage Grotesque', sans-serif; /* Assuming the same family for consistency */
-  font-weight: 800; /* Assuming bold for cinematic feel */
-  letter-spacing: -0.03em;
-  line-height: 0.95;
-}
-.label-cinematic {
-  font-family: 'DM Mono', monospace;
-  font-size: 10px;
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
-  color: rgba(255,255,255,0.65);
-}
-
-
-/* ── Johnnies-style headline system ───────────────────────────
-   Bold italic sans-serif — matches johnniesliquor.com aesthetic
-   Usage: <h2 class="headline headline-xl"> */
-.headline {
-  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
-  font-weight: 800;
-  font-style: italic;
-  letter-spacing: -0.04em;
-  line-height: 0.85;
-}
-.headline-sm  { font-size: clamp(1.5rem,  3vw,  2rem); }
-.headline-md  { font-size: clamp(2rem,    4vw,  3rem); }
-.headline-lg  { font-size: clamp(2.5rem,  5vw,  4.5rem); }
-.headline-xl  { font-size: clamp(3.5rem,  7vw,  7rem); }
-.headline-2xl { font-size: clamp(5rem,   10vw, 10rem); }
-
-/* MOTION UTILITIES */
-.motion-safe-only {
-  @media (prefers-reduced-motion: no-preference) {
-    /* Styles that only apply when motion is safe */
-  }
-}
-/* Stagger children animation delays. Apply to parent, children get delays. */
-.stagger-children > *:nth-child(1) { animation-delay: 0.08s; }
-.stagger-children > *:nth-child(2) { animation-delay: 0.16s; }
-.stagger-children > *:nth-child(3) { animation-delay: 0.24s; }
-.stagger-children > *:nth-child(4) { animation-delay: 0.32s; }
-.stagger-children > *:nth-child(5) { animation-delay: 0.40s; }
-.stagger-children > *:nth-child(6) { animation-delay: 0.48s; }
-.stagger-children > *:nth-child(7) { animation-delay: 0.56s; }
-.stagger-children > *:nth-child(8) { animation-delay: 0.64s; }
-/* Extend as needed for more children */
-
-
-.parallax-container {
-  perspective: 1000px;
-  transform-style: preserve-3d;
-}
-.parallax-child {
-  will-change: transform;
-  backface-visibility: hidden; /* Prevents flickering in some browsers */
-}
-
-/* IMAGE CINEMATIC SYSTEM */
-.img-reveal {
-  clip-path: inset(0 100% 0 0);
-  transition: clip-path 0.9s cubic-bezier(0.22,1,0.36,1);
-}
-.img-reveal.is-visible {
-  clip-path: inset(0 0% 0 0);
-}
-.img-zoom {
-  overflow: hidden;
-}
-.img-zoom > img {
-  transition: transform 0.8s ease; /* Added ease for consistency */
-  transform: scale(1);
-}
-.img-zoom:hover > img {
-  transform: scale(1.07);
-}
-.img-depth {
-  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
-  transition: box-shadow 0.3s ease-in-out;
-}
-.img-depth:hover {
-  box-shadow: 0 40px 100px rgba(0,0,0,0.7);
-}
-
-/* HOVER INTERACTION SYSTEM */
-.hover-glow-blue:hover {
-  box-shadow: 0 0 0 1px rgba(0,196,255,0.2), 0 0 40px rgba(0,196,255,0.1);
-}
-.hover-glow-green:hover {
-  box-shadow: 0 0 0 1px rgba(57,255,20,0.2), 0 0 40px rgba(57,255,20,0.1);
-}
-.hover-lift:hover {
-  transform: translateY(-6px) translateZ(0);
-  transition: transform 0.35s cubic-bezier(0.22,1,0.36,1);
-}
-.hover-text-reveal span {
-  overflow: hidden;
-  display: inline-block;
-  position: relative;
-  vertical-align: top; /* Adjusts baseline for consistent alignment */
-}
-.hover-text-reveal span::after {
-  content: attr(data-text); /* Use data-text attribute for the second line */
-  position: absolute;
-  top: 100%; /* Initially hidden below */
-  left: 0;
-  width: 100%; /* Ensure it covers the original text horizontally */
-  height: 100%; /* Ensure it covers the original text vertically */
-  transition: top 0.3s cubic-bezier(0.22,1,0.36,1); /* Smooth slide up */
-}
-.hover-text-reveal:hover span::after {
-  top: 0; /* Slide up to show */
-}
-.hover-text-reveal:hover span {
-  /* Move original text down to reveal new text from behind */
-  transform: translateY(-100%);
-  transition: transform 0.3s cubic-bezier(0.22,1,0.36,1);
-}
-
-
-/* LIGHT SWEEP ANIMATION */
-@keyframes lightSweep {
-  0% { transform: translateX(-200px); } /* Start 200px off-screen left */
-  100% { transform: translateX(calc(100vw + 200px)); } /* End 200px off-screen right */
-}
-/* Apply .light-sweep to a parent container (e.g., section) that covers the desired area */
-/* Example usage: <section class="light-sweep" style="--light-sweep-duration: 15s; --sweep-delay: 2s;">...</section> */
-.light-sweep {
-  position: relative; /* Ensure ::before is positioned relative to this */
-  overflow: hidden; /* Hide the sweep when it's outside the container */
-}
-.light-sweep::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  height: 100%;
-  width: 200px; /* Width of the gradient column */
-  background: linear-gradient(to right, transparent, rgba(255,255,255,0.025), transparent);
-  pointer-events: none;
-  z-index: 1; /* Above other background elements, below content */
-  animation: lightSweep var(--light-sweep-duration, 10s) linear infinite;
-  animation-delay: var(--sweep-delay, 0s); /* Configurable delay */
-}
-
-
-/* SECTION TRANSITION SYSTEM */
-.scene-transition {
-  border-top: 1px solid transparent; /* Placeholder to prevent border collapse */
-  padding-top: 1px; /* To prevent border collapse with element above */
-  background: linear-gradient(to right, transparent, rgba(255,255,255,0.06), transparent) top left / 100% 1px no-repeat;
-}
-.scene-divider {
-  position: relative;
-  width: 100%;
-  height: 1px;
-  background: linear-gradient(to right, transparent, rgba(255,255,255,0.06), transparent);
-}
-.scene-divider::before {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%) rotate(45deg);
-  width: 8px; /* 4px square rotated, so total width will be 8px */
-  height: 8px; /* 4px square rotated, so total height will be 8px */
-  background-color: rgba(0,196,255,0.3); /* Blue/30 color */
-  pointer-events: none;
-}
+.animate-marquee { animation: marquee 32s linear infinite; }
+.animate-pulse-dot { animation: pulse-dot 2.2s ease-in-out infinite; }
+.animate-ember-ring { animation: ember-ring 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite; }

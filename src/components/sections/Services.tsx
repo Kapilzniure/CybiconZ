@@ -1,209 +1,225 @@
-import { useState, useEffect } from "react";
-import { motion } from "framer-motion";
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "react-router-dom";
+import { ArrowUpRight, Box, Layers } from "lucide-react";
 import { services } from "@/data/services";
-import type { Service } from "@/data/services";
-import { MagneticButton } from "@/components/ui/MagneticButton";
-import SplineServices from "./SplineServices";
+import { TiltCard } from "@/components/ui/TiltCard";
+import { ServiceVisualStage } from "@/components/ui/ServiceVisualStage";
+import SplineServices from "@/components/sections/SplineServices";
 
-const serviceRowVariants = {
-  hidden: { opacity: 0, y: 14 },
-  visible: (i: number) => ({
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.5,
-      delay: i * 0.07,
-      ease: [0.22, 1, 0.36, 1],
-    },
-  }),
-};
-
-const reducedVariants = {
-  hidden: { opacity: 0 },
-  visible: { opacity: 1, transition: { duration: 0.01 } },
-};
-
-function ServiceRow({
-  service,
-  index,
-  prefersReduced,
-}: {
-  service: Service;
-  index: number;
-  prefersReduced: boolean;
-}) {
-  const [hovered, setHovered] = useState(false);
-
-  return (
-    <Link to="/services">
-      <motion.div
-        onMouseEnter={() => setHovered(true)}
-        onMouseLeave={() => setHovered(false)}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, margin: "-40px" }}
-        variants={prefersReduced ? reducedVariants : serviceRowVariants}
-        custom={index}
-        className="relative py-8 grid grid-cols-[44px_1fr] sm:grid-cols-[64px_1fr_auto] items-center gap-x-4 gap-y-2 sm:gap-6 cursor-pointer transition-colors duration-200"
-      >
-        {/* Index */}
-        <span
-          className="font-mono text-[10px] tracking-[0.2em] transition-colors duration-300"
-          style={{ color: hovered ? "#FFFFFF" : "rgba(255,255,255,0.6)" }}
-        >
-          {service.id}
-        </span>
-
-        {/* Name + description */}
-        <div>
-          <div className="flex items-center gap-4 flex-wrap mb-2">
-            <h3
-              className="headline leading-none transition-colors duration-200"
-              style={{
-                fontSize: "clamp(22px, 3vw, 34px)",
-                color: hovered ? "#ffffff" : "rgba(255,255,255,0.95)",
-              }}
-            >
-              <span className={hovered ? "text-gradient" : ""}>{service.name}</span>
-            </h3>
-            {service.popular && (
-              <span
-                className="font-mono text-[9px] px-2 py-0.5 rounded-xl border uppercase tracking-widest"
-                style={{
-                  background: "rgba(255,255,255,0.08)",
-                  borderColor: "rgba(255,255,255,0.3)",
-                  color: "rgba(255,255,255,0.9)",
-                }}
-              >
-                Featured
-              </span>
-            )}
-          </div>
-          <p
-            className="leading-relaxed max-w-xl"
-            style={{ fontSize: "14px", color: "rgba(255,255,255,0.85)" }}
-          >
-            {service.description}
-          </p>
-        </div>
-
-        {/* Timeline + arrow */}
-        <div className="col-start-2 sm:col-start-auto flex flex-row sm:flex-col items-center sm:items-end gap-3 sm:gap-1.5">
-          <span
-            className="font-mono transition-colors duration-300"
-            style={{
-              fontSize: "10px",
-              color: "rgba(255,255,255,0.75)",
-            }}
-          >
-            {service.timeline}
-          </span>
-          <motion.span
-            animate={{ x: hovered ? 0 : 4, opacity: hovered ? 1 : 0.3 }}
-            transition={{ duration: 0.2 }}
-            className="font-sans font-bold text-[12px] uppercase tracking-wider text-white"
-          >
-            Details →
-          </motion.span>
-        </div>
-
-        {/* Accent rule on hover */}
-        <motion.div
-          animate={{ scaleX: hovered ? 1 : 0 }}
-          initial={{ scaleX: 0 }}
-          transition={{ duration: 0.3, ease: "circOut" }}
-          className="absolute bottom-0 left-0 w-full h-[1px] origin-left bg-white/20"
-        />
-      </motion.div>
-    </Link>
-  );
-}
-
+/**
+ * Unseen Studio × Obys Interactive 8-Service Capabilities Index:
+ * Hovering or clicking any of our 8 services renders its dedicated, directly-related
+ * live interactive showcase (`ServiceVisualStage`) — plus a live switch to inspect
+ * our 3D Spline Services Robot.
+ */
 export default function Services() {
-  const [prefersReduced, setPrefersReduced] = useState(false);
-
-  useEffect(() => {
-    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setPrefersReduced(media.matches);
-    const listener = (e: MediaQueryListEvent) => setPrefersReduced(e.matches);
-    media.addEventListener("change", listener);
-    return () => media.removeEventListener("change", listener);
-  }, []);
+  const [activeIdx, setActiveIdx] = useState(0);
+  const [viewMode, setViewMode] = useState<"showcase" | "3d">("showcase");
+  const current = services[activeIdx] ?? services[0];
 
   return (
     <section
       data-section="services-section"
-      className="bg-[#050507] overflow-hidden relative py-24 sm:py-32"
+      className="relative studio-stone py-24 sm:py-32 border-t border-[#111014]/10 overflow-hidden"
     >
       <div className="container relative z-10">
-        {/* Section header */}
-        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-16">
+        {/* Swiss Editorial Header */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 border-b border-[#111014]/12 mb-12">
           <div>
-            <div className="flex items-center gap-4 mb-5">
-              <div className="w-6 h-[1px] bg-white/30" />
-              <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-white/70">
-                Core Capabilities
-              </span>
-            </div>
-            <h2
-              className="headline text-white mb-6"
-              style={{ fontSize: "clamp(40px, 6vw, 82px)" }}
-            >
-              Engineered for<br className="hidden sm:block" />
-              <span style={{ color: "rgba(255,255,255,0.65)" }}>high performance.</span>
-            </h2>
-            <p
-              className="max-w-md leading-relaxed"
-              style={{ fontSize: "16px", color: "rgba(255,255,255,0.85)" }}
-            >
-              We deliver end-to-end digital solutions that scale. No compromises, just results.  
+            <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#FF4D3D] font-medium mb-4">
+              01 / What We Build &amp; Scale
             </p>
+            <h2
+              className="headline text-[#111014]"
+              style={{ fontSize: "clamp(38px, 5.4vw, 70px)" }}
+            >
+              Eight disciplines.
+              <span className="block text-[#111014]/45">One agency team.</span>
+            </h2>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-4">
+            <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#5C5863]">
+              Hover or tap any service to preview
+            </span>
+            <Link
+              to="/services"
+              className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.16em] font-semibold text-[#111014] hover:text-[#FF4D3D] transition-colors"
+            >
+              Full Service Catalog
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </Link>
           </div>
         </div>
 
-        {/* Two-column: robot left, service list right */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
-
-          {/* Robot — sticky on desktop, stacked below on mobile */}
-          <div className="lg:sticky order-last lg:order-first" style={{ top: "120px" }}>
-            <div className="w-full h-[400px] lg:h-[650px] relative">
-              <SplineServices />
-            </div>
-          </div>
-
-          {/* Service list */}
-          <div className="lg:pt-12">
-            <div className="divide-y border-t border-b" style={{ borderColor: "rgba(255,255,255,0.15)" }}>
-              {services.map((service, i) => (
-                <ServiceRow
+        {/* ASYMMETRIC SPLIT: Left 8 Interactive Numbered Rows | Right Sticky Directly-Related Visual Showcase / 3D Robot */}
+        <div className="grid grid-cols-1 lg:grid-cols-[1.06fr_0.94fr] gap-10 lg:gap-14 items-start">
+          {/* LEFT: 8 Numbered Interactive Rows */}
+          <div className="divide-y divide-[#111014]/12 border-b border-[#111014]/12">
+            {services.map((service, idx) => {
+              const isActive = idx === activeIdx;
+              return (
+                <div
                   key={service.id}
-                  service={service}
-                  index={i}
-                  prefersReduced={prefersReduced}
-                />
-              ))}
-            </div>
-
-            <div
-              className="mt-12 flex flex-col sm:flex-row justify-between items-center gap-6 pt-8"
-              style={{ borderTop: "1px solid rgba(255,255,255,0.1)" }}
-            >
-              <div className="flex items-center gap-3">
-                <div className="w-2 h-2 rounded-full bg-white/40 animate-pulse" />
-                <p
-                  className="font-mono"
-                  style={{ fontSize: "10px", color: "rgba(255,255,255,0.6)", letterSpacing: "0.1em" }}
+                  onMouseEnter={() => {
+                    setActiveIdx(idx);
+                    if (viewMode === "3d") setViewMode("showcase");
+                  }}
+                  onClick={() => {
+                    setActiveIdx(idx);
+                    setViewMode("showcase");
+                  }}
+                  className={`group py-5 transition-all cursor-pointer ${
+                    isActive ? "pl-3 sm:pl-4" : "hover:pl-2"
+                  }`}
                 >
-                  NOW BOOKING FOR Q3 2026
-                </p>
-              </div>
-              <MagneticButton href="/services" variant="ghost">
-                View Methodology →
-              </MagneticButton>
-            </div>
+                  <div className="flex items-start justify-between gap-4">
+                    <div className="flex items-baseline gap-4 sm:gap-5 min-w-0">
+                      <span
+                        className={`font-mono text-xs tracking-[0.16em] transition-colors shrink-0 ${
+                          isActive ? "text-[#FF4D3D] font-bold" : "text-[#5C5863]/70"
+                        }`}
+                      >
+                        {service.id}
+                      </span>
+                      <div className="min-w-0">
+                        <h3
+                          className={`font-display font-extrabold text-[20px] sm:text-[25px] leading-[1.08] transition-colors ${
+                            isActive ? "text-[#111014]" : "text-[#111014]/65 group-hover:text-[#111014]"
+                          }`}
+                        >
+                          {service.name}
+                        </h3>
+
+                        <AnimatePresence initial={false}>
+                          {isActive && (
+                            <motion.div
+                              initial={{ height: 0, opacity: 0 }}
+                              animate={{ height: "auto", opacity: 1 }}
+                              exit={{ height: 0, opacity: 0 }}
+                              transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                              className="overflow-hidden"
+                            >
+                              <p className="text-[14px] text-[#5C5863] leading-[1.65] mt-2.5 max-w-lg">
+                                {service.description}
+                              </p>
+                              <div className="mt-3.5 flex flex-wrap items-center gap-x-4 gap-y-2">
+                                <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#111014] px-2.5 py-1 rounded-[6px] bg-[#ECE7DF]">
+                                  {service.timeline}
+                                </span>
+                                <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#14B8A6] font-semibold">
+                                  {service.outcomeMetric}
+                                </span>
+                                <Link
+                                  to={`/contact?service=${encodeURIComponent(service.name)}`}
+                                  onClick={(e) => e.stopPropagation()}
+                                  className="inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-[0.14em] font-semibold text-[#FF4D3D] hover:underline underline-offset-4"
+                                >
+                                  Get Quote
+                                  <ArrowUpRight className="w-3.5 h-3.5" />
+                                </Link>
+                              </div>
+                            </motion.div>
+                          )}
+                        </AnimatePresence>
+                      </div>
+                    </div>
+
+                    <span
+                      className={`w-8 h-8 rounded-full flex items-center justify-center border shrink-0 transition-all ${
+                        isActive
+                          ? "bg-[#111014] border-[#111014] text-[#F5F2EC]"
+                          : "border-[#111014]/15 text-[#111014]/45 group-hover:border-[#111014]"
+                      }`}
+                    >
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </span>
+                  </div>
+                </div>
+              );
+            })}
           </div>
 
+          {/* RIGHT: Sticky Service-Matched Live Visual Showcase + 3D Spline Robot Switch */}
+          <div className="lg:sticky lg:top-28">
+            <div className="flex items-center justify-between mb-3">
+              <span className="font-mono text-[10.5px] uppercase tracking-[0.18em] text-[#5C5863]">
+                {viewMode === "showcase"
+                  ? `Live Preview ${current.id} · ${current.category}`
+                  : "Interactive 3D Unit · 02"}
+              </span>
+
+              <div className="inline-flex p-1 rounded-[8px] bg-[#ECE7DF] border border-[#111014]/10">
+                <button
+                  type="button"
+                  onClick={() => setViewMode("showcase")}
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[6px] font-mono text-[10px] uppercase tracking-wider font-semibold transition-all cursor-pointer ${
+                    viewMode === "showcase"
+                      ? "bg-[#111014] text-[#F5F2EC]"
+                      : "text-[#5C5863] hover:text-[#111014]"
+                  }`}
+                >
+                  <Layers className="w-3 h-3" />
+                  Live Visual
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setViewMode("3d")}
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[6px] font-mono text-[10px] uppercase tracking-wider font-semibold transition-all cursor-pointer ${
+                    viewMode === "3d"
+                      ? "bg-[#FF4D3D] text-white"
+                      : "text-[#5C5863] hover:text-[#111014]"
+                  }`}
+                >
+                  <Box className="w-3 h-3" />
+                  3D Robot
+                </button>
+              </div>
+            </div>
+
+            {viewMode === "showcase" ? (
+              <TiltCard maxTilt={4} glareColor="rgba(255, 122, 56, 0.14)">
+                <div className="editorial-card rounded-[16px] overflow-hidden p-2.5">
+                  <div className="relative h-[320px] sm:h-[360px] rounded-[11px] overflow-hidden bg-[#0C0B0E]">
+                    <AnimatePresence mode="wait">
+                      <motion.div
+                        key={current.slug}
+                        initial={{ opacity: 0.25, y: 6 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0.2, y: -6 }}
+                        transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                        className="w-full h-full"
+                      >
+                        <ServiceVisualStage slug={current.slug} />
+                      </motion.div>
+                    </AnimatePresence>
+                  </div>
+
+                  {/* Crisp Deliverables Strip */}
+                  <div className="px-2 pt-3 pb-1 grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    {current.delivers.map((item) => (
+                      <div
+                        key={item}
+                        className="text-[12px] text-[#5C5863] leading-snug py-2 px-3 rounded-[8px] bg-[#F5F2EC] line-clamp-1"
+                      >
+                        — {item}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </TiltCard>
+            ) : (
+              <div className="studio-obsidian rounded-[16px] overflow-hidden border border-[#111014]/15 h-[440px] sm:h-[470px] relative shadow-[0_24px_60px_rgba(0,0,0,0.22)]">
+                <SplineServices />
+                <div className="pointer-events-none absolute bottom-4 left-4">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#F5F2EC]/65 bg-black/50 backdrop-blur-md px-3 py-1.5 rounded-[6px] border border-white/10">
+                    Drag / Inspect 3D Robotics Unit
+                  </span>
+                </div>
+              </div>
+            )}
+          </div>
         </div>
       </div>
     </section>

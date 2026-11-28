@@ -1,117 +1,126 @@
 ﻿import { motion } from "framer-motion";
-import { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
+import { ArrowUpRight } from "lucide-react";
 
 const items = [
   {
-    badge: "Website + Marketing",
-    quote: "Our online presence finally matches the store. Direct communication every step — they actually pick up the phone.",
-    name: "Johnnies Owner",
-    role: "Liquor Retail · Johnnies",
+    index: "01",
+    badge: "Website + AI Content & Growth",
+    quote:
+      "Our online presence finally matches the store. Direct communication every step — they actually pick up the phone.",
+    name: "Owner, Johnnie’s Liquor Store",
+    role: "Austin, TX",
+    logo: "/johnnies-logo.jpg",
+    preview: "/johnnies-website.png",
+    metric: "33,500+ Views · 67+ Pieces",
+    to: "/work/johnnies-liquor",
+  },
+  {
+    index: "02",
+    badge: "E-Commerce + Zero-Fee Checkout",
+    quote:
+      "We update prices straight from our phones and take local orders through WhatsApp with zero monthly platform cuts.",
+    name: "Little Nepal Team",
+    role: "Coventry, UK",
+    logo: "/littlenepal-logo.png",
+    preview: "/little-nepal.png",
+    metric: "0% Platform Fees · 10s CMS",
+    to: "/work/little-nepal",
   },
 ];
 
-const itemVariants = {
-  hidden: { opacity: 0, y: 16 },
-  visible: (i: number) => ({
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.7,
-      delay: i * 0.12,
-      ease: [0.22, 1, 0.36, 1],
-    },
-  }),
-};
-
-const reducedVariants = {
-  hidden: { opacity: 0 },
-  visible: { opacity: 1, transition: { duration: 0.01 } },
-};
-
 export default function Testimonials() {
-  const [prefersReduced, setPrefersReduced] = useState(false);
-
-  useEffect(() => {
-    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setPrefersReduced(media.matches);
-    const listener = (e: MediaQueryListEvent) => setPrefersReduced(e.matches);
-    media.addEventListener("change", listener);
-    return () => media.removeEventListener("change", listener);
-  }, []);
-
   return (
     <section
       data-section="testimonials-section"
-      className="py-16 sm:py-20 relative overflow-hidden"
-      style={{ background: "#060608", borderTop: "1px solid rgba(255,255,255,0.05)" }}
+      className="py-24 sm:py-28 relative overflow-hidden studio-stone-alt border-t border-[#111014]/10"
     >
       <div className="container relative z-10">
-        {/* Compact Header */}
-        <div className="flex items-center gap-4 mb-10 pb-4 border-b border-white/[0.08]">
-          <span className="font-mono text-[9px] uppercase tracking-[0.3em] text-white/65">
-            Client Feedback
+        <div className="pb-10 border-b border-[#111014]/12 mb-12 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#FF4D3D] font-medium mb-4">
+              Client Proof &amp; Reviews
+            </p>
+            <h2
+              className="headline text-[#111014]"
+              style={{ fontSize: "clamp(32px, 4.6vw, 54px)" }}
+            >
+              Real words from real partners.
+            </h2>
+          </div>
+          <span className="font-mono text-[10.5px] uppercase tracking-[0.2em] text-[#5C5863]">
+            Verified Outcomes
           </span>
-          <div className="flex-1 h-[1px] bg-white/[0.05]" />
         </div>
 
-        {/* Quotes Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-20">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {items.map((t, i) => (
             <motion.div
-              key={i}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, margin: "-20px" }}
-              variants={prefersReduced ? reducedVariants : itemVariants}
-              custom={i}
-              className="flex flex-col"
+              key={t.name}
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-40px" }}
+              transition={{ duration: 0.55, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
+              className="editorial-card rounded-[16px] overflow-hidden flex flex-col justify-between group"
             >
-              <blockquote
-                className="font-display font-medium leading-[1.2] mb-8"
-                style={{
-                  fontSize: "clamp(20px, 2.2vw, 28px)",
-                  letterSpacing: "-0.02em",
-                  color: "#FFFFFF",
-                }}
-              >
-                "{t.quote}"
-              </blockquote>
+              {/* Visual Client Header Strip */}
+              <div className="relative h-36 bg-[#0C0B0E] overflow-hidden border-b border-[#111014]/10">
+                <img
+                  src={t.preview}
+                  alt={t.name}
+                  loading="lazy"
+                  className="w-full h-full object-cover object-top opacity-85 group-hover:scale-[1.03] transition-transform duration-700"
+                />
+                <div
+                  className="absolute inset-0"
+                  style={{
+                    background: "linear-gradient(to top, rgba(12,11,14,0.88) 0%, rgba(12,11,14,0.2) 60%, transparent 100%)",
+                  }}
+                />
+                <div className="absolute bottom-3.5 left-5 right-5 flex items-center justify-between gap-3">
+                  <div className="px-2.5 py-1 rounded-[6px] bg-white/95 shadow-sm">
+                    <img src={t.logo} alt={t.name} className="h-5 w-auto object-contain" />
+                  </div>
+                  <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#F5F2EC] bg-black/55 backdrop-blur-md px-2.5 py-1 rounded-[5px] border border-white/15">
+                    {t.metric}
+                  </span>
+                </div>
+              </div>
 
-              <div className="mt-auto flex items-center gap-4">
-                <div className="w-8 h-[1px] bg-white/30" />
+              <div className="p-7 sm:p-8 flex-1 flex flex-col justify-between">
                 <div>
-                  <div
-                    className="font-sans font-bold text-white text-[11px] uppercase tracking-wider"
-                  >
-                    {t.name}
+                  <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.18em] text-[#5C5863] mb-4">
+                    <span className="text-[#FF4D3D] font-semibold">{t.index}</span>
+                    <span>{t.badge}</span>
                   </div>
-                  <div
-                    className="font-mono text-white/70 text-[9px] mt-1 uppercase tracking-widest"
-                  >
-                    {t.role}
+
+                  <blockquote className="font-display font-bold text-[#111014] text-[20px] sm:text-[23px] leading-[1.28] tracking-[-0.025em]">
+                    “{t.quote}”
+                  </blockquote>
+                </div>
+
+                <div className="mt-7 pt-5 border-t border-[#111014]/10 flex items-center justify-between gap-4">
+                  <div>
+                    <div className="font-sans font-bold text-[#111014] text-[14px]">
+                      {t.name}
+                    </div>
+                    <div className="font-mono text-[#5C5863] text-[10px] uppercase tracking-[0.16em] mt-0.5">
+                      {t.role}
+                    </div>
                   </div>
+                  <Link
+                    to={t.to}
+                    className="inline-flex items-center gap-1 font-mono text-[10.5px] uppercase tracking-[0.14em] font-semibold text-[#111014] hover:text-[#FF4D3D] transition-colors shrink-0"
+                  >
+                    Case Study
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </Link>
                 </div>
               </div>
             </motion.div>
           ))}
         </div>
-
-        <div className="mt-12 pt-6 flex items-center justify-between border-t border-white/[0.05]">
-           <p
-            className="font-mono text-white/60 uppercase"
-            style={{ fontSize: "9px", letterSpacing: "0.2em" }}
-          >
-            Verified Outcomes
-          </p>
-          <p
-            className="font-mono text-white/60"
-            style={{ fontSize: "9px", letterSpacing: "0.1em" }}
-          >
-            CYBICONZ // 2026
-          </p>
-        </div>
       </div>
     </section>
   );
 }
-

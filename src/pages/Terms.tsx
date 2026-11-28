@@ -4,27 +4,27 @@ import { usePageMeta } from "@/hooks/usePageMeta";
 const sections = [
   {
     title: "Services",
-    body: "CybiconZ provides custom digital services including website development, e-commerce systems, web applications, and digital marketing. Each engagement is scoped individually. The exact scope, deliverables, timeline, and price are confirmed in writing before work begins.",
+    body: "CybiconZ provides custom digital services including website development, technical SEO, e-commerce systems, AI automation workflows, brand design, and growth marketing. Each engagement is scoped individually in writing before work begins.",
   },
   {
     title: "Payment",
-    body: "Projects are invoiced according to the terms agreed in the project proposal. Typically this involves an upfront deposit and milestone-based payments. No work begins until the initial deposit is received. All prices are in USD unless otherwise stated.",
+    body: "Projects are invoiced according to the terms agreed in the project proposal. Typically this involves an upfront deposit and milestone-based payments. All prices are in USD unless otherwise stated.",
   },
   {
     title: "Ownership",
-    body: "Upon full payment, the client owns all custom work produced for their project — code, designs, and content. CybiconZ retains no ongoing claim to deliverables. We may reference completed projects in our portfolio unless the client requests otherwise in writing.",
+    body: "Upon full payment, the client owns all custom work produced for their project — code, designs, and content. CybiconZ retains no ongoing claim to deliverables. We may reference completed projects in our portfolio unless requested otherwise in writing.",
   },
   {
     title: "Revisions and changes",
-    body: "The number of revision rounds and the process for requesting changes are defined in each project scope. Changes outside the agreed scope are quoted separately before any additional work begins.",
+    body: "Revision rounds and change requests are defined clearly in each project scope. Work outside the agreed scope is quoted separately before starting.",
   },
   {
     title: "Limitation of liability",
-    body: "CybiconZ is not liable for indirect or consequential damages arising from the use of delivered work. Our total liability in any matter is limited to the amount paid for the relevant project.",
+    body: "CybiconZ is not liable for indirect or consequential damages arising from the use of delivered work. Total liability in any matter is limited to the amount paid for the relevant project.",
   },
   {
     title: "Governing law",
-    body: "These terms are governed by the laws of Japan. Any disputes will be resolved first through good-faith discussion. If unresolved, disputes will be subject to the jurisdiction of the appropriate courts in Japan.",
+    body: "These terms are governed by the laws of Japan. Any disputes will be resolved first through good-faith discussion.",
   },
   {
     title: "Contact",
@@ -40,35 +40,28 @@ export default function Terms() {
 
   return (
     <SiteShell>
-      <section className="relative pt-32 pb-24 overflow-hidden" style={{ background: "#060608" }}>
-        <div
-          className="absolute -top-32 right-0 w-[500px] h-[500px] rounded-full pointer-events-none"
-          style={{ background: "rgba(79,70,229,0.08)", filter: "blur(120px)" }}
-        />
+      <section className="relative aurora-hero pt-32 sm:pt-40 pb-24 overflow-hidden">
         <div className="container relative max-w-2xl">
-          <span className="label-eyebrow text-violet">Legal</span>
+          <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-indigo-600 font-semibold">
+            Legal
+          </span>
           <h1
-            className="font-display font-extrabold text-white mt-4 leading-[0.95]"
-            style={{ fontSize: "clamp(40px, 6vw, 64px)", letterSpacing: "-0.04em" }}
+            className="font-display font-extrabold text-slate-900 mt-3 leading-[0.95]"
+            style={{ fontSize: "clamp(38px, 6vw, 60px)", letterSpacing: "-0.04em" }}
           >
             Terms of Service
           </h1>
-          <p className="mt-4 text-[14px] font-mono" style={{ color: "rgba(255,255,255,0.35)" }}>
-            Last updated: May 2026
+          <p className="mt-3 text-[13px] font-mono text-slate-500">
+            Clear terms, zero hidden clauses.
           </p>
 
-          <div className="mt-14 flex flex-col gap-10">
+          <div className="mt-10 rounded-[20px] p-7 sm:p-10 bg-white border border-slate-200/90 shadow-sm flex flex-col gap-9">
             {sections.map((s) => (
               <div key={s.title}>
-                <h2
-                  className="font-display font-bold text-white mb-3"
-                  style={{ fontSize: 20 }}
-                >
+                <h2 className="font-display font-bold text-slate-900 text-[20px] mb-2.5">
                   {s.title}
                 </h2>
-                <p style={{ fontSize: 15, color: "rgba(255,255,255,0.58)", lineHeight: 1.8 }}>
-                  {s.body}
-                </p>
+                <p className="text-[15px] text-slate-600 leading-[1.8]">{s.body}</p>
               </div>
             ))}
           </div>

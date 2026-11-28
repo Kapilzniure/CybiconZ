@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import type { Post } from "@/data/posts";
-import { motion } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
 
 function formatDate(d: string) {
   const [y, m, day] = d.split("-").map(Number);
@@ -11,133 +11,46 @@ function formatDate(d: string) {
   });
 }
 
-export default function PostCard({ post, featured = false }: { post: Post; featured?: boolean }) {
-  if (featured) {
-    return (
-      <motion.div
-        initial="initial"
-        whileHover="hover"
-        className="h-full"
-      >
-        <Link
-          to={`/blog/${post.slug}`}
-          className="group relative block h-full rounded-2xl overflow-hidden animate-gpu"
-          style={{ background: "#0F0F1C", transform: "translateZ(0)" }}
-        >
-          {/* Image Container */}
-          <div className="aspect-video lg:aspect-auto lg:h-full overflow-hidden relative">
-            <motion.img
-              src={post.image}
-              alt={post.title}
-              loading="lazy"
-              decoding="async"
-              className="w-full h-full object-cover"
-              variants={{
-                hover: { scale: 1.05 }
-              }}
-              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            />
-            {/* Gradient Overlay */}
-            <div 
-              className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" 
-              style={{ zIndex: 1 }}
-            />
-            
-            {/* Category Badge */}
-            <span
-              className="absolute top-6 left-6 text-white text-[11px] font-bold px-3 py-1.5 rounded-full uppercase tracking-wider"
-              style={{ 
-                background: "rgba(129, 140, 248, 0.2)", 
-                backdropFilter: "blur(12px)",
-                border: "1px solid rgba(129, 140, 248, 0.3)",
-                zIndex: 2 
-              }}
-            >
-              {post.category}
-            </span>
-
-            {/* Content Overlay */}
-            <div className="absolute bottom-0 left-0 right-0 p-8 lg:p-10" style={{ zIndex: 2 }}>
-              <div className="font-mono text-[12px] text-white/65 mb-3">
-                {formatDate(post.date)} — {post.readTime}
-              </div>
-              <h3
-                className="font-display font-bold text-white leading-[1.2] mb-6"
-                style={{ fontSize: "clamp(22px, 3vw, 32px)" }}
-              >
-                {post.title}
-              </h3>
-              
-              <div className="flex items-center gap-2 overflow-hidden">
-                <motion.span 
-                  className="text-[#818CF8] font-bold text-[14px] flex items-center gap-1"
-                  variants={{
-                    initial: { x: -8, opacity: 0 },
-                    hover: { x: 0, opacity: 1 }
-                  }}
-                  transition={{ duration: 0.3 }}
-                >
-                  Read more →
-                </motion.span>
-              </div>
-            </div>
-          </div>
-        </Link>
-      </motion.div>
-    );
-  }
-
-  // Secondary / Compact Layout
+export default function PostCard({ post }: { post: Post; featured?: boolean }) {
   return (
     <Link
       to={`/blog/${post.slug}`}
-      className="group block p-4 transition-all duration-300 rounded-xl animate-gpu"
-      style={{
-        borderTop: "1px solid rgba(255,255,255,0.06)",
-        background: "transparent",
-        transform: "translateZ(0)"
-      }}
+      className="group h-full flex flex-col rounded-[20px] overflow-hidden bg-white border border-slate-200/90 shadow-[0_8px_28px_rgba(15,23,42,0.05)] hover:border-indigo-300 hover:shadow-[0_20px_48px_rgba(79,70,229,0.12)] hover:-translate-y-1 transition-all duration-300"
     >
-      <div className="flex gap-4">
-        {/* Thumbnail */}
-        <div className="w-20 h-20 shrink-0 rounded-lg overflow-hidden border border-white/5">
-          <img
-            src={post.image}
-            alt={post.title}
-            loading="lazy"
-            decoding="async"
-            className="w-full h-full object-cover"
-          />
-        </div>
+      <div className="aspect-[16/9] overflow-hidden relative bg-slate-100">
+        <img
+          src={post.image}
+          alt={post.title}
+          loading="lazy"
+          decoding="async"
+          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+        />
+        <span
+          className="absolute top-4 left-4 text-white text-[10px] font-mono font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-sm"
+          style={{ background: "linear-gradient(135deg, #4F46E5, #06B6D4)" }}
+        >
+          {post.category}
+        </span>
+      </div>
 
-        {/* Content */}
-        <div className="flex flex-col justify-center">
-          <div className="flex items-center gap-2 mb-1">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-[#818CF8]">
-              {post.category}
-            </span>
-            <span className="text-[10px] text-white/50">•</span>
-            <span className="text-[10px] text-white/60 font-mono">
-              {post.readTime}
-            </span>
+      <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+        <div>
+          <div className="font-mono text-[11px] text-slate-500 mb-2.5">
+            {formatDate(post.date)} · {post.readTime}
           </div>
-          <h3
-            className="font-display font-bold text-[16px] leading-tight text-white/75 group-hover:text-white transition-colors duration-300"
-          >
+          <h3 className="font-display font-bold text-slate-900 text-[21px] leading-snug group-hover:text-indigo-700 transition-colors">
             {post.title}
           </h3>
-          <p className="text-[13px] text-white/70 line-clamp-1 mt-1 font-light">
+          <p className="text-[14px] text-slate-600 leading-relaxed mt-3 line-clamp-3">
             {post.excerpt}
           </p>
         </div>
-      </div>
 
-      <style dangerouslySetInnerHTML={{ __html: `
-        .group:hover {
-          border-color: rgba(129, 140, 248, 0.3) !important;
-          background: rgba(129, 140, 248, 0.02) !important;
-        }
-      `}} />
+        <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-indigo-600 font-mono text-[11px] font-bold uppercase tracking-wider">
+          <span>Read article</span>
+          <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+        </div>
+      </div>
     </Link>
   );
 }
