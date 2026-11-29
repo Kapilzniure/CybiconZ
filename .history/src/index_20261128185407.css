@@ -1,0 +1,231 @@
+/* Self-hosted fonts via @fontsource */
+@import "@fontsource/bricolage-grotesque/400.css";
+@import "@fontsource/bricolage-grotesque/700.css";
+@import "@fontsource/bricolage-grotesque/800.css";
+@import "@fontsource/plus-jakarta-sans/400.css";
+@import "@fontsource/plus-jakarta-sans/400-italic.css";
+@import "@fontsource/plus-jakarta-sans/500.css";
+@import "@fontsource/plus-jakarta-sans/600.css";
+@import "@fontsource/plus-jakarta-sans/700.css";
+@import "@fontsource/dm-mono/400.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Mature Editorial Architecture: Warm Alabaster Stone + Deep Obsidian + Disciplined Sunset Ember */
+    --bg-base: 38 25% 95%;           /* #F5F2EC warm architectural stone */
+    --bg-card: 40 33% 98%;           /* #FBF9F5 gallery archival paper */
+    --bg-raised: 36 22% 91%;         /* #ECE7DF tactile linen stone */
+    --bg-hover: 34 20% 87%;
+
+    --bg-light: 38 25% 95%;
+    --bg-light-card: 40 33% 98%;
+
+    /* Ink & Obsidian */
+    --ink-obsidian: #0C0B0E;
+    --ink-charcoal: #151419;
+    --ink-primary: #111014;
+    --ink-muted: #5C5863;
+
+    /* Refined Golden-Hour Sunset Inspiration (Disciplined 10% Accent) */
+    --sunset-ember: #FF4D3D;
+    --sunset-amber: #FF8A3D;
+    --sunset-dusk: #1E1826;
+    --coastal-teal: #14B8A6;
+
+    --text-white: 255 11% 7%;
+    --text-muted: 262 6% 37%;
+    --text-dark: 255 11% 7%;
+
+    /* shadcn semantic tokens */
+    --background: var(--bg-base);
+    --foreground: var(--text-white);
+    --card: var(--bg-card);
+    --card-foreground: var(--text-white);
+    --popover: var(--bg-card);
+    --popover-foreground: var(--text-white);
+    --primary: 5 100% 62%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 36 22% 91%;
+    --secondary-foreground: 255 11% 7%;
+    --muted: 36 18% 90%;
+    --muted-foreground: 262 6% 37%;
+    --accent: 36 22% 91%;
+    --accent-foreground: 255 11% 7%;
+    --destructive: 0 78% 54%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 34 15% 84%;
+    --input: 34 15% 82%;
+    --ring: 5 100% 62%;
+    --radius: 0.75rem;
+  }
+}
+
+@layer base {
+  * {
+    border-color: rgba(17, 16, 20, 0.1);
+  }
+  html {
+    scroll-behavior: auto;
+    background: #0C0B0E;
+    color: #111014;
+  }
+  body {
+    background: #F5F2EC;
+    color: #111014;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  html.lenis {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  ::selection {
+    background: #FF4D3D;
+    color: #FFFFFF;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: "Bricolage Grotesque", system-ui, sans-serif;
+    letter-spacing: -0.035em;
+  }
+  .font-mono {
+    font-family: "DM Mono", ui-monospace, monospace;
+  }
+
+  .animate-gpu {
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    will-change: transform;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Disciplined Editorial Sunset Ember Accent (Never Rainbow/Childish) */
+  .text-gradient,
+  .text-gradient-warm,
+  .text-sunset {
+    background: linear-gradient(115deg, #FF4D3D 0%, #FF7A38 55%, #F59E0B 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .bg-accent-gradient,
+  .bg-sunset-ember {
+    background: linear-gradient(135deg, #FF4D3D 0%, #E63B2E 100%);
+  }
+
+  /* Architectural Obsidian Stage — seamless canvas for 3D Spline Robots + subtle golden-hour horizon */
+  .studio-obsidian {
+    background:
+      radial-gradient(62% 48% at 82% 88%, rgba(255, 77, 61, 0.17) 0%, transparent 62%),
+      radial-gradient(48% 42% at 18% 12%, rgba(255, 138, 61, 0.08) 0%, transparent 60%),
+      radial-gradient(40% 40% at 88% 18%, rgba(20, 184, 166, 0.07) 0%, transparent 58%),
+      #0C0B0E;
+    color: #F5F2EC;
+  }
+
+  /* Tactile Warm Alabaster Editorial Canvas (Paper Planes Studio / Obys light mode) */
+  .studio-stone,
+  .aurora-hero,
+  .aurora-soft,
+  .aurora-warm {
+    background:
+      radial-gradient(50% 45% at 88% 8%, rgba(255, 122, 56, 0.08) 0%, transparent 65%),
+      radial-gradient(42% 42% at 10% 92%, rgba(20, 184, 166, 0.05) 0%, transparent 65%),
+      #F5F2EC;
+    color: #111014;
+  }
+
+  .studio-stone-alt {
+    background: #ECE7DF;
+    color: #111014;
+  }
+
+  .label-eyebrow {
+    font-family: "DM Mono", monospace;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  /* Subtle Architectural Blueprint Hairlines */
+  .hairline-grid-light {
+    background-image:
+      linear-gradient(rgba(17, 16, 20, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(17, 16, 20, 0.045) 1px, transparent 1px);
+    background-size: 72px 72px;
+  }
+
+  .hairline-grid-dark {
+    background-image:
+      linear-gradient(rgba(245, 242, 236, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(245, 242, 236, 0.045) 1px, transparent 1px);
+    background-size: 72px 72px;
+  }
+
+  /* Tactile Archival Gallery Surface (Paper Planes × Eiko Ojala physical light depth) */
+  .editorial-card {
+    background: #FBF9F5;
+    border: 1px solid rgba(17, 16, 20, 0.1);
+    box-shadow:
+      0 20px 44px rgba(17, 16, 20, 0.055),
+      0 2px 6px rgba(17, 16, 20, 0.03),
+      inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  }
+
+  .console-panel {
+    background: #141318;
+    border: 1px solid rgba(245, 242, 236, 0.1);
+    box-shadow:
+      0 24px 60px rgba(0, 0, 0, 0.45),
+      inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+
+  /* Subtle Film Grain Texture for Non-AI Analog Craft */
+  .film-grain {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0);
+    background-size: 24px 24px;
+  }
+
+  .headline {
+    font-family: "Bricolage Grotesque", system-ui, sans-serif;
+    font-weight: 800;
+    letter-spacing: -0.042em;
+    line-height: 0.92;
+  }
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.22); }
+}
+@keyframes ember-ring {
+  0% { transform: scale(0.95); opacity: 0.7; }
+  75% { transform: scale(1.42); opacity: 0; }
+  100% { transform: scale(1.42); opacity: 0; }
+}
+
+.animate-marquee { animation: marquee 32s linear infinite; }
+.animate-pulse-dot { animation: pulse-dot 2.2s ease-in-out infinite; }
+.animate-ember-ring { animation: ember-ring 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
