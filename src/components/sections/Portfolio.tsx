@@ -186,8 +186,18 @@ export default function Portfolio() {
                           <span className="text-[#FF4D3D] font-semibold">
                             0{idx + 1} · {project.location} · {project.year}
                           </span>
-                          <span className="inline-flex items-center gap-1.5 text-[#111014]/65">
-                            <span className="w-1.5 h-1.5 rounded-full bg-[#14B8A6]" />
+                          <span
+                            className={`inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-[5px] ${
+                              project.isConcept
+                                ? "bg-[#111014] text-[#F5F2EC] font-semibold"
+                                : "text-[#111014]/65"
+                            }`}
+                          >
+                            <span
+                              className={`w-1.5 h-1.5 rounded-full ${
+                                project.isConcept ? "bg-[#FF4D3D]" : "bg-[#14B8A6]"
+                              }`}
+                            />
                             {project.status}
                           </span>
                         </div>

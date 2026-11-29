@@ -71,7 +71,7 @@ export default function About() {
               </h1>
 
               <p className="mt-6 text-[17px] leading-[1.7] text-[#5C5863] max-w-lg">
-                Founded in Tokyo and partnering globally across North America, Europe &amp; Asia. We unite custom web engineering, AI workflows, and cinema-grade reels under one roof.
+                Founded in Tokyo and partnering globally across North America, Europe &amp; Asia. We unite custom web engineering, e-commerce, brand UI/UX, AI workflows, and full-funnel marketing under one roof.
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-6">
@@ -150,8 +150,8 @@ export default function About() {
 
               <div className="rounded-[14px] overflow-hidden border border-white/10 aspect-[16/8] bg-[#0C0B0E]">
                 <img
-                  src="/visuals/studio-workshop.jpg"
-                  alt="CybiconZ Tokyo Studio Desk"
+                  src="/visuals/industry-startup.jpg"
+                  alt="CybiconZ Tokyo Studio Loft"
                   loading="lazy"
                   className="w-full h-full object-cover"
                 />

@@ -27,11 +27,13 @@ function useTokyoClock() {
 
 const TICKER = [
   "THE FUTURE IS BUILT ON WHAT WE BUILD",
-  "WEB ENGINEERING & TECHNICAL SEO",
-  "ZERO-FEE E-COMMERCE",
-  "AI AUTOMATION WORKFLOWS",
-  "AI COMMERCIAL FILM & REELS",
-  "PAID META ADS & LOCAL GROWTH",
+  "CUSTOM WEBSITES & TECHNICAL SEO",
+  "ZERO-FEE E-COMMERCE STOREFRONTS",
+  "CUSTOM WEB APPS & DASHBOARDS",
+  "BRAND IDENTITY & UI/UX DESIGN",
+  "AI AUTOMATION & SMART WORKFLOWS",
+  "SOCIAL CONTENT, PHOTO & VIDEO",
+  "PAID META & GOOGLE GROWTH ADS",
 ];
 
 /**
@@ -132,9 +134,9 @@ export default function Hero() {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-7 text-[16px] sm:text-[18px] text-[#F5F2EC]/72 leading-[1.65] max-w-lg"
+            className="mt-7 text-[16px] sm:text-[18px] text-[#F5F2EC]/74 leading-[1.65] max-w-lg"
           >
-            We are CybiconZ — a full-stack digital agency combining custom web engineering, zero-fee e-commerce, AI automation, and paid growth campaigns into one cohesive revenue engine.
+            We are CybiconZ — a full-stack digital agency crafting custom websites, e-commerce stores, web apps, brand identities, AI automation, and digital growth campaigns under one roof.
           </motion.p>
 
           <motion.div
@@ -162,14 +164,16 @@ export default function Hero() {
             className="group py-4 md:pr-6 flex items-center justify-between gap-4 hover:bg-white/[0.02] transition-colors"
           >
             <div className="flex items-center gap-3.5 min-w-0">
-              <img
-                src="/johnnies-contents/thumbs/world-cup-2026-usa-vs-turkiye.jpg"
-                alt="Johnnie’s Liquor Store"
-                className="w-11 h-11 rounded-[6px] object-cover border border-white/10 shrink-0 group-hover:scale-105 transition-transform"
-              />
+              <div className="w-11 h-11 rounded-[6px] bg-white p-1 border border-white/10 shrink-0 flex items-center justify-center overflow-hidden">
+                <img
+                  src="/johnnies-logo.jpg"
+                  alt="Johnnie’s Liquor Store"
+                  className="w-full h-full object-contain group-hover:scale-105 transition-transform"
+                />
+              </div>
               <div className="min-w-0">
                 <span className="font-mono text-[9.5px] uppercase tracking-[0.18em] text-[#FF4D3D] block">
-                  Case 01 · Austin, TX
+                  Case 01 · Web + SEO + Growth
                 </span>
                 <span className="font-display font-bold text-sm text-[#F5F2EC] truncate block">
                   Johnnie’s Liquor — 33.5k+ Views
@@ -184,14 +188,16 @@ export default function Hero() {
             className="group py-4 md:px-6 flex items-center justify-between gap-4 hover:bg-white/[0.02] transition-colors"
           >
             <div className="flex items-center gap-3.5 min-w-0">
-              <img
-                src="/little-nepal.png"
-                alt="Little Nepal"
-                className="w-11 h-11 rounded-[6px] object-cover border border-white/10 shrink-0 group-hover:scale-105 transition-transform"
-              />
+              <div className="w-11 h-11 rounded-[6px] bg-white p-1 border border-white/10 shrink-0 flex items-center justify-center overflow-hidden">
+                <img
+                  src="/littlenepal-logo.png"
+                  alt="Little Nepal"
+                  className="w-full h-full object-contain group-hover:scale-105 transition-transform"
+                />
+              </div>
               <div className="min-w-0">
                 <span className="font-mono text-[9.5px] uppercase tracking-[0.18em] text-[#14B8A6] block">
-                  Case 02 · Coventry, UK
+                  Case 02 · E-Commerce + CMS
                 </span>
                 <span className="font-display font-bold text-sm text-[#F5F2EC] truncate block">
                   Little Nepal — 0% SaaS Fees

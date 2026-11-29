@@ -9,7 +9,7 @@ export default function Footer() {
           <div className="sm:col-span-2 lg:col-span-1">
             <Logo light showMantra />
             <p className="text-[#F5F2EC]/60 text-sm mt-4 leading-relaxed max-w-sm">
-              The future is built on what we build. Full-stack web engineering, zero-fee e-commerce, AI automation, and cinema-grade growth systems.
+              The future is built on what we build. Full-stack web engineering, e-commerce, brand systems, custom apps, AI workflows, and digital growth marketing.
             </p>
             <a
               href="mailto:cybiconz@gmail.com"
@@ -68,10 +68,10 @@ export default function Footer() {
             title="Capabilities"
             links={[
               { label: "Web & Technical SEO", to: "/services" },
-              { label: "Zero-Fee E-Commerce", to: "/services" },
-              { label: "AI Automation & Workflows", to: "/services" },
-              { label: "AI Video & Paid Meta Ads", to: "/services" },
-              { label: "Custom Web Apps & CRO", to: "/services" },
+              { label: "E-Commerce Storefronts", to: "/services" },
+              { label: "Brand Identity & UI/UX", to: "/services" },
+              { label: "AI Workflows & Web Apps", to: "/services" },
+              { label: "Social, Content & Paid Ads", to: "/services" },
             ]}
           />
 
@@ -113,19 +113,26 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Oversized Architectural Agency Signature */}
-        <div
-          aria-hidden
-          className="mt-10 pt-4 border-t border-white/[0.06] select-none overflow-hidden flex items-center justify-between gap-6 opacity-[0.14]"
-        >
-          <span className="font-display font-extrabold tracking-[-0.06em] leading-none text-[#F5F2EC] text-[clamp(48px,11vw,148px)]">
+        {/* Oversized Architectural Agency Signature + Crisp Right-Side CybiconZ Logo */}
+        <div className="mt-10 pt-8 border-t border-white/[0.08] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+          <span
+            aria-hidden
+            className="select-none font-display font-extrabold tracking-[-0.06em] leading-none text-[#F5F2EC]/[0.16] text-[clamp(52px,11.5vw,152px)]"
+          >
             CYBICONZ
           </span>
-          <img
-            src="/cybiconz-logo.png"
-            alt=""
-            className="hidden sm:block w-24 h-24 rounded-[16px] object-cover opacity-90"
-          />
+
+          <Link
+            to="/"
+            aria-label="CybiconZ Home"
+            className="group relative shrink-0 w-24 h-24 sm:w-28 sm:h-28 md:w-32 md:h-32 rounded-[20px] overflow-hidden bg-[#090B10] border border-white/20 shadow-[0_18px_50px_rgba(0,0,0,0.65)] hover:border-[#FF4D3D] transition-all duration-300"
+          >
+            <img
+              src="/cybiconz-logo.png"
+              alt="CybiconZ Official Logo"
+              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+          </Link>
         </div>
       </div>
     </footer>

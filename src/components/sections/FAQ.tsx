@@ -17,7 +17,7 @@ const faqs = [
   },
   {
     q: "Can you combine web development with AI automation and marketing?",
-    a: "Yes — like our full-funnel build for Johnnie’s Liquor Store in Austin (33,500+ views, 67+ pieces & full SEO overhaul).",
+    a: "Yes — like our full-funnel build for Johnnie’s Liquor Store in Austin (,500+ views, 67+ pieces & full SEO overhaul).",
   },
   {
     q: "How long does a typical project take?",

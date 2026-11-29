@@ -15,14 +15,16 @@ export default defineConfig(({ mode }) => ({
   plugins: [
     react(),
     mode === "development" && componentTagger(),
-    // Serve .m4a files with the correct MIME type so Chrome can decode them
+    // Serve .m4a audio and .mp4 video files with proper MIME types
     {
-      name: "audio-mime",
+      name: "media-mime",
       configureServer(server) {
         server.middlewares.use((req, res, next) => {
           const url = req.url?.toLowerCase() ?? "";
-          if (url.endsWith(".m4a") || url.endsWith(".mp4")) {
+          if (url.endsWith(".m4a")) {
             res.setHeader("Content-Type", "audio/mp4");
+          } else if (url.endsWith(".mp4")) {
+            res.setHeader("Content-Type", "video/mp4");
           }
           next();
         });
@@ -30,8 +32,10 @@ export default defineConfig(({ mode }) => ({
       configurePreviewServer(server) {
         server.middlewares.use((req, res, next) => {
           const url = req.url?.toLowerCase() ?? "";
-          if (url.endsWith(".m4a") || url.endsWith(".mp4")) {
+          if (url.endsWith(".m4a")) {
             res.setHeader("Content-Type", "audio/mp4");
+          } else if (url.endsWith(".mp4")) {
+            res.setHeader("Content-Type", "video/mp4");
           }
           next();
         });

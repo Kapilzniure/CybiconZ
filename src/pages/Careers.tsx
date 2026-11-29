@@ -1,50 +1,50 @@
 import SiteShell from "@/components/site/SiteShell";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { motion } from "framer-motion";
-import { CheckCircle2 } from "lucide-react";
+import { Check } from "lucide-react";
 import SplitText from "@/components/ui/SplitText";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { usePageMeta } from "@/hooks/usePageMeta";
 
 const culture = [
-  { t: "Direct Impact", d: "Small team, real ownership of every product and campaign you ship.", grad: "linear-gradient(135deg, #4F46E5, #06B6D4)" },
-  { t: "Real Projects", d: "No fake agency concepts. Live clients, measurable results.", grad: "linear-gradient(135deg, #7C3AED, #EC4899)" },
-  { t: "Remote Flexible", d: "Async by default. Meetings only when they earn it.", grad: "linear-gradient(135deg, #059669, #06B6D4)" },
-  { t: "Grow Fast", d: "Generalists welcome. Learn across web, AI, and creative.", grad: "linear-gradient(135deg, #F97316, #EC4899)" },
+  { n: "01", t: "Senior Ownership", d: "Focused specialist teams with direct ownership of every product and campaign shipped." },
+  { n: "02", t: "Global Impact", d: "Live commercial builds for ambitious businesses across North America, Europe & Asia." },
+  { n: "03", t: "Async First", d: "Deep craft time protected. High-trust remote collaboration without meeting theater." },
+  { n: "04", t: "Full-Stack Craft", d: "Work across custom engineering, brand systems, AI workflows, and growth strategy." },
 ];
 
 const positions = [
   {
-    role: "Frontend & AI Engineer",
+    role: "Full-Stack & AI Engineer",
     type: "Full-time",
-    loc: "Remote",
-    desc: "Build fast React + TypeScript sites, interactive UX, and AI-powered automation tools for global clients.",
+    loc: "Remote · Global",
+    desc: "Architect fast React + TypeScript web applications, e-commerce platforms, and automated AI workflows for international clients.",
     reqs: [
-      "Strong React, TypeScript & Tailwind CSS craft",
-      "Eye for modern visual polish and performance",
-      "Experience shipping production web applications",
+      "Strong React, TypeScript & modern frontend architecture",
+      "Eye for high-craft UI, speed & technical SEO",
+      "Proven track record shipping production web applications",
     ],
   },
   {
     role: "Brand & UI/UX Designer",
-    type: "Contract",
-    loc: "Remote",
-    desc: "Craft vibrant interfaces, visual identities, and social content systems alongside our engineering team.",
+    type: "Contract / Full-time",
+    loc: "Remote · Global",
+    desc: "Craft category-defining brand identities, Figma design systems, and interactive digital interfaces alongside our engineering team.",
     reqs: [
-      "Strong Figma & design-system proficiency",
-      "Portfolio of shipped brand and digital product work",
-      "Comfortable collaborating closely with developers",
+      "Strong Figma, typography & design-system mastery",
+      "Portfolio of shipped brand and web product work",
+      "Comfortable collaborating directly with engineers",
     ],
   },
   {
-    role: "AI Video & Growth Strategist",
+    role: "Creative Production & Growth Strategist",
     type: "Full-time",
-    loc: "Remote",
-    desc: "Lead full-funnel social media engines, generative AI video production, and paid local Meta campaigns.",
+    loc: "Remote · Global",
+    desc: "Lead full-funnel social media campaigns, editorial visual production, short-form video, and performance Meta/Google ad strategy.",
     reqs: [
-      "Hands-on Reels, short-form video & creative direction experience",
-      "Data-driven Meta Ads & analytics literacy",
-      "Clear client communication skills",
+      "Hands-on campaign direction, social strategy & video production",
+      "Data-driven Meta/Google Ads & analytics literacy",
+      "Sharp client communication and strategic instincts",
     ],
   },
 ];
@@ -53,48 +53,51 @@ export default function Careers() {
   usePageMeta({
     title: "Careers — Join CybiconZ",
     description:
-      "Small team. Real projects. Direct impact. We’re looking for engineers, designers, and AI growth strategists who ship work that matters.",
+      "Senior ownership, global projects, zero corporate theater. Join CybiconZ across engineering, brand UI/UX, and digital growth.",
   });
 
   return (
     <SiteShell>
       {/* HERO */}
-      <section className="relative aurora-hero pt-32 sm:pt-40 pb-20 overflow-hidden">
-        <div className="absolute inset-0 grid-overlay pointer-events-none opacity-80" />
+      <section className="relative studio-stone pt-32 sm:pt-40 pb-20 overflow-hidden">
+        <div className="absolute inset-0 hairline-grid-light pointer-events-none opacity-80" />
         <div className="container relative z-10">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-indigo-200 font-mono text-[10.5px] uppercase tracking-[0.18em] text-indigo-600 font-semibold shadow-sm mb-5">
-            Join CybiconZ
-          </div>
+          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#FF4D3D] font-medium mb-5">
+            Careers · CybiconZ Agency
+          </p>
           <h1
-            className="font-display font-extrabold text-slate-900 leading-[0.94] max-w-4xl"
-            style={{ fontSize: "clamp(42px, 7vw, 84px)", letterSpacing: "-0.045em" }}
+            className="font-display font-extrabold text-[#111014] leading-[0.91] max-w-4xl"
+            style={{ fontSize: "clamp(42px, 7vw, 86px)", letterSpacing: "-0.045em" }}
           >
             <SplitText as="span" className="block">
-              Build the Future
+              Build what the
             </SplitText>
-            <SplitText as="span" className="block" innerClassName="text-gradient" delay={0.18}>
-              of Digital Systems.
+            <SplitText as="span" className="block" innerClassName="text-[#111014]/45" delay={0.16}>
+              future runs on.
             </SplitText>
           </h1>
-          <p className="text-slate-600 text-[17px] mt-6 max-w-xl leading-[1.75]">
-            We hire carefully and treat people like owners. Lean studio, zero corporate theater, real client outcomes.
+          <p className="text-[#5C5863] text-[17px] mt-6 max-w-xl leading-[1.7]">
+            We hire high-ownership engineers, designers, and growth strategists who care deeply about measurable commercial craft.
           </p>
         </div>
       </section>
 
       {/* CULTURE */}
-      <section className="py-20 bg-white border-t border-slate-200/70">
+      <section className="py-20 sm:py-24 studio-stone-alt border-t border-[#111014]/10">
         <div className="container">
-          <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-indigo-600 font-semibold">
-            Culture
-          </span>
-          <h2
-            className="font-display font-extrabold text-slate-900 mt-3 mb-10"
-            style={{ fontSize: "clamp(30px, 4.5vw, 52px)", letterSpacing: "-0.035em" }}
-          >
-            How we work.
-          </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="pb-10 border-b border-[#111014]/12 mb-12">
+            <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#FF4D3D] font-medium">
+              Culture
+            </p>
+            <h2
+              className="font-display font-extrabold text-[#111014] mt-3 leading-[0.95]"
+              style={{ fontSize: "clamp(30px, 4.5vw, 52px)", letterSpacing: "-0.035em" }}
+            >
+              How our team operates.
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {culture.map((c, i) => (
               <motion.div
                 key={c.t}
@@ -102,16 +105,15 @@ export default function Careers() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-40px" }}
                 transition={{ duration: 0.5, delay: i * 0.07 }}
-                className="relative rounded-[18px] p-6 bg-slate-50/80 border border-slate-200/90 hover:bg-white hover:shadow-md hover:-translate-y-1 transition-all overflow-hidden"
+                className="editorial-card rounded-[14px] p-6"
               >
-                <div
-                  className="absolute top-0 left-0 right-0 h-[3px]"
-                  style={{ background: c.grad }}
-                />
-                <h3 className="font-display font-bold text-lg text-slate-900 mt-1">
+                <span className="font-mono text-xs font-bold text-[#FF4D3D] block mb-4">
+                  {c.n}
+                </span>
+                <h3 className="font-display font-bold text-lg text-[#111014]">
                   {c.t}
                 </h3>
-                <p className="text-[14px] mt-2 leading-relaxed text-slate-600">
+                <p className="text-[14px] mt-2 leading-relaxed text-[#5C5863]">
                   {c.d}
                 </p>
               </motion.div>
@@ -120,75 +122,61 @@ export default function Careers() {
         </div>
       </section>
 
-      {/* OPEN POSITIONS */}
-      <section className="py-20 aurora-soft border-t border-slate-200/70">
-        <div className="container max-w-3xl">
-          <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-indigo-600 font-semibold">
-            Open Roles
-          </span>
-          <h2
-            className="font-display font-extrabold text-slate-900 mt-3 mb-10"
-            style={{ fontSize: "clamp(32px, 4.5vw, 52px)", letterSpacing: "-0.035em" }}
-          >
-            Roles we’re hiring for.
-          </h2>
+      {/* OPEN ROLES */}
+      <section className="py-20 sm:py-24 studio-stone border-t border-[#111014]/10">
+        <div className="container max-w-4xl">
+          <div className="mb-10">
+            <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#FF4D3D] font-medium">
+              Open Roles
+            </p>
+            <h2
+              className="font-display font-extrabold text-[#111014] mt-3 leading-[0.95]"
+              style={{ fontSize: "clamp(30px, 4.5vw, 52px)", letterSpacing: "-0.035em" }}
+            >
+              Current opportunities.
+            </h2>
+          </div>
 
-          <Accordion type="single" collapsible className="space-y-3">
-            {positions.map((p, i) => (
+          <Accordion type="single" collapsible defaultValue={positions[0].role} className="space-y-4">
+            {positions.map((pos) => (
               <AccordionItem
-                key={p.role}
-                value={`p-${i}`}
-                className="bg-white border border-slate-200/90 rounded-[16px] px-6 shadow-sm"
+                key={pos.role}
+                value={pos.role}
+                className="editorial-card rounded-[14px] px-6 border border-[#111014]/12"
               >
-                <AccordionTrigger className="hover:no-underline py-5">
-                  <div className="flex flex-wrap items-center gap-2.5 text-left">
-                    <span className="font-display font-bold text-slate-900 text-lg">
-                      {p.role}
+                <AccordionTrigger className="py-5 hover:no-underline">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between w-full pr-4 text-left gap-2">
+                    <span className="font-display font-bold text-xl text-[#111014]">
+                      {pos.role}
                     </span>
-                    <span className="text-[10.5px] font-mono uppercase tracking-wider px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100 font-semibold">
-                      {p.type}
-                    </span>
-                    <span className="text-[10.5px] font-mono uppercase tracking-wider px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">
-                      {p.loc}
+                    <span className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-[#5C5863]">
+                      {pos.type} · {pos.loc}
                     </span>
                   </div>
                 </AccordionTrigger>
-                <AccordionContent>
-                  <div className="pb-5">
-                    <p className="text-slate-600 leading-relaxed text-[14.5px]">{p.desc}</p>
-                    <h4 className="font-mono text-[10px] uppercase tracking-widest text-slate-500 font-semibold mt-5 mb-2.5">
-                      What we look for
-                    </h4>
-                    <ul className="space-y-2 mb-7">
-                      {p.reqs.map((r) => (
-                        <li key={r} className="text-sm text-slate-700 flex items-start gap-2.5">
-                          <CheckCircle2 className="w-4 h-4 text-indigo-600 shrink-0 mt-0.5" />
-                          <span>{r}</span>
-                        </li>
-                      ))}
-                    </ul>
-                    <MagneticButton href="/contact" variant="primary">
-                      Apply for this role →
-                    </MagneticButton>
-                  </div>
+                <AccordionContent className="pb-6 pt-1">
+                  <p className="text-[15px] text-[#5C5863] leading-[1.7] mb-5">
+                    {pos.desc}
+                  </p>
+                  <ul className="space-y-2.5 mb-7">
+                    {pos.reqs.map((r) => (
+                      <li key={r} className="flex items-start gap-2.5 text-[14px] text-[#111014]">
+                        <Check className="w-4 h-4 text-[#FF4D3D] shrink-0 mt-0.5" />
+                        <span>{r}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <MagneticButton
+                    href={`mailto:cybiconz@gmail.com?subject=${encodeURIComponent(`Application — ${pos.role}`)}`}
+                    external
+                    variant="primary"
+                  >
+                    Apply For This Role →
+                  </MagneticButton>
                 </AccordionContent>
               </AccordionItem>
             ))}
           </Accordion>
-
-          <div className="bg-white border border-slate-200/90 rounded-[20px] p-7 sm:p-8 mt-8 flex flex-col md:flex-row md:items-center md:justify-between gap-5 shadow-sm">
-            <div>
-              <h3 className="font-display font-bold text-slate-900 text-xl">
-                Don’t see your exact role?
-              </h3>
-              <p className="text-slate-600 text-sm mt-1">
-                Tell us what you love building. We’re always glad to meet sharp builders.
-              </p>
-            </div>
-            <MagneticButton href="/contact" variant="primary">
-              Say hello →
-            </MagneticButton>
-          </div>
         </div>
       </section>
     </SiteShell>

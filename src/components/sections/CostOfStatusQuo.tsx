@@ -16,9 +16,9 @@ const FRAGMENTED = [
 
 const CYBICONZ_ENGINE = [
   "Sub-second custom website engineered with JSON-LD technical SEO & conversion funnels",
-  "One unified agency: web, AI workflows, cinema-grade AI reels & Meta ads synced together",
+  "One unified agency: web, brand design, e-commerce, workflows, content & paid ads synced",
   "Zero-fee WhatsApp or direct Stripe checkout so you keep 100% of every sale",
-  "24/7 AI lead capture, VIP club automation & automated 5-star Google review pipelines",
+  "24/7 lead capture, CRM automation, VIP club signups & automated 5-star review loops",
   "Fixed upfront scope, weekly live staging builds & 100% ownership of every asset we ship",
 ];
 

@@ -7,39 +7,42 @@ import { ServiceVisualStage } from "@/components/ui/ServiceVisualStage";
 
 const MODULES = [
   { id: "websites", code: "01", label: "Web & Technical SEO", weeks: 3, deliverables: 12, reachBoost: 8000 },
-  { id: "ecommerce", code: "02", label: "Zero-Fee E-Commerce", weeks: 4, deliverables: 16, reachBoost: 11000 },
-  { id: "ai-automation", code: "03", label: "AI Automation Engine", weeks: 3, deliverables: 10, reachBoost: 9500 },
-  { id: "ai-video-content", code: "04", label: "AI Video & Reels", weeks: 2, deliverables: 30, reachBoost: 24000 },
-  { id: "paid-ads-local-growth", code: "05", label: "Paid Meta & Local GBP", weeks: 2, deliverables: 14, reachBoost: 18000 },
+  { id: "ecommerce", code: "02", label: "E-Commerce Storefront", weeks: 4, deliverables: 16, reachBoost: 11000 },
+  { id: "ai-automation", code: "03", label: "AI & Smart Workflows", weeks: 3, deliverables: 10, reachBoost: 9500 },
+  { id: "brand-content-production", code: "04", label: "Social, Content & Video", weeks: 2, deliverables: 30, reachBoost: 24000 },
+  { id: "paid-ads-local-growth", code: "05", label: "Paid Ads & Local SEO", weeks: 2, deliverables: 14, reachBoost: 18000 },
   { id: "brand-uiux", code: "06", label: "Brand & UI/UX System", weeks: 2, deliverables: 14, reachBoost: 6500 },
-  { id: "custom-web-apps", code: "07", label: "Custom Web App / Portal", weeks: 5, deliverables: 18, reachBoost: 12000 },
+  { id: "custom-web-apps", code: "07", label: "Custom Web App / SaaS", weeks: 5, deliverables: 18, reachBoost: 12000 },
   { id: "conversion-cro", code: "08", label: "CRO & Growth Audit", weeks: 1, deliverables: 8, reachBoost: 7500 },
 ];
 
 const WORKSHOP_ARTIFACTS = [
   {
-    tag: "REEL MASTER · 01",
-    title: "World Cup 2026 AI Film",
-    spec: "6-scene generative film · 9:16",
-    img: "/johnnies-contents/thumbs/world-cup-2026-usa-vs-turkiye.jpg",
+    tag: "ENGINEERING · 01",
+    title: "Custom React & Technical SEO",
+    spec: "Sub-second builds · JSON-LD · Clean code",
+    img: "/visuals/workshop-eng.jpg",
+    to: "/services",
   },
   {
-    tag: "SKYLINE VFX · 02",
-    title: "Austin Moon Landing Spot",
-    spec: "Custom AI cinema spot · 4K",
-    img: "/johnnies-contents/thumbs/moon-landing-delivery-ai.jpg",
+    tag: "SYSTEMS · 02",
+    title: "AI Automation & Cloud APIs",
+    spec: "Workflows · Dashboards · Smart portals",
+    img: "/visuals/ai-automation.jpg",
+    to: "/services",
   },
   {
-    tag: "COMMERCE · 03",
-    title: "Zero-Fee WhatsApp Checkout",
-    spec: "React + mobile CMS · <1.1s load",
-    img: "/little-nepal.png",
+    tag: "ARCHITECTURE · 03",
+    title: "Brand Systems & Motion Craft",
+    spec: "Editorial UI · Interactive 3D · Campaigns",
+    img: "/visuals/web-engineering.jpg",
+    to: "/work",
   },
 ];
 
 export default function InteractiveCraftLab() {
   const [mode, setMode] = useState<"lab" | "workshop">("lab");
-  const [selected, setSelected] = useState<string[]>(["websites", "ai-video-content", "paid-ads-local-growth"]);
+  const [selected, setSelected] = useState<string[]>(["websites", "brand-uiux", "paid-ads-local-growth"]);
   const [intensity, setIntensity] = useState<number>(2);
 
   const toggleModule = (id: string) => {
@@ -238,7 +241,7 @@ export default function InteractiveCraftLab() {
                 </div>
               </div>
 
-              {/* RIGHT: Live Service-Matched Showcase for Active Module */}
+              {/* RIGHT: Realistic Editorial Poster Preview for Active Module */}
               <TiltCard
                 maxTilt={4}
                 glareColor="rgba(255, 122, 56, 0.14)"
@@ -294,7 +297,7 @@ export default function InteractiveCraftLab() {
                     Inside CybiconZ · Behind The Build
                   </span>
                   <h3 className="font-display font-extrabold text-2xl sm:text-3xl text-[#F5F2EC] mt-1">
-                    No layers. Direct access to the team shipping your growth system.
+                    No layers. Direct access to the team shipping your digital system.
                   </h3>
                 </div>
               </TiltCard>
@@ -303,7 +306,7 @@ export default function InteractiveCraftLab() {
                 {WORKSHOP_ARTIFACTS.map((art) => (
                   <Link
                     key={art.title}
-                    to="/work"
+                    to={art.to}
                     className="group console-panel rounded-[14px] p-3.5 flex items-center gap-4 hover:border-[#FF4D3D]/70 transition-all"
                   >
                     <div className="w-24 h-20 rounded-[8px] overflow-hidden shrink-0 border border-white/10 bg-[#0C0B0E]">

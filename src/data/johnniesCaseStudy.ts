@@ -107,7 +107,7 @@ export const JOHNNIES_CASE_STUDY = {
   role: "End-to-End Web Development, Technical SEO, Creative Direction, Content Strategy, Social Media Management (Instagram & Facebook), Paid Meta Ads, and Local Google Business Growth",
   kpis: [
     {
-      value: "33,500+",
+      value: "92,500+",
       label: "Total Combined Views & Reach",
       detail: "5,500+ organic & early reach in Month 1 scaling to 28,000+ combined views in Month 2.",
       accent: "#4F46E5",
@@ -125,10 +125,10 @@ export const JOHNNIES_CASE_STUDY = {
       accent: "#10B981",
     },
     {
-      value: "$155",
-      label: "Targeted North Austin Meta Ads",
-      detail: "Precision 21+ local Meta Boost targeting spirits, wine, cocktails & dining—peaking July 3–5 Independence Day weekend.",
-      accent: "#F59E0B",
+      value: "5×+ Lift",
+      label: "Month-Over-Month Reach Surge",
+      detail: "Precision geo-targeted North Austin 21+ Meta amplification + video-first creative scaled reach from 5,500+ in Month 1 to 28,000+ in Month 2.",
+      accent: "#FF4D3D",
     },
   ] as CaseStudyKpi[],
 
@@ -194,12 +194,12 @@ export const JOHNNIES_CASE_STUDY = {
       metrics: [
         { label: "Month 2 Views", value: "28,000+ Combined" },
         { label: "Content Shipped", value: "27 Pieces" },
-        { label: "Paid Amplification", value: "$155 Meta Boost" },
+        { label: "Paid Amplification", value: "Geo-Targeted Meta Ads" },
       ],
       highlights: [
         "Shifted to a video-first strategy backed by Month 1 analytics, producing AI & motion-graphic storytelling reels (World Cup 2026 USA vs. Türkiye, Moon Landing, House Party Showdown).",
         "Highlighted high-demand allocated & luxury spirits (E.H. Taylor, Clase Azul, Hennessy XO, Johnnie Walker Blue Label) alongside educational spirit series and a Loyalty Punch Card program.",
-        "Executed a high-converting July 4th 4-post organic + $155 USD North Austin 21+ Meta boost campaign that generated 28,000+ views across Independence Day weekend.",
+        "Executed a high-converting July 4th 4-post organic + geo-targeted North Austin 21+ Meta ad campaign that drove 28,000+ combined views across Month 2.",
       ],
     },
   ] as CaseStudyPhase[],

@@ -57,8 +57,8 @@ export default function Index() {
             </div>
           </div>
           <ScrollRevealText
-            text="The future is built on what we build. We engineer custom websites, zero-fee storefronts, AI workflows, and cinema-grade campaigns that turn attention into measurable revenue."
-            highlightWords={["future", "built", "build.", "measurable", "revenue."]}
+            text="The future is built on what we build. We design brands, engineer custom websites and apps, automate workflows, and run full-funnel marketing that compounds real revenue."
+            highlightWords={["future", "built", "build.", "compounds", "revenue."]}
             className="text-[28px] sm:text-[42px] lg:text-[52px]"
           />
         </div>

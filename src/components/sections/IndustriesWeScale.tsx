@@ -7,82 +7,77 @@ const PLAYBOOKS = [
   {
     id: "local",
     label: "Local Retail & Hospitality",
-    eyebrow: "PLAYBOOK 01 · BRICK-AND-MORTAR DOMINANCE",
-    headline: "Turn neighborhood searches & scrolling into daily foot traffic.",
+    eyebrow: "PLAYBOOK 01 · NEIGHBORHOOD DOMINANCE",
+    headline: "Turn local Google searches and social discovery into daily foot traffic.",
     summary:
-      "We pair a fast local-SEO website with Google Business Profile optimization, AI commercial Reels, and geo-fenced Meta ads timed around peak weekends and holidays.",
-    proof: "Proven on Johnnie’s Liquor Store (Austin, TX): 33,500+ views & 67+ creative pieces in 60 days.",
+      "We pair a fast local-SEO website with Google Business Profile optimization, cohesive social campaigns, and geo-targeted Meta & Google ads timed to peak weekends.",
+    proof: "Proven on Johnnie’s Liquor Store (Austin, TX): 92,500+ views & 67+ creative pieces in 60 days.",
     timeline: "2–4 Weeks Launch + Monthly Growth",
     stack: [
-      "Custom local-SEO website with FAQ & LocalBusiness JSON-LD",
-      "Weekly cinema-grade AI Reels, product spotlights & seasonal posters",
-      "Geo-targeted Meta ads focused within your exact local radius",
+      "Custom local-SEO website with FAQ & LocalBusiness JSON-LD schema",
+      "Monthly social content: brand posters, spotlights, carousels & short-form video",
+      "Geo-targeted Meta & Google ads focused within your local buyer radius",
       "In-store QR review cards & VIP Club automated email signup",
     ],
-    visual: "/johnnies-website.png",
+    visual: "/visuals/industry-local.jpg",
     ctaQuery: "Local Retail & Hospitality Growth System",
   },
   {
     id: "ecom",
     label: "E-Commerce & Specialty Stores",
     eyebrow: "PLAYBOOK 02 · HIGH-MARGIN COMMERCE",
-    headline: "Sell online smoothly without losing margin to monthly SaaS cuts.",
+    headline: "Sell online effortlessly without losing margin to recurring SaaS fees.",
     summary:
-      "We engineer custom mobile-first storefronts with instant filtering, zero-fee WhatsApp or Stripe checkouts, and phone-friendly dashboards your staff can update in seconds.",
+      "We engineer custom mobile-first storefronts with instant catalog filtering, zero-fee WhatsApp or Stripe checkouts, and phone-friendly dashboards your staff can update in seconds.",
     proof: "Proven on Little Nepal (Coventry, UK): 0% platform fees & 10-second mobile inventory control.",
     timeline: "3–6 Weeks Full Launch",
     stack: [
-      "Bespoke storefront engineered for sub-second mobile browsing",
+      "Bespoke online storefront built for sub-second mobile browsing",
       "Zero-fee WhatsApp checkout or direct Stripe payment routing",
-      "Mobile Admin CMS for instant price, stock & category updates",
-      "Automated order summaries, trust badges & repeat-buyer flows",
+      "Mobile Admin CMS for instant price, stock & category edits",
+      "Conversion trust cues, automated order summaries & retention loops",
     ],
-    visual: "/little-nepal.png",
-    ctaQuery: "E-Commerce & Zero-Fee Storefront",
+    visual: "/visuals/industry-ecom.jpg",
+    ctaQuery: "E-Commerce & Online Storefront",
   },
   {
     id: "b2b",
     label: "Service & B2B Companies",
     eyebrow: "PLAYBOOK 03 · AUTHORITY & LEAD ENGINE",
-    headline: "Look like the #1 authority in your category — and qualify leads 24/7.",
+    headline: "Look like the clear leader in your category — and qualify leads 24/7.",
     summary:
-      "We replace outdated brochure sites with sharp conversion architecture, interactive calculators, AI concierge routing, and technical SEO that captures high-intent buyers.",
-    proof: "Built to convert high-ticket inquiries with automated booking & CRM sync.",
+      "We replace outdated brochure sites with refined brand identity, conversion architecture, interactive calculators, AI concierge routing, and technical SEO that attracts high-intent buyers.",
+    proof: "Engineered to convert high-ticket inquiries with automated CRM & booking flows.",
     timeline: "3–5 Weeks End-to-End",
     stack: [
-      "Authority-grade brand positioning & interactive case study architecture",
-      "Interactive ROI / scope calculators that pre-qualify serious buyers",
-      "AI assistant & automated CRM email/SMS instant lead response",
-      "Technical SEO structure targeting high-intent service keywords",
+      "Authority-grade brand positioning, UI/UX design & case study architecture",
+      "Interactive ROI & project scope estimators that pre-qualify leads",
+      "Automated CRM sync, instant inquiry responses & follow-up workflows",
+      "Technical SEO structure targeting high-intent commercial keywords",
     ],
-    visual: "/visuals/web-engineering.jpg",
-    ctaQuery: "Service & B2B Authority Website + AI Lead Engine",
+    visual: "/visuals/industry-b2b.jpg",
+    ctaQuery: "Service & B2B Authority Website + Lead Engine",
   },
   {
     id: "startup",
     label: "Startups & Digital Products",
     eyebrow: "PLAYBOOK 04 · PRODUCT & LAUNCH VELOCITY",
-    headline: "Ship your web app, brand identity, and launch campaign under one roof.",
+    headline: "Ship your web app, brand system, and launch campaign under one roof.",
     summary:
-      "Our engineering and design teams build production React/TypeScript web apps, dashboards, and launch-day visual campaigns so you move faster than funded competitors.",
-    proof: "Full-stack React, TypeScript, 3D WebGL & automated cloud delivery — 100% IP ownership.",
+      "Our engineering and design teams build production React/TypeScript web applications, dashboards, brand identities, and launch campaigns so you outpace slower competitors.",
+    proof: "Full-stack React, TypeScript, cloud APIs & bespoke design systems — 100% IP ownership.",
     timeline: "4–8 Weeks MVP to Launch",
     stack: [
       "Full-stack custom web apps, client portals & analytics dashboards",
-      "Interactive Figma design systems & motion-first product UI",
-      "Product launch video reels, 3D visuals & conversion landing pages",
+      "Complete brand identity, Figma design system & motion UI",
+      "High-converting launch landing pages & multi-channel creative kits",
       "Clean, documented codebase with zero vendor lock-in",
     ],
-    visual: "/visuals/ai-automation.jpg",
+    visual: "/visuals/industry-startup.jpg",
     ctaQuery: "Startup Web App, Brand & Launch System",
   },
 ];
 
-/**
- * Psychological Self-Identification Section ("Is CybiconZ for my business?"):
- * Lets visitors immediately pick their business model and see the exact blueprint
- * CybiconZ deploys to grow their revenue.
- */
 export default function IndustriesWeScale() {
   const [activeId, setActiveId] = useState(PLAYBOOKS[0].id);
   const current = PLAYBOOKS.find((p) => p.id === activeId) ?? PLAYBOOKS[0];
@@ -202,20 +197,20 @@ export default function IndustriesWeScale() {
               </div>
             </div>
 
-            <div className="relative min-h-[280px] bg-[#0C0B0E] border-t lg:border-t-0 lg:border-l border-[#111014]/10 overflow-hidden">
+            <div className="relative min-h-[300px] bg-[#0C0B0E] border-t lg:border-t-0 lg:border-l border-[#111014]/10 overflow-hidden">
               <img
                 src={current.visual}
                 alt={current.label}
                 loading="lazy"
-                className="w-full h-full object-cover object-top"
+                className="w-full h-full object-cover"
               />
               <div
                 className="absolute inset-0 pointer-events-none"
                 style={{
-                  background: "linear-gradient(to top, rgba(12,11,14,0.8) 0%, transparent 50%)",
+                  background: "linear-gradient(to top, rgba(12,11,14,0.82) 0%, transparent 52%)",
                 }}
               />
-              <div className="absolute bottom-5 left-5 right-5 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.18em] text-[#F5F2EC]/80">
+              <div className="absolute bottom-5 left-5 right-5 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.18em] text-[#F5F2EC]/85">
                 <span>CybiconZ Turnkey Blueprint</span>
                 <span className="text-[#14B8A6]">100% Custom</span>
               </div>

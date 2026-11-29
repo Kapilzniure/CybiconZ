@@ -15,9 +15,9 @@ export default function PostCard({ post }: { post: Post; featured?: boolean }) {
   return (
     <Link
       to={`/blog/${post.slug}`}
-      className="group h-full flex flex-col rounded-[20px] overflow-hidden bg-white border border-slate-200/90 shadow-[0_8px_28px_rgba(15,23,42,0.05)] hover:border-indigo-300 hover:shadow-[0_20px_48px_rgba(79,70,229,0.12)] hover:-translate-y-1 transition-all duration-300"
+      className="group h-full flex flex-col rounded-[16px] overflow-hidden editorial-card hover:border-[#FF4D3D]/60 hover:-translate-y-1 transition-all duration-300"
     >
-      <div className="aspect-[16/9] overflow-hidden relative bg-slate-100">
+      <div className="aspect-[16/9] overflow-hidden relative bg-[#0C0B0E]">
         <img
           src={post.image}
           alt={post.title}
@@ -25,28 +25,31 @@ export default function PostCard({ post }: { post: Post; featured?: boolean }) {
           decoding="async"
           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
         />
-        <span
-          className="absolute top-4 left-4 text-white text-[10px] font-mono font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-sm"
-          style={{ background: "linear-gradient(135deg, #4F46E5, #06B6D4)" }}
-        >
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background: "linear-gradient(to top, rgba(12,11,14,0.65) 0%, transparent 55%)",
+          }}
+        />
+        <span className="absolute top-4 left-4 text-[#F5F2EC] bg-[#0C0B0E]/80 backdrop-blur-md border border-white/15 text-[10px] font-mono font-semibold px-3 py-1 rounded-[6px] uppercase tracking-[0.16em]">
           {post.category}
         </span>
       </div>
 
-      <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+      <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between bg-[#FBF9F5]">
         <div>
-          <div className="font-mono text-[11px] text-slate-500 mb-2.5">
+          <div className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-[#5C5863] mb-2.5">
             {formatDate(post.date)} · {post.readTime}
           </div>
-          <h3 className="font-display font-bold text-slate-900 text-[21px] leading-snug group-hover:text-indigo-700 transition-colors">
+          <h3 className="font-display font-extrabold text-[#111014] text-[22px] leading-snug group-hover:text-[#FF4D3D] transition-colors">
             {post.title}
           </h3>
-          <p className="text-[14px] text-slate-600 leading-relaxed mt-3 line-clamp-3">
+          <p className="text-[14.5px] text-[#5C5863] leading-relaxed mt-3 line-clamp-3">
             {post.excerpt}
           </p>
         </div>
 
-        <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-indigo-600 font-mono text-[11px] font-bold uppercase tracking-wider">
+        <div className="mt-6 pt-4 border-t border-[#111014]/10 flex items-center justify-between text-[#111014] group-hover:text-[#FF4D3D] font-mono text-[11px] font-semibold uppercase tracking-[0.16em] transition-colors">
           <span>Read article</span>
           <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
         </div>

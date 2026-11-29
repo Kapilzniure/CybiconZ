@@ -201,7 +201,7 @@ export default function Services() {
                     {current.delivers.map((item) => (
                       <div
                         key={item}
-                        className="text-[12px] text-[#5C5863] leading-snug py-2 px-3 rounded-[8px] bg-[#F5F2EC] line-clamp-1"
+                        className="text-[12px] text-[#5C5863] leading-[1.45] py-2 px-3 rounded-[8px] bg-[#F5F2EC]"
                       >
                         — {item}
                       </div>

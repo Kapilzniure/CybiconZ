@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import GlowingSphere from "@/components/sections/GlowingSphere";
-import SplineWhyUs from "@/components/sections/SplineWhyUs";
 
 const PRINCIPLES = [
   {
@@ -41,23 +40,19 @@ export default function WhyUs() {
     >
       <div className="container relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-[0.95fr_1.05fr] gap-12 lg:gap-16 items-center">
-          {/* LEFT: Seamless Obsidian 3D Stage (SplineWhyUs + Subtle Golden-Hour GlowingSphere) */}
-          <div className="relative rounded-[16px] overflow-hidden studio-obsidian border border-[#111014]/12 min-h-[420px] sm:min-h-[500px] flex flex-col justify-between shadow-[0_24px_60px_rgba(17,16,20,0.14)]">
-            <div className="absolute inset-0 opacity-65 pointer-events-none">
+          {/* LEFT: Clean Interactive WebGL Shader Core (Zero Spline Console Errors!) */}
+          <div className="relative rounded-[16px] overflow-hidden studio-obsidian border border-[#111014]/12 min-h-[380px] sm:min-h-[480px] flex flex-col justify-between shadow-[0_24px_60px_rgba(17,16,20,0.14)]">
+            <div className="relative z-10 flex-1 min-h-[320px] sm:min-h-[400px]">
               <GlowingSphere accentColor={activeAccent} />
             </div>
 
-            <div className="relative z-10 flex-1 min-h-[340px]">
-              <SplineWhyUs />
-            </div>
-
             <div className="relative z-20 px-5 py-4 bg-black/45 backdrop-blur-md border-t border-white/10 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em]">
-              <span className="text-[#F5F2EC]/65">Hover principles to tune core</span>
-              <span className="text-[#FF4D3D]">3D Unit · 03</span>
+              <span className="text-[#F5F2EC]/65">Hover principles to tune 3D core</span>
+              <span className="text-[#FF4D3D]">WebGL · Live</span>
             </div>
           </div>
 
-          {/* RIGHT: Swiss Editorial Ledger (Zero Generic Icon Cards) */}
+          {/* RIGHT: Swiss Editorial Ledger */}
           <div>
             <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#FF4D3D] font-medium mb-4">
               03 / Studio Standard

@@ -2,62 +2,62 @@ export const posts = [
   {
     slug: 'what-to-ask-before-hiring-an-agency',
     title: 'What to Ask Before Hiring a Digital Agency',
-    excerpt: 'Most businesses get burned by agencies because they asked the wrong questions upfront. Here are the five questions that separate serious agencies from time-wasters.',
-    category: 'Advice',
+    excerpt:
+      'Most businesses get burned by agencies because they asked the wrong questions upfront. Here are the five questions that separate senior execution partners from bloated retainers.',
+    category: 'Advisory',
     date: '2026-11-15',
     readTime: '4 min read',
-    image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&q=75',
-    content: `Before you sign a contract, make sure the agency understands how your business makes money. Ask for concrete examples of work they have delivered for customers in your industry or with similar goals.
+    image: '/visuals/industry-b2b.jpg',
+    content: `Before you sign a contract, make sure the agency understands how your business actually generates revenue. Ask for live, shipped examples of systems they have engineered and grown for businesses with similar commercial goals.
 
-A good agency should explain how they measure success — not just how many pages they can build. Ask how they track lead generation, conversion rates, or direct revenue, because those are the numbers that matter to your business.
+A high-caliber agency explains how they measure commercial lift — not just how many pages they can design. Ask how they connect technical SEO, conversion UX, automation, and paid acquisition into one measurable pipeline.
 
-Finally, clarify the scope and communication process. A serious partner will be clear about what is included, how changes are managed, and how often you will hear from them. If you leave the call with more uncertainty than confidence, keep looking.
-    `,
+Finally, verify ownership and senior involvement. A serious partner gives you fixed upfront scope, direct access to the engineers and strategists building your product, and 100% ownership of every repository, domain, and creative master on launch day.`,
   },
   {
     slug: 'why-your-website-is-not-converting',
     title: "Why Your Website Isn't Converting (And How to Fix It)",
-    excerpt: "Traffic without conversion is just vanity. We break down the five most common reasons business websites fail to turn visitors into clients — and what to do about each one.",
-    category: 'Strategy',
+    excerpt:
+      'Traffic without conversion is wasted budget. We break down the core architectural and psychological reasons business websites fail to turn visitors into qualified buyers.',
+    category: 'Conversion Strategy',
     date: '2026-10-28',
     readTime: '6 min read',
-    image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=75',
-    content: `If your website is getting visitors but not customers, the first place to start is your homepage. It should answer three questions immediately: what you do, who you serve, and what action the visitor should take next.
+    image: '/visuals/poster-strategy.jpg',
+    content: `If your website gets visitors without generating calls, bookings, or orders, start above the fold. Within three seconds, every visitor should understand what you deliver, who you serve, why you are trusted, and the exact next step to take.
 
-Second, review the path to conversion. Too many clicks, unclear pricing, or a crowded checkout flow kills momentum. Remove unnecessary steps and keep the next move obvious. For service businesses, a clear contact or booking path is more important than a flashy homepage.
+Second, eliminate friction across mobile journeys. Slow template bundles, vague calls to action, and cluttered checkout flows kill intent. Replace bloated themes with fast custom engineering and frictionless booking or inquiry paths.
 
-Third, make trust visible. Add short client outcomes, how you work, and why your process is reliable. When a visitor is unsure, the website should reduce friction with clear outcomes and honest expectations — not more noise.
-    `,
+Third, pair proof with clarity. Pair verified client outcomes, real deliverables, and a transparent execution roadmap so decision-makers feel immediate confidence taking the next step.`,
   },
   {
     slug: 'ecommerce-mistakes-that-cost-you-sales',
-    title: '7 E-Commerce Mistakes That Cost You Sales Every Day',
-    excerpt: "After building global e-commerce systems, we've seen the same mistakes repeated. From checkout friction to currency display — here's what kills conversions.",
+    title: '7 E-Commerce Mistakes Quietly Draining Your Margin',
+    excerpt:
+      'From recurring SaaS commissions to mobile checkout friction — here is how modern storefronts protect profit margins and convert mobile shoppers faster.',
     category: 'E-Commerce',
     date: '2026-10-10',
     readTime: '5 min read',
-    image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800&q=75',
-    content: `Mistake #1: forcing customers to register before purchase. Every extra step adds drop-off. Offer a guest checkout path first and ask for account creation after the sale, not before.
+    image: '/visuals/industry-ecom.jpg',
+    content: `Mistake #1: forcing shoppers to create an account before buying. Every extra form field compounds drop-off. Streamline mobile ordering with direct checkout or instant WhatsApp order routing so local and global buyers check out in seconds.
 
-Mistake #2: hiding shipping and fees until the last page. Unexpected costs are the fastest way to lose a cart. Be transparent early with shipping estimates, delivery windows, and any duties or taxes.
+Mistake #2: leaking margin to bloated recurring platform plugins and transaction markups. Custom storefronts engineered around your catalog let your team update prices and stock from any phone while keeping 100% of every sale.
 
-Mistake #3: using one checkout experience for every audience. International shoppers need currency clarity and regional payment options. If your customer base is global, localize the experience rather than forcing everyone through the same form.
-    `,
+Mistake #3: treating mobile speed as an afterthought. Most product discovery happens on cellular connections — sub-second image optimization, instant category filters, and clear trust cues turn casual browsers into repeat buyers.`,
   },
   {
-    slug: 'cybiconz-building-in-public',
-    title: 'Building in Public: How CybiconZ Is Growing',
-    excerpt: "We're a small team building something serious. This is an honest update on where we are, what we've built, and where we're going — no inflated stats, no startup fluff.",
-    category: 'Company',
+    slug: 'inside-the-cybiconz-standard',
+    title: 'Inside the CybiconZ Standard: Why Senior Pods Outship Bloated Agencies',
+    excerpt:
+      'Traditional agencies sell you senior partners in the pitch and hand your account to junior coordinators. Here is how our Tokyo-based engineering and growth team operates differently.',
+    category: 'Agency',
     date: '2026-09-22',
-    readTime: '3 min read',
-    image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&q=75',
-    content: `CybiconZ is small by design. That means every project gets direct attention from the founder and every decision is made with the client in mind. We are intentionally avoiding the agency model that layers in project managers and handoffs.
+    readTime: '4 min read',
+    image: '/visuals/industry-startup.jpg',
+    content: `CybiconZ was engineered to eliminate the agency bloat that slows ambitious businesses down. Instead of layers of account managers and disconnected subcontractors, our engineers, brand designers, automation specialists, and growth strategists operate as one synchronized unit.
 
-Right now we are focused on delivering real work, not building a marketing machine. That means fewer launches, but better outcomes for the businesses we partner with. We are prioritizing commerce systems, websites that convert, and digital operations that actually simplify work.
+That unified architecture is why our partners move faster across North America, Europe, and Asia — launching technical-SEO websites, zero-fee e-commerce storefronts, custom web apps, brand systems, and full-funnel growth campaigns that reinforce each other from day one.
 
-Going forward, we are building a clearer client experience. That means transparent pricing conversations, documented handoffs, and a stronger focus on post-launch support. We want clients to feel confident the work will keep working after it goes live.
-    `,
+Every engagement is built on three standards: upfront fixed scope, weekly live staging builds you can test directly, and 100% ownership of your codebase, domains, and creative assets upon launch.`,
   },
 ];
 

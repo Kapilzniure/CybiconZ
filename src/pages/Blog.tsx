@@ -8,49 +8,43 @@ import { usePageMeta } from "@/hooks/usePageMeta";
 
 export default function Blog() {
   usePageMeta({
-    title: "Blog — Practical Insights on Web, E-Commerce & Digital Growth",
+    title: "Journal — Practical Insights on Web, E-Commerce, AI & Growth | CybiconZ",
     description:
-      "Honest, practical guides from CybiconZ on websites that convert, e-commerce strategy, and growing a modern business online.",
+      "Field notes from CybiconZ on high-converting web architecture, e-commerce margins, conversion strategy, and full-funnel digital growth.",
   });
 
   return (
     <SiteShell>
       {/* HERO */}
-      <section className="relative aurora-hero pt-32 sm:pt-40 pb-16 overflow-hidden">
-        <div className="absolute inset-0 grid-overlay pointer-events-none opacity-80" />
+      <section className="relative studio-stone pt-32 sm:pt-40 pb-16 overflow-hidden">
+        <div className="absolute inset-0 hairline-grid-light pointer-events-none opacity-80" />
         <div className="container relative z-10">
-          <div className="flex items-center gap-3 mb-5">
-            <span
-              className="w-6 h-[2.5px] rounded-full"
-              style={{ background: "linear-gradient(90deg, #4F46E5, #EC4899)" }}
-            />
-            <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-indigo-600 font-semibold">
-              Blog &amp; Insights
-            </span>
-          </div>
+          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#FF4D3D] font-medium mb-5">
+            Journal &amp; Field Notes
+          </p>
 
           <h1
-            className="font-display font-extrabold text-slate-900 leading-[0.94] max-w-4xl"
-            style={{ fontSize: "clamp(40px, 6.5vw, 76px)", letterSpacing: "-0.045em" }}
+            className="font-display font-extrabold text-[#111014] leading-[0.91] max-w-4xl"
+            style={{ fontSize: "clamp(40px, 6.6vw, 82px)", letterSpacing: "-0.045em" }}
           >
             <SplitText as="span" className="block">
               Insights from
             </SplitText>
-            <SplitText as="span" className="block" innerClassName="text-gradient" delay={0.18}>
-              the studio.
+            <SplitText as="span" className="block" innerClassName="text-[#111014]/45" delay={0.16}>
+              the CybiconZ team.
             </SplitText>
           </h1>
 
-          <p className="text-slate-600 text-[17px] mt-6 max-w-xl leading-[1.75]">
-            Straightforward thinking on digital products, conversion strategy, e-commerce, and growing a business online.
+          <p className="text-[#5C5863] text-[17px] mt-6 max-w-xl leading-[1.7]">
+            Practical strategy on web engineering, e-commerce margins, conversion systems, and full-funnel digital growth.
           </p>
         </div>
       </section>
 
       {/* POSTS GRID */}
-      <section className="py-16 sm:py-24 bg-[#F8FAFC] border-t border-slate-200/70">
+      <section className="py-16 sm:py-24 studio-stone-alt border-t border-[#111014]/10">
         <div className="container">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {posts.map((post, i) => (
               <motion.div
                 key={post.slug}

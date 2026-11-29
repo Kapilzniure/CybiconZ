@@ -165,8 +165,18 @@ export default function WorkPage() {
                             <MapPin className="w-3.5 h-3.5" />
                             {p.location} · {p.timeline}
                           </span>
-                          <span className="inline-flex items-center gap-1.5 text-[#111014]/65">
-                            <span className="w-1.5 h-1.5 rounded-full bg-[#14B8A6]" />
+                          <span
+                            className={`inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-[5px] ${
+                              p.isConcept
+                                ? "bg-[#111014] text-[#F5F2EC] font-semibold"
+                                : "text-[#111014]/65"
+                            }`}
+                          >
+                            <span
+                              className={`w-1.5 h-1.5 rounded-full ${
+                                p.isConcept ? "bg-[#FF4D3D]" : "bg-[#14B8A6]"
+                              }`}
+                            />
                             {p.status}
                           </span>
                         </div>

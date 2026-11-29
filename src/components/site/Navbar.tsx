@@ -13,12 +13,12 @@ interface NavItem {
 }
 
 const links: NavItem[] = [
-  { to: "/services", label: "Services", tag: "01 · 8 Disciplines", preview: "/johnnies-website.png" },
-  { to: "/solutions", label: "Solutions", tag: "02 · Playbooks & Audits", preview: "/little-nepal.png" },
-  { to: "/work", label: "Work", tag: "03 · Case Studies", preview: "/johnnies-contents/thumbs/world-cup-2026-usa-vs-turkiye.jpg" },
-  { to: "/about", label: "About", tag: "04 · CybiconZ Team", preview: "/visuals/studio-workshop.jpg" },
+  { to: "/services", label: "Services", tag: "01 · 8 Disciplines", preview: "/visuals/workshop-eng.jpg" },
+  { to: "/solutions", label: "Solutions", tag: "02 · Playbooks & Audits", preview: "/visuals/industry-b2b.jpg" },
+  { to: "/work", label: "Work", tag: "03 · Case Studies", preview: "/visuals/industry-local.jpg" },
+  { to: "/about", label: "About", tag: "04 · CybiconZ Team", preview: "/visuals/industry-startup.jpg" },
   { to: "/blog", label: "Journal", tag: "05 · Field Notes", preview: "/visuals/brand-uiux.jpg" },
-  { to: "/contact", label: "Contact", tag: "06 · Free Audit", preview: "/visuals/ai-video-growth.jpg" },
+  { to: "/contact", label: "Contact", tag: "06 · Free Audit", preview: "/visuals/contact-desk.jpg" },
 ];
 
 /**

@@ -61,10 +61,10 @@ export function UnifiedEngineIllustration() {
       <text x="180" y="51" textAnchor="middle" fill="#F5F2EC" fontSize="10" fontWeight="700" fontFamily="Bricolage Grotesque, sans-serif">CYBICONZ</text>
       <text x="180" y="67" textAnchor="middle" fill="#FF4D3D" fontSize="8" fontFamily="DM Mono, monospace">AI + REVENUE</text>
 
-      {/* Right Node: Reels + Ads */}
+      {/* Right Node: Content + Ads */}
       <rect x="276" y="34" width="66" height="42" rx="7" fill="#1D1B24" stroke="rgba(255,255,255,0.18)" />
       <circle cx="286" cy="44" r="2.5" fill="#FF4D3D" />
-      <text x="309" y="59" textAnchor="middle" fill="#F5F2EC" fontSize="8.5" fontFamily="DM Mono, monospace">REELS+ADS</text>
+      <text x="309" y="59" textAnchor="middle" fill="#F5F2EC" fontSize="8.5" fontFamily="DM Mono, monospace">BRAND+ADS</text>
 
       {/* Compounding arc loop */}
       <path d="M309 30 C260 6, 100 6, 51 30" stroke="#14B8A6" strokeOpacity="0.55" strokeWidth="1.25" strokeDasharray="3 3" />

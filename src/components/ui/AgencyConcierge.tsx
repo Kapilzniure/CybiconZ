@@ -14,26 +14,26 @@ const QUICK_PROMPTS = [
   {
     label: "Website + Technical SEO",
     reply:
-      "Custom React websites with full Technical SEO, JSON-LD schema & conversion architecture delivered in 2–4 weeks.",
+      "We build custom React websites with full Technical SEO, JSON-LD schema & conversion architecture delivered in 2–4 weeks.",
     action: { label: "Scope Website →", to: "/contact?service=Website%20%26%20Technical%20SEO" },
   },
   {
-    label: "Johnnie’s Case Study",
+    label: "Brand, Apps & E-Commerce",
     reply:
-      "33,500+ views, 67+ unique pieces, AI commercials & targeted Meta ads in 2 months for Johnnie’s Liquor Store (Austin, TX).",
-    action: { label: "Open 50-Asset Archive →", to: "/work/johnnies-liquor" },
+      "We design cohesive brand systems, custom React/TypeScript web apps, and zero-fee online storefronts with mobile inventory control.",
+    action: { label: "Explore 8 Services →", to: "/services" },
   },
   {
-    label: "Zero-Fee E-Commerce",
+    label: "Social, Content & Paid Ads",
     reply:
-      "For Little Nepal (UK), we built a fast custom storefront with zero-fee WhatsApp checkout & a phone-friendly CMS.",
-    action: { label: "Inspect Little Nepal →", to: "/work/little-nepal" },
+      "For Johnnie’s Liquor Store in Austin, our website, SEO, posters, Reels & local Meta ads delivered 33,500+ views and 67+ pieces in 60 days.",
+    action: { label: "Inspect Case Study →", to: "/work/johnnies-liquor" },
   },
   {
-    label: "AI Automation",
+    label: "AI Automation Workflows",
     reply:
-      "Custom internal web apps, VIP lead capture, review loops & seasonal content engines with 100% code ownership.",
-    action: { label: "Plan Workflow →", to: "/contact?service=AI%20Automation%20%26%20Workflows" },
+      "Custom lead capture, CRM sync, VIP follow-ups & automated 5-star review loops with 100% code ownership.",
+    action: { label: "Plan Workflow →", to: "/contact?service=AI%20Automation%20%26%20Business%20Workflows" },
   },
 ];
 

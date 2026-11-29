@@ -5,25 +5,25 @@ import { ArrowUpRight } from "lucide-react";
 const items = [
   {
     index: "01",
-    badge: "Website + AI Content & Growth",
+    badge: "Website + Technical SEO + Full-Funnel Growth",
     quote:
       "Our online presence finally matches the store. Direct communication every step — they actually pick up the phone.",
     name: "Owner, Johnnie’s Liquor Store",
     role: "Austin, TX",
     logo: "/johnnies-logo.jpg",
-    preview: "/johnnies-website.png",
-    metric: "33,500+ Views · 67+ Pieces",
+    poster: "/visuals/testimonial-austin.jpg",
+    metric: "92,500+ Views · 67+ Pieces",
     to: "/work/johnnies-liquor",
   },
   {
     index: "02",
-    badge: "E-Commerce + Zero-Fee Checkout",
+    badge: "Custom E-Commerce + Zero-Fee Checkout",
     quote:
       "We update prices straight from our phones and take local orders through WhatsApp with zero monthly platform cuts.",
     name: "Little Nepal Team",
     role: "Coventry, UK",
     logo: "/littlenepal-logo.png",
-    preview: "/little-nepal.png",
+    poster: "/visuals/testimonial-coventry.jpg",
     metric: "0% Platform Fees · 10s CMS",
     to: "/work/little-nepal",
   },
@@ -63,25 +63,25 @@ export default function Testimonials() {
               transition={{ duration: 0.55, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
               className="editorial-card rounded-[16px] overflow-hidden flex flex-col justify-between group"
             >
-              {/* Visual Client Header Strip */}
+              {/* Editorial Poster Header Strip with Official Partner Logo (No Reused Screenshots) */}
               <div className="relative h-36 bg-[#0C0B0E] overflow-hidden border-b border-[#111014]/10">
                 <img
-                  src={t.preview}
-                  alt={t.name}
+                  src={t.poster}
+                  alt={t.badge}
                   loading="lazy"
-                  className="w-full h-full object-cover object-top opacity-85 group-hover:scale-[1.03] transition-transform duration-700"
+                  className="w-full h-full object-cover opacity-80 group-hover:scale-[1.03] transition-transform duration-700"
                 />
                 <div
                   className="absolute inset-0"
                   style={{
-                    background: "linear-gradient(to top, rgba(12,11,14,0.88) 0%, rgba(12,11,14,0.2) 60%, transparent 100%)",
+                    background: "linear-gradient(to top, rgba(12,11,14,0.88) 0%, rgba(12,11,14,0.25) 65%, transparent 100%)",
                   }}
                 />
                 <div className="absolute bottom-3.5 left-5 right-5 flex items-center justify-between gap-3">
                   <div className="px-2.5 py-1 rounded-[6px] bg-white/95 shadow-sm">
                     <img src={t.logo} alt={t.name} className="h-5 w-auto object-contain" />
                   </div>
-                  <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#F5F2EC] bg-black/55 backdrop-blur-md px-2.5 py-1 rounded-[5px] border border-white/15">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#F5F2EC] bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-[5px] border border-white/15">
                     {t.metric}
                   </span>
                 </div>
