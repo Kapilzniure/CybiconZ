@@ -100,7 +100,7 @@ export const services = [
     timeline: 'Monthly Sprint',
     description:
       'Complete brand content production — editorial posters, carousels, photography direction, motion graphics, short-form Reels, and AI commercials.',
-    outcomeMetric: '33,500+ Views & 67+ Assets in 60 Days',
+    outcomeMetric: '92,500+ Views & 67+ Assets in 60 Days',
     posterTag: 'POSTERS · SOCIAL · MOTION · VIDEO',
     posterStats: [
       { label: 'Output', value: '67+ Assets' },
@@ -121,7 +121,7 @@ export const services = [
       'Short-form Reels, motion graphics & generative AI commercial spots',
       'Monthly content strategy, copywriting & calendar execution',
     ],
-    note: 'Delivered 67+ unique posters, carousels & reels driving 33,500+ views in 2 months.',
+    note: 'Delivered 67+ unique posters, carousels & reels driving 92,500+ views in 2 months.',
   },
   {
     id: '05',

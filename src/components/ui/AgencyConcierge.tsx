@@ -26,7 +26,7 @@ const QUICK_PROMPTS = [
   {
     label: "Social, Content & Paid Ads",
     reply:
-      "For Johnnie’s Liquor Store in Austin, our website, SEO, posters, Reels & local Meta ads delivered 33,500+ views and 67+ pieces in 60 days.",
+      "For Johnnie’s Liquor Store in Austin, our website, SEO, posters, Reels & local Meta ads delivered 92,500+ views and 67+ pieces in 60 days.",
     action: { label: "Inspect Case Study →", to: "/work/johnnies-liquor" },
   },
   {
@@ -49,7 +49,7 @@ function matchFreeText(input: string): { reply: string; action: { label: string;
   if (q.includes("johnnie") || q.includes("video") || q.includes("reel") || q.includes("ads") || q.includes("marketing")) {
     return {
       reply:
-        "Johnnie’s Liquor Store generated 33,500+ views & 67+ content pieces across AI video, editorial posters & local Meta campaigns.",
+        "Johnnie’s Liquor Store generated 92,500+ views & 67+ content pieces across AI video, editorial posters & local Meta campaigns.",
       action: { label: "View Case Study →", to: "/work/johnnies-liquor" },
     };
   }
